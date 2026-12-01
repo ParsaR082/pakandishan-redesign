@@ -38,7 +38,7 @@ export function ShowcaseSection({ onNavigate }: ShowcaseSectionProps) {
                   key={region.id}
                   className="surface-panel panel-kinetic rounded-lg p-4 space-y-1.5"
                 >
-                  <p className="text-sm font-semibold text-[#ebd09e]">
+                  <p className="text-sm font-semibold text-[#ff6b70]">
                     {pickLocale(region.regionName, language)}
                   </p>
                   <p className="text-sm text-[#c2bbb0] leading-relaxed">

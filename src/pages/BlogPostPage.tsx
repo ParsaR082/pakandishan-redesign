@@ -28,7 +28,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('/blog')}
-            className="h-12 px-6 rounded-md bg-[#d4b278] text-[#090908] text-sm font-semibold hover:bg-[#ebd09e] transition-colors cursor-pointer"
+            className="h-12 px-6 rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
           >
             {language === 'fa' ? 'بازگشت به لیست مقالات' : 'Back to Blog'}
           </button>
@@ -55,7 +55,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
                 e.preventDefault();
                 onNavigate('/blog');
               }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4b278] hover:text-[#ebd09e] transition-colors mb-8"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f2545b] hover:text-[#ff6b70] transition-colors mb-8"
             >
               <ArrowRight
                 className="w-4 h-4 rtl:rotate-0 ltr:rotate-180"
@@ -65,7 +65,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
             </a>
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-[#c2bbb0] mb-4">
-              <span className="font-semibold text-[#d4b278]">{category}</span>
+              <span className="font-semibold text-[#f2545b]">{category}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{article.date}</span>
               <span aria-hidden="true">·</span>
@@ -80,7 +80,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               {title}
             </h1>
 
-            <p className="subtitle-enter text-base sm:text-lg text-[#ebd09e] leading-[1.85] mb-8">
+            <p className="subtitle-enter text-base sm:text-lg text-[#ff6b70] leading-[1.85] mb-8">
               {excerpt}
             </p>
 
@@ -156,10 +156,10 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                    <h3 className="text-base font-semibold text-[#f5f2eb] leading-snug group-hover:text-[#ebd09e] transition-colors">
+                    <h3 className="text-base font-semibold text-[#f5f2eb] leading-snug group-hover:text-[#ff6b70] transition-colors">
                       {itemTitle}
                     </h3>
-                    <span className="link-kinetic text-sm font-semibold text-[#d4b278] group-hover:text-[#f5f2eb] transition-colors self-start py-1">
+                    <span className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors self-start py-1">
                       <span>{language === 'fa' ? 'مطالعه مقاله' : 'Read Article'}</span>
                       <span className="kinetic-arrow-box" aria-hidden="true">
                         <ArrowLeft className="kinetic-arrow kinetic-arrow--main rtl:rotate-0 ltr:rotate-180" />

@@ -6,20 +6,15 @@ import {
   useRef,
   useState,
 } from 'react';
-import { ASSET_MANIFEST } from '../../data/assets';
 import {
   DESKTOP_VIDEO_FRAMES,
   MOBILE_VIDEO_FRAMES,
   VIDEO_SCROLL_CONFIG,
   clamp01,
   computeTargetFrameIndex,
-  computeVideoFocalPosition,
   getFrameFileName,
   getTotalFrames,
 } from '../../lib/videoScroll';
-
-export const HERO_VIDEO_SRC = '/assets/videos/desktop.mp4';
-export const HERO_VIDEO_SRC_MOBILE = '/assets/videos/mobile.mp4';
 
 export interface PersistentVideoHandle {
   setProgress: (progress: number, immediate?: boolean) => void;
@@ -106,8 +101,7 @@ export const PersistentVideoBackground = forwardRef<
     windowWidth: typeof window !== 'undefined' ? window.innerWidth : 1280,
   });
   const lastDrawnFrameObjRef = useRef<DecodedFrame | null>(null);
-  const lastDrawnIdxRef = useRef<number>(-1);
-  const postHeroRef = useRef<boolean>(reducedMotion);
+  const postHeroRef = useRef<boolean>(true);
 
   const updateDimensions = useCallback(() => {
     const canvas = canvasRef.current;
@@ -242,36 +236,15 @@ export const PersistentVideoBackground = forwardRef<
       const cH = dims.cH || canvas.height || 720;
       const { w: imgW, h: imgH } = getFrameDimensions(bestFrame);
 
-      // Cover-fit geometry
+      // Centered cover-fit geometry
       const scale = Math.max(cW / imgW, cH / imgH);
       const renderW = imgW * scale;
       const renderH = imgH * scale;
-
-      let focalX = 0.5;
-      let focalY = 0.5;
-      if (!isMobile) {
-        const focalStr = computeVideoFocalPosition(
-          progressRef.current,
-          dims.windowWidth
-        );
-        const parts = focalStr.split(' ');
-        if (parts.length === 2) {
-          focalX = parseFloat(parts[0]) / 100;
-          focalY = parseFloat(parts[1]) / 100;
-        }
-      } else {
-        // Inline mobile focal math to avoid per-frame string allocation/parsing
-        const p = progressRef.current;
-        focalX = (50 - p * 6) / 100;
-        focalY = (50 + p * 3) / 100;
-      }
-
-      const offsetX = (cW - renderW) * focalX;
-      const offsetY = (cH - renderH) * focalY;
+      const offsetX = (cW - renderW) * 0.5;
+      const offsetY = (cH - renderH) * 0.5;
 
       ctx.drawImage(bestFrame, offsetX, offsetY, renderW, renderH);
       lastDrawnFrameObjRef.current = bestFrame;
-      lastDrawnIdxRef.current = targetIdx;
 
       // Hide initial LCP poster once canvas has painted cleanly
       if (
@@ -284,7 +257,6 @@ export const PersistentVideoBackground = forwardRef<
         posterRef.current.style.visibility = 'hidden';
       }
 
-      // Only touch DOM dataset when settled state flips (never per-frame during active scroll)
       const isNowSettled = progressRef.current >= 0.98;
       if (settledAttrRef.current !== isNowSettled && wrapperRef.current) {
         settledAttrRef.current = isNowSettled;
@@ -330,7 +302,7 @@ export const PersistentVideoBackground = forwardRef<
     ref,
     () => ({
       setProgress(rawProgress: number, immediate = false) {
-        const p = reducedMotion ? 1 : clamp01(rawProgress);
+        const p = reducedMotion ? 0 : clamp01(rawProgress);
         progressRef.current = p;
 
         const isMobile = isMobileRef.current;
@@ -338,7 +310,7 @@ export const PersistentVideoBackground = forwardRef<
         const nextTarget = computeTargetFrameIndex(p, totalFrames);
         targetFrameRef.current = nextTarget;
 
-        // On mobile: direct 1:1 GPU blit synced to native touch scroll (zero secondary lerp lag)
+        // On mobile: direct 1:1 GPU blit synced to GSAP/native scroll (zero secondary lerp lag)
         if (immediate || isMobile || reducedMotion || !isReadyRef.current) {
           stopScrubLoop();
           displayedFrameRef.current = nextTarget;
@@ -348,16 +320,9 @@ export const PersistentVideoBackground = forwardRef<
         }
       },
       setPostHeroMode(isPostHero: boolean) {
-        if (postHeroRef.current === isPostHero) return;
         postHeroRef.current = isPostHero;
         if (!veilRef.current) return;
-        if (isPostHero) {
-          veilRef.current.style.visibility = 'visible';
-          veilRef.current.style.opacity = '1';
-        } else {
-          veilRef.current.style.opacity = '0';
-          veilRef.current.style.visibility = 'hidden';
-        }
+        veilRef.current.style.opacity = isPostHero ? '1' : '0.82';
       },
     }),
     [reducedMotion, drawFrame, startScrubLoop]
@@ -365,42 +330,20 @@ export const PersistentVideoBackground = forwardRef<
 
   // Off-main-thread ImageBitmap progressive frame decoder:
   // 1. Frame 0 paints immediately via <picture> LCP poster + first ImageBitmap decode.
-  // 2. Starts loading 16 keyframe anchors + final frame right after first paint (80ms)
-  //    so mobile swipes NEVER hit un-decoded frames on first scroll!
-  // 3. Streams even frames (30fps full smoothness) then odd frames off the main thread
-  //    via fetch() -> blob() -> createImageBitmap() so ctx.drawImage() is < 0.3ms on phones!
+  // 2. Streams 24 anchor keyframes across the full 75s video right after first paint (60ms),
+  //    then even frames, then odd frames — prioritizing frames closest to scroll position.
   useEffect(() => {
     let isCancelled = false;
     const preloadedModes = new Set<'mobile' | 'desktop'>();
     const pendingInFlight = new Set<string>();
     const supportsBitmap = typeof createImageBitmap === 'function';
 
-    const decodeToFrame = async (
-      url: string,
-      isMobile: boolean
-    ): Promise<DecodedFrame> => {
+    const decodeToFrame = async (url: string): Promise<DecodedFrame> => {
       if (supportsBitmap) {
         try {
           const res = await fetch(url, { cache: 'force-cache' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const blob = await res.blob();
-          if (isMobile) {
-            // Decode directly to mobile viewport width so GPU VRAM stays ~75 MB total and drawImage is ~1:1 blit
-            const winW =
-              typeof window !== 'undefined' ? window.innerWidth : 390;
-            const resizeWidth = Math.min(430, Math.max(360, Math.round(winW)));
-            const resizeHeight = Math.round((resizeWidth * 960) / 540);
-            try {
-              return await createImageBitmap(blob, {
-                resizeWidth,
-                resizeHeight,
-                resizeQuality: 'medium',
-              });
-            } catch {
-              // Safari fallback without resize options
-              return await createImageBitmap(blob);
-            }
-          }
           return await createImageBitmap(blob);
         } catch {
           // Fall through to HTMLImageElement decode fallback
@@ -444,7 +387,7 @@ export const PersistentVideoBackground = forwardRef<
       pendingInFlight.add(key);
 
       const url = getFrameFileName(idx, isMobile);
-      return decodeToFrame(url, isMobile)
+      return decodeToFrame(url)
         .then((frame) => {
           pendingInFlight.delete(key);
           if (isCancelled) {
@@ -454,7 +397,7 @@ export const PersistentVideoBackground = forwardRef<
           cache[idx] = frame;
           if (
             isMobile === isMobileRef.current &&
-            Math.abs(idx - Math.round(displayedFrameRef.current)) <= 1
+            Math.abs(idx - Math.round(displayedFrameRef.current)) <= 2
           ) {
             drawFrame(displayedFrameRef.current);
           }
@@ -475,12 +418,8 @@ export const PersistentVideoBackground = forwardRef<
         ? mobileFramesRef.current
         : desktopFramesRef.current;
       const total = getTotalFrames(isMobile);
-      const batchSize = isMobile ? 4 : 6;
+      const batchSize = isMobile ? 6 : 8;
 
-      // Build smart progressive priority queue:
-      // 1) 16 evenly spaced anchors + final frame
-      // 2) Even frames (instant silky half-rate coverage)
-      // 3) Remaining odd frames
       const ordered: number[] = [];
       const seen = new Set<number>();
       const pushIfNeeded = (i: number) => {
@@ -490,7 +429,7 @@ export const PersistentVideoBackground = forwardRef<
         }
       };
 
-      const anchorStep = Math.max(1, Math.floor(total / 16));
+      const anchorStep = Math.max(1, Math.floor(total / 24));
       for (let i = 0; i < total; i += anchorStep) pushIfNeeded(i);
       pushIfNeeded(total - 1);
       for (let i = 0; i < total; i += 2) pushIfNeeded(i);
@@ -501,10 +440,9 @@ export const PersistentVideoBackground = forwardRef<
         if (isCancelled || isMobile !== isMobileRef.current) return;
         if (cursor >= ordered.length) return;
 
-        // Prioritize frames right next to user's current scroll target first
         const focus = targetFrameRef.current;
         const immediateSlice: number[] = [];
-        for (let delta = 0; delta <= 4 && immediateSlice.length < batchSize; delta++) {
+        for (let delta = 0; delta <= 5 && immediateSlice.length < batchSize; delta++) {
           const candidates = delta === 0 ? [focus] : [focus + delta, focus - delta];
           for (const c of candidates) {
             if (
@@ -527,7 +465,7 @@ export const PersistentVideoBackground = forwardRef<
         Promise.allSettled(slice.map((i) => loadSingleFrame(i, isMobile))).then(
           () => {
             if (isCancelled) return;
-            setTimeout(pump, isMobile ? 12 : 8);
+            setTimeout(pump, isMobile ? 10 : 6);
           }
         );
       };
@@ -536,13 +474,7 @@ export const PersistentVideoBackground = forwardRef<
     };
 
     const bootMode = (isMobile: boolean) => {
-      const total = getTotalFrames(isMobile);
-      const initialFrame =
-        reducedMotion || progressRef.current >= 0.98 ? total - 1 : 0;
-
-      if (initialFrame === 0) {
-        void loadSingleFrame(total - 1, isMobile);
-      }
+      const initialFrame = 0;
 
       loadSingleFrame(initialFrame, isMobile)
         .then((frame) => {
@@ -557,7 +489,7 @@ export const PersistentVideoBackground = forwardRef<
 
           if (wrapperRef.current) {
             wrapperRef.current.dataset.ready = 'true';
-            wrapperRef.current.dataset.duration = '10.000';
+            wrapperRef.current.dataset.duration = '75.720';
             wrapperRef.current.dataset.mode = isMobile ? 'mobile' : 'desktop';
             wrapperRef.current.dataset.frame = String(
               Math.round(displayedFrameRef.current || initialFrame)
@@ -566,13 +498,11 @@ export const PersistentVideoBackground = forwardRef<
 
           if (reducedMotion) return;
 
-          // Begin off-main-thread decoding immediately after first paint (80ms)
-          // so frames are ALREADY GPU-ready before the user even swipes!
           window.setTimeout(() => {
             if (!isCancelled) {
               runBackgroundQueue(isMobile);
             }
-          }, 80);
+          }, 60);
         })
         .catch(() => {
           if (!isCancelled) {
@@ -594,7 +524,7 @@ export const PersistentVideoBackground = forwardRef<
         const winW = window.innerWidth;
         const newIsMobile = winW < 768;
 
-        // Ignore vertical-only mobile address-bar collapse/expand resizes so canvas NEVER reallocates mid-scroll!
+        // Ignore vertical-only mobile address-bar collapse/expand resizes
         if (
           newIsMobile &&
           isMobileRef.current &&
@@ -645,7 +575,7 @@ export const PersistentVideoBackground = forwardRef<
       ref={wrapperRef}
       data-testid="persistent-bg-video"
       data-ready="true"
-      data-progress={reducedMotion ? '1.0000' : '0.0000'}
+      data-progress={reducedMotion ? '0.0000' : '0.0000'}
       data-current-time="0.000"
       data-settled={reducedMotion ? 'true' : 'false'}
       aria-hidden="true"
@@ -653,9 +583,9 @@ export const PersistentVideoBackground = forwardRef<
     >
       {hasError ? (
         <img
-          src={ASSET_MANIFEST.rotaryOven.path}
+          src="/assets/frames/tour-desktop/frame_0001.webp"
           alt=""
-          className="w-full h-full object-cover object-center opacity-90"
+          className="w-full h-full object-cover object-center opacity-60"
         />
       ) : (
         <>
@@ -664,7 +594,7 @@ export const PersistentVideoBackground = forwardRef<
             id="pakandishan-bg-canvas"
             className="w-full h-full block"
           />
-          {/* Immediate LCP Hero Poster (Frame 0) — renders before JS/Canvas initializes and hides once scrolling starts */}
+          {/* Immediate LCP Poster (Frame 0) */}
           <picture
             ref={posterRef}
             className="absolute inset-0 w-full h-full pointer-events-none"
@@ -675,11 +605,11 @@ export const PersistentVideoBackground = forwardRef<
           >
             <source
               media="(max-width: 767px)"
-              srcSet="/assets/frames/mobile-opt/frame_0001.webp"
+              srcSet="/assets/frames/tour-mobile/frame_0001.webp"
               type="image/webp"
             />
             <img
-              src="/assets/frames/desktop-opt/frame_0001.webp"
+              src="/assets/frames/tour-desktop/frame_0001.webp"
               alt=""
               width={1280}
               height={720}
@@ -692,14 +622,11 @@ export const PersistentVideoBackground = forwardRef<
         </>
       )}
 
-      {/* Post-hero subtle dimming veil: keeps the frozen final frame of the oven clearly visible behind all sections while preserving crisp text contrast */}
+      {/* Permanent subtle dark readability veil so the factory tour stays atmospheric and all foreground typography/cutouts pop clearly */}
       <div
         ref={veilRef}
-        className="absolute inset-0 md:backdrop-blur-[5px] bg-[#060606]/48 md:bg-[#060606]/40 transition-opacity duration-500 pointer-events-none"
-        style={{
-          opacity: reducedMotion ? 1 : 0,
-          visibility: reducedMotion ? 'visible' : 'hidden',
-        }}
+        className="absolute inset-0 bg-[#060606]/58 transition-opacity duration-500 pointer-events-none"
+        style={{ opacity: 0.88 }}
       />
     </div>
   );

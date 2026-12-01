@@ -107,7 +107,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     : 'Search machines (Lavash, Shateryar...)'
                 }
                 aria-label={language === 'fa' ? 'جستجوی محصول' : 'Search products'}
-                className="w-full h-12 rtl:pr-10 rtl:pl-9 ltr:pl-10 ltr:pr-9 rounded-md bg-[#141311] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#d4b278]"
+                className="w-full h-12 rtl:pr-10 rtl:pl-9 ltr:pl-10 ltr:pr-9 rounded-md bg-[#141311] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#e01b22]"
               />
               {searchTerm && (
                 <button
@@ -135,8 +135,8 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               onClick={() => handleSelectCategory('all')}
               className={`h-10 px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                 activeCategory === 'all'
-                  ? 'bg-[#d4b278] border-[#d4b278] text-[#090908] font-semibold'
-                  : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#d4b278]/50'
+                  ? 'bg-[#e01b22] border-[#e01b22] text-white font-semibold'
+                  : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'
               }`}
             >
               {language === 'fa'
@@ -156,8 +156,8 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   onClick={() => handleSelectCategory(cat.id)}
                   className={`h-10 px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#d4b278] border-[#d4b278] text-[#090908] font-semibold'
-                      : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#d4b278]/50'
+                      ? 'bg-[#e01b22] border-[#e01b22] text-white font-semibold'
+                      : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'
                   }`}
                 >
                   {pickLocale(cat.title, language)}{' '}
@@ -192,7 +192,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   setSearchTerm('');
                   handleSelectCategory('all');
                 }}
-                className="h-11 px-5 rounded-md bg-[#d4b278] text-[#090908] text-sm font-semibold hover:bg-[#ebd09e] transition-colors cursor-pointer"
+                className="h-11 px-5 rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
               >
                 {language === 'fa' ? 'نمایش همه محصولات' : 'Show All Machines'}
               </button>
@@ -224,10 +224,10 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
                     <div className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 px-1">
                       <div>
-                        <p className="text-xs sm:text-sm font-medium text-[#d4b278] mb-1.5 sm:mb-2 truncate">
+                        <p className="text-xs sm:text-sm font-medium text-[#f2545b] mb-1.5 sm:mb-2 truncate">
                           {catTitle}
                         </p>
-                        <h2 className="text-sm sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ebd09e] transition-colors">
+                        <h2 className="text-sm sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ff6b70] transition-colors">
                           {name}
                         </h2>
                         <p className="text-sm text-[#c2bbb0] leading-[1.75] line-clamp-3">
@@ -243,7 +243,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                             e.stopPropagation();
                             onNavigate(href);
                           }}
-                          className="link-kinetic text-sm font-semibold text-[#d4b278] group-hover:text-[#f5f2eb] transition-colors py-1"
+                          className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors py-1"
                         >
                           <span>
                             {language === 'fa' ? 'مشخصات و استعلام' : 'Specs & Quote'}

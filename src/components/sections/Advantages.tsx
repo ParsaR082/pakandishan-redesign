@@ -52,7 +52,7 @@ export function AdvantagesSection({ onNavigate }: AdvantagesSectionProps) {
               key={item.id}
               className="reveal-card surface-panel panel-kinetic rounded-lg p-6 flex flex-col justify-between gap-6 text-start"
             >
-              <span className="text-lg font-bold text-[#d4b278] tabular-nums">
+              <span className="text-lg font-bold text-[#f2545b] tabular-nums">
                 {formatNumber(String(idx + 1).padStart(2, '0'))}
               </span>
 

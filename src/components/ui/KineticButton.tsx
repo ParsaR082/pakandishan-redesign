@@ -78,8 +78,8 @@ export function KineticButton({
 
   const variantClasses =
     variant === 'primary'
-      ? 'btn-kinetic bg-[#d4b278] text-[#090908] font-semibold hover:bg-[#ebd09e]'
-      : 'btn-kinetic btn-kinetic--ghost border border-[#f5f2eb]/35 text-[#f5f2eb] font-medium hover:border-[#ebd09e] hover:text-[#ebd09e] hover:bg-white/[0.05]';
+      ? 'btn-kinetic bg-[#e01b22] text-white font-semibold hover:bg-[#ef3b42]'
+      : 'btn-kinetic btn-kinetic--ghost border border-[#f5f2eb]/35 text-[#f5f2eb] font-medium hover:border-[#ff5c62] hover:text-[#ff6b70] hover:bg-white/[0.05]';
 
   const sharedClasses = `inline-flex items-center justify-center gap-2.5 rounded-md whitespace-nowrap cursor-pointer select-none ${sizeClasses} ${variantClasses} ${className}`;
 

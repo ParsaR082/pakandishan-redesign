@@ -89,7 +89,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                       : stat.valueEn
                   }
                   usePersianDigits={language === 'fa' || language === 'ar'}
-                  className="text-2xl sm:text-3xl font-bold text-[#ebd09e] tabular-nums"
+                  className="text-2xl sm:text-3xl font-bold text-[#ff6b70] tabular-nums"
                 />
                 <span className="text-sm text-[#c2bbb0]">
                   {pickLocale(stat.label, language)}
@@ -124,7 +124,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               >
                 <div className="flex items-center justify-between gap-4">
                   <span
-                    className="text-lg font-bold text-[#ebd09e] tracking-wide"
+                    className="text-lg font-bold text-[#ff6b70] tracking-wide"
                     dir="ltr"
                   >
                     {cert.code}

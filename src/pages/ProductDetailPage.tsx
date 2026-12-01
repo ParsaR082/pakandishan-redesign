@@ -36,7 +36,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
           <button
             type="button"
             onClick={() => onNavigate('/products')}
-            className="h-12 px-6 rounded-md bg-[#d4b278] text-[#090908] text-sm font-semibold hover:bg-[#ebd09e] transition-colors cursor-pointer"
+            className="h-12 px-6 rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
           >
             {language === 'fa' ? 'بازگشت به کاتالوگ محصولات' : 'Back to Catalog'}
           </button>
@@ -82,7 +82,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 e.preventDefault();
                 onNavigate('/products');
               }}
-              className="inline-flex items-center gap-1.5 text-[#d4b278] hover:text-[#ebd09e] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#f2545b] hover:text-[#ff6b70] transition-colors"
             >
               <ArrowRight
                 className="w-4 h-4 rtl:rotate-0 ltr:rotate-180"
@@ -123,13 +123,13 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             {/* Product Summary & Inquiry CTAs */}
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <p className="text-sm font-medium text-[#d4b278] mb-2">
+                <p className="text-sm font-medium text-[#f2545b] mb-2">
                   {categoryTitle}
                 </p>
                 <h1 className="heading-enter text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#f5f2eb] leading-[1.25] mb-3">
                   {name}
                 </h1>
-                <p className="subtitle-enter text-base sm:text-lg font-medium text-[#ebd09e]">
+                <p className="subtitle-enter text-base sm:text-lg font-medium text-[#ff6b70]">
                   {tagline}
                 </p>
               </div>
@@ -181,7 +181,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                     className="flex items-start gap-3 text-[15px] text-[#c2bbb0] leading-[1.8]"
                   >
                     <Check
-                      className="w-4 h-4 text-[#d4b278] shrink-0 mt-1.5"
+                      className="w-4 h-4 text-[#f2545b] shrink-0 mt-1.5"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -201,7 +201,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                     key={spec.label.en}
                     className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
                   >
-                    <dt className="text-sm font-medium text-[#d4b278]">
+                    <dt className="text-sm font-medium text-[#f2545b]">
                       {pickLocale(spec.label, language)}
                     </dt>
                     <dd className="text-sm sm:text-[15px] font-medium text-[#f5f2eb]">
@@ -244,14 +244,14 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   </div>
                   <div className="flex-1 flex flex-col justify-between gap-4 px-1">
                     <div>
-                      <h3 className="text-lg font-semibold text-[#f5f2eb] mb-2 group-hover:text-[#ebd09e] transition-colors">
+                      <h3 className="text-lg font-semibold text-[#f5f2eb] mb-2 group-hover:text-[#ff6b70] transition-colors">
                         {relName}
                       </h3>
                       <p className="text-sm text-[#c2bbb0] leading-[1.75] line-clamp-2">
                         {relDesc}
                       </p>
                     </div>
-                    <span className="link-kinetic text-sm font-semibold text-[#d4b278] group-hover:text-[#f5f2eb] transition-colors self-start py-1">
+                    <span className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors self-start py-1">
                       <span>{language === 'fa' ? 'مشاهده جزئیات' : 'View Machine'}</span>
                       <span className="kinetic-arrow-box" aria-hidden="true">
                         <ArrowLeft className="kinetic-arrow kinetic-arrow--main rtl:rotate-0 ltr:rotate-180" />

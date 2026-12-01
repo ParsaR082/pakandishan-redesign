@@ -10,10 +10,10 @@ import {
 } from './videoScroll';
 
 test('getFrameFileName resolves desktop and mobile subfolders accurately', () => {
-  assert.equal(getFrameFileName(0, false), '/assets/frames/desktop-opt/frame_0001.webp');
-  assert.equal(getFrameFileName(119, false), '/assets/frames/desktop-opt/frame_0120.webp');
-  assert.equal(getFrameFileName(0, true), '/assets/frames/mobile-opt/frame_0001.webp');
-  assert.equal(getFrameFileName(79, true), '/assets/frames/mobile-opt/frame_0080.webp');
+  assert.equal(getFrameFileName(0, false), '/assets/frames/tour-desktop/frame_0001.webp');
+  assert.equal(getFrameFileName(239, false), '/assets/frames/tour-desktop/frame_0240.webp');
+  assert.equal(getFrameFileName(0, true), '/assets/frames/tour-mobile/frame_0001.webp');
+  assert.equal(getFrameFileName(179, true), '/assets/frames/tour-mobile/frame_0180.webp');
 });
 
 test('computeTargetVideoTime maps [0..1] accurately and holds safe final frame', () => {
@@ -39,11 +39,11 @@ test('getHeroScrollDistance adapts cleanly to desktop, tablet, and mobile', () =
   assert.ok(getHeroScrollDistance(900) > getHeroScrollDistance(390));
 });
 
-test('computeVideoFocalPosition keeps desktop centered and tracks left-moving oven on mobile', () => {
+test('computeVideoFocalPosition keeps framing centered cleanly across viewports', () => {
   assert.equal(computeVideoFocalPosition(0, 1440), '50% 50%');
   assert.equal(computeVideoFocalPosition(1, 1440), '50% 50%');
-  assert.equal(computeVideoFocalPosition(0, 390), '50.0% 50.0%');
-  assert.equal(computeVideoFocalPosition(1, 390), '44.0% 53.0%');
+  assert.equal(computeVideoFocalPosition(0, 390), '50% 50%');
+  assert.equal(computeVideoFocalPosition(1, 390), '50% 50%');
 });
 
 test('computeHeroTimelinePhases keeps intro clean at start and completes at final frame', () => {

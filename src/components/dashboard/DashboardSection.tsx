@@ -56,7 +56,7 @@ export function DashboardSection() {
                     : stat.valueEn
                 }
                 usePersianDigits={language === 'fa' || language === 'ar'}
-                className="text-2xl sm:text-3xl font-bold text-[#ebd09e] tabular-nums leading-none"
+                className="text-2xl sm:text-3xl font-bold text-[#ff6b70] tabular-nums leading-none"
               />
               <span className="text-sm text-[#c2bbb0] leading-snug">
                 {pickLocale(stat.label, language)}
@@ -95,7 +95,7 @@ export function DashboardSection() {
                   onClick={() => setSelectedId(item.id)}
                   className={`h-10 px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#d4b278] text-[#090908] font-semibold'
+                      ? 'bg-[#e01b22] text-white font-semibold'
                       : 'text-[#c2bbb0] hover:bg-white/8 hover:text-[#f5f2eb]'
                   }`}
                 >
@@ -114,7 +114,7 @@ export function DashboardSection() {
               <span className="text-base font-semibold text-[#f5f2eb]">
                 {profile.machineLabel}
               </span>
-              <span className="text-sm text-[#d4b278] shrink-0">
+              <span className="text-sm text-[#f2545b] shrink-0">
                 {t.dashboard.cadRenderLabel}
               </span>
             </div>
@@ -190,7 +190,7 @@ export function DashboardSection() {
                     </p>
                     <p className="text-3xl font-bold text-[#f5f2eb] tabular-nums">
                       {formatNumber(profile.dailyEnergyKwh)}{' '}
-                      <span className="text-sm font-medium text-[#d4b278]">kWh</span>
+                      <span className="text-sm font-medium text-[#f2545b]">kWh</span>
                     </p>
                   </div>
 
@@ -199,13 +199,13 @@ export function DashboardSection() {
                       <span className="text-[#c2bbb0]">
                         {language === 'fa' ? 'صرفه‌جویی سوخت' : 'Fuel Saving'}
                       </span>
-                      <span className="text-[#ebd09e] font-semibold tabular-nums">
+                      <span className="text-[#ff6b70] font-semibold tabular-nums">
                         +{formatNumber(profile.energySavedPercent)}{t.common.percentLabel}
                       </span>
                     </div>
                     <div className="h-2 w-full rounded-md bg-white/10 overflow-hidden">
                       <div
-                        className="h-full rounded-md bg-[#d4b278] transition-[width] duration-500"
+                        className="h-full rounded-md bg-[#e01b22] transition-[width] duration-500"
                         style={{ width: `${Math.min(100, profile.energySavedPercent * 3.5)}%` }}
                       />
                     </div>

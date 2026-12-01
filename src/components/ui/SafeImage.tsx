@@ -29,9 +29,9 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#171512] via-[#11100e] to-[#090909] border border-[#c5a46d]/15 p-6 text-center"
+        className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#171512] via-[#11100e] to-[#090909] border border-[#e01b22]/15 p-6 text-center"
       >
-        <Factory className="w-10 h-10 text-[#c5a46d]/70" strokeWidth={1.3} aria-hidden="true" />
+        <Factory className="w-10 h-10 text-[#f2545b]/70" strokeWidth={1.3} aria-hidden="true" />
         {fallbackTitle && (
           <span className="text-sm text-[#aaa39a] font-medium">{fallbackTitle}</span>
         )}

@@ -49,15 +49,15 @@
   --surface: #141311;
   --surface-hover: #1b1916;
 
-  --accent: #d4b278;
-  --accent-hover: #ebd09e;
-  --accent-deep: #80643c;
+  --accent: #e01b22;
+  --accent-hover: #ff5c62;
+  --accent-deep: #991116;
 
   --ink-primary: #f5f2eb;
   --ink-secondary: #c2bbb0;
 
   --line-subtle: rgba(255, 255, 255, 0.09);
-  --line-accent: rgba(212, 178, 120, 0.35);
+  --line-accent: rgba(224, 27, 34, 0.35);
 
   /* Signature Motion Token System (Emil Kowalski / Codrops calibrated curves) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -278,7 +278,7 @@
   background: linear-gradient(
     110deg,
     transparent 38%,
-    rgba(212, 178, 120, 0.24) 50%,
+    rgba(224, 27, 34, 0.24) 50%,
     transparent 62%
   );
 }
@@ -297,7 +297,7 @@
   inset-inline: 0;
   bottom: -2px;
   height: 1.5px;
-  background: linear-gradient(90deg, #d4b278, #ebd09e);
+  background: linear-gradient(90deg, #e01b22, #ff5c62);
   transform: scaleX(0);
   transition: transform 320ms var(--ease-kinetic);
 }
@@ -322,8 +322,8 @@
   border-radius: 9999px;
   background: radial-gradient(
     ellipse at center,
-    rgba(212, 178, 120, 0.16) 0%,
-    rgba(212, 178, 120, 0.04) 48%,
+    rgba(224, 27, 34, 0.16) 0%,
+    rgba(224, 27, 34, 0.04) 48%,
     transparent 74%
   );
   opacity: 0;
@@ -357,7 +357,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(235, 208, 158, 0.65),
+    rgba(255, 92, 98, 0.65),
     transparent
   );
   opacity: 0;
@@ -454,7 +454,7 @@
 
   .panel-kinetic:hover {
     transform: translate3d(0, -3px, 0);
-    border-color: rgba(212, 178, 120, 0.42);
+    border-color: rgba(224, 27, 34, 0.42);
     background-color: rgba(27, 25, 22, 0.88);
   }
 
@@ -499,7 +499,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #80643c;
+  background: #991116;
 }
 
 /* Respect user reduced motion preference */

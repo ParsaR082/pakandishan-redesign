@@ -96,7 +96,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 key={pillar.id}
                 className="surface-panel panel-kinetic rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-6"
               >
-                <span className="text-2xl font-bold text-[#d4b278] tabular-nums">
+                <span className="text-2xl font-bold text-[#f2545b] tabular-nums">
                   {language === 'fa' || language === 'ar'
                     ? pillar.number
                     : pillar.number

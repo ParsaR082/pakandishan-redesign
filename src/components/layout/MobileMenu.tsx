@@ -105,17 +105,12 @@ export function MobileMenu({
       >
         <div>
           <div className="flex items-center justify-between pb-5 border-b border-white/10">
-            <div className="flex items-center gap-3">
-              <BrandMark className="w-8 h-8" />
-              <span className="text-base font-bold text-[#f5f2eb]">
-                {t.common.brandName}
-              </span>
-            </div>
+            <BrandMark alt={t.common.brandName} className="h-10 w-auto" />
             <button
               type="button"
               onClick={onClose}
               aria-label={t.nav.closeMenu}
-              className="w-10 h-10 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#d4b278]/60 transition-colors cursor-pointer"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/60 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -124,7 +119,7 @@ export function MobileMenu({
           {/* Multi-Language Selector in Mobile Menu */}
           <div className="mt-6">
             <div className="flex items-center gap-2 text-sm text-[#c2bbb0] mb-3">
-              <Globe className="w-4 h-4 text-[#d4b278]" aria-hidden="true" />
+              <Globe className="w-4 h-4 text-[#f2545b]" aria-hidden="true" />
               <span>
                 {language === 'fa'
                   ? 'انتخاب زبان'
@@ -147,8 +142,8 @@ export function MobileMenu({
                     onClick={() => setLanguage(item.code)}
                     className={`flex items-center justify-center h-10 rounded-md text-xs font-semibold transition-colors cursor-pointer border ${
                       isCurrent
-                        ? 'bg-[#d4b278] border-[#d4b278] text-[#090908]'
-                        : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#d4b278]/50'
+                        ? 'bg-[#e01b22] border-[#e01b22] text-white'
+                        : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'
                     }`}
                   >
                     <span className="uppercase">{item.shortLabel}</span>
@@ -172,7 +167,7 @@ export function MobileMenu({
                       }}
                       className={`flex items-center justify-between min-h-[48px] px-4 rounded-md text-base font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#d4b278]/15 text-[#ebd09e] border border-[#d4b278]/40'
+                          ? 'bg-[#e01b22]/15 text-[#ff6b70] border border-[#e01b22]/40'
                           : 'text-[#f5f2eb] hover:bg-[#1b1916]'
                       }`}
                     >
@@ -189,7 +184,7 @@ export function MobileMenu({
           <button
             type="button"
             onClick={() => handleSelect('/contact')}
-            className="w-full h-12 inline-flex items-center justify-center rounded-md bg-[#d4b278] text-[#090908] text-sm font-semibold hover:bg-[#ebd09e] transition-colors cursor-pointer"
+            className="w-full h-12 inline-flex items-center justify-center rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
           >
             {t.nav.mobileConsultationBtn}
           </button>

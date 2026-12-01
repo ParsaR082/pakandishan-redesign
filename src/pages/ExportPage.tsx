@@ -131,14 +131,14 @@ export function ExportPage({ onNavigate }: ExportPageProps) {
                 key={region.id}
                 className="surface-panel panel-kinetic rounded-lg p-6 sm:p-8 space-y-5"
               >
-                <h3 className="text-lg font-semibold text-[#ebd09e]">
+                <h3 className="text-lg font-semibold text-[#ff6b70]">
                   {pickLocale(region.regionName, language)}
                 </h3>
                 <div className="flex flex-wrap gap-2.5">
                   {pickList(region.countries, language).map((country) => (
                     <span
                       key={country}
-                      className="px-3.5 py-1.5 rounded-md bg-[#0e0d0c] border border-white/10 text-sm text-[#f5f2eb] transition-colors duration-200 hover:border-[#d4b278]/50 hover:text-[#ebd09e]"
+                      className="px-3.5 py-1.5 rounded-md bg-[#0e0d0c] border border-white/10 text-sm text-[#f5f2eb] transition-colors duration-200 hover:border-[#e01b22]/50 hover:text-[#ff6b70]"
                     >
                       {country}
                     </span>
@@ -155,7 +155,7 @@ export function ExportPage({ onNavigate }: ExportPageProps) {
                 key={pillar.num}
                 className="surface-panel panel-kinetic rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
-                <span className="text-xl font-bold text-[#d4b278] tabular-nums">
+                <span className="text-xl font-bold text-[#f2545b] tabular-nums">
                   {pillar.num}
                 </span>
                 <div>

@@ -60,7 +60,7 @@ export function TechnologySection({ onNavigate }: TechnologySectionProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/about')}
-                  className="group link-kinetic text-sm font-semibold text-[#d4b278] hover:text-[#ebd09e] transition-colors py-1 cursor-pointer"
+                  className="group link-kinetic text-sm font-semibold text-[#f2545b] hover:text-[#ff6b70] transition-colors py-1 cursor-pointer"
                 >
                   <span>
                     {language === 'fa'
@@ -83,7 +83,7 @@ export function TechnologySection({ onNavigate }: TechnologySectionProps) {
                 key={pillar.number}
                 className="reveal-card group surface-panel panel-kinetic rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-6 text-start"
               >
-                <span className="text-xl sm:text-2xl font-bold text-[#d4b278] tabular-nums">
+                <span className="text-xl sm:text-2xl font-bold text-[#f2545b] tabular-nums">
                   {pillar.number}
                 </span>
 

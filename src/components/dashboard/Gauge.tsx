@@ -37,7 +37,7 @@ export function Gauge({
     <div className="surface-panel rounded-lg p-6 flex flex-col justify-between gap-5 text-start">
       <div className="space-y-1">
         <h3 className="text-base font-semibold text-[#f5f2eb] leading-snug">{title}</h3>
-        <p className="text-sm text-[#d4b278] font-medium">
+        <p className="text-sm text-[#f2545b] font-medium">
           {statusLabel}
         </p>
       </div>
@@ -53,8 +53,8 @@ export function Gauge({
         >
           <defs>
             <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#a88852" />
-              <stop offset="100%" stopColor="#ebd09e" />
+              <stop offset="0%" stopColor="#991116" />
+              <stop offset="100%" stopColor="#ff5c62" />
             </linearGradient>
           </defs>
 
@@ -90,7 +90,7 @@ export function Gauge({
             <span className="text-3xl font-bold text-[#f5f2eb]">
               {formatNumber(value)}
             </span>
-            <span className="text-sm font-medium text-[#d4b278]">{unit}</span>
+            <span className="text-sm font-medium text-[#f2545b]">{unit}</span>
           </div>
           <span className="text-xs text-[#c2bbb0] mt-1">
             {t.dashboard.gaugeMaxPrefix} {formatNumber(maxValue)}

@@ -136,7 +136,7 @@ export function ContactSection({
             {/* Official Factory & Office Details */}
             <dl className="pt-8 border-t border-white/10 space-y-5">
               <div>
-                <dt className="text-sm font-medium text-[#d4b278] mb-1">
+                <dt className="text-sm font-medium text-[#f2545b] mb-1">
                   {t.contact.plantAddressTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb] leading-relaxed">
@@ -144,21 +144,21 @@ export function ContactSection({
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-medium text-[#d4b278] mb-1">
+                <dt className="text-sm font-medium text-[#f2545b] mb-1">
                   {t.contact.salesDeskTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb] tabular-nums">
                   <a
                     href={brandInfo.phoneHref}
                     dir="ltr"
-                    className="inline-block hover:text-[#ebd09e] transition-colors"
+                    className="inline-block hover:text-[#ff6b70] transition-colors"
                   >
                     {brandInfo.phonePlaceholder}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-medium text-[#d4b278] mb-1">
+                <dt className="text-sm font-medium text-[#f2545b] mb-1">
                   {t.contact.corporateEmailTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb]">
@@ -166,7 +166,7 @@ export function ContactSection({
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-medium text-[#d4b278] mb-1">
+                <dt className="text-sm font-medium text-[#f2545b] mb-1">
                   {t.contact.workingHoursTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb] leading-relaxed">
@@ -193,11 +193,11 @@ export function ContactSection({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-lg bg-[#0e0d0c] border border-[#d4b278]/45 p-6 space-y-5"
+                  className="rounded-lg bg-[#0e0d0c] border border-[#e01b22]/45 p-6 space-y-5"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="w-6 h-6 text-[#d4b278] shrink-0 mt-0.5"
+                      className="w-6 h-6 text-[#f2545b] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
@@ -225,7 +225,7 @@ export function ContactSection({
                     </div>
                     <div className="sm:col-span-2">
                       <dt className="text-sm text-[#c2bbb0]">{t.contact.machineSelectLabel}</dt>
-                      <dd className="text-[#ebd09e] font-medium mt-1">
+                      <dd className="text-[#ff6b70] font-medium mt-1">
                         {submittedPayload.machineType}
                       </dd>
                     </div>
@@ -273,7 +273,7 @@ export function ContactSection({
                         aria-invalid={Boolean(errors.fullName)}
                         aria-describedby={errors.fullName ? 'error-fullName' : undefined}
                         placeholder={t.contact.fullNamePlaceholder}
-                        className="w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#d4b278]"
+                        className="w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#e01b22]"
                       />
                       {errors.fullName && (
                         <p id="error-fullName" role="alert" className="text-sm text-[#f0a58a] mt-1.5">
@@ -305,7 +305,7 @@ export function ContactSection({
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'error-phone' : undefined}
                         placeholder={t.contact.phonePlaceholder}
-                        className={`w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm ${isRTL ? 'text-right' : 'text-left'} text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#d4b278] tabular-nums`}
+                        className={`w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm ${isRTL ? 'text-right' : 'text-left'} text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#e01b22] tabular-nums`}
                       />
                       {errors.phone && (
                         <p id="error-phone" role="alert" className="text-sm text-[#f0a58a] mt-1.5">
@@ -334,7 +334,7 @@ export function ContactSection({
                       }}
                       aria-invalid={Boolean(errors.machineType)}
                       aria-describedby={errors.machineType ? 'error-machineType' : undefined}
-                      className="w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] hover:border-white/30 focus:border-[#d4b278]"
+                      className="w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] hover:border-white/30 focus:border-[#e01b22]"
                     >
                       <option value="" className="bg-[#0b0a09]">
                         {t.contact.machineSelectPlaceholder}
@@ -373,7 +373,7 @@ export function ContactSection({
                       aria-invalid={Boolean(errors.description)}
                       aria-describedby={errors.description ? 'error-description' : undefined}
                       placeholder={t.contact.descriptionPlaceholder}
-                      className="w-full p-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#d4b278] resize-y"
+                      className="w-full p-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#e01b22] resize-y"
                     />
                     {errors.description && (
                       <p id="error-description" role="alert" className="text-sm text-[#f0a58a] mt-1.5">

@@ -59,7 +59,7 @@ export function CategoryGrid({ onNavigate }: CategoryGridProps) {
                 <div className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 px-1">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
-                      <p className="text-xs sm:text-sm font-medium text-[#d4b278] truncate">
+                      <p className="text-xs sm:text-sm font-medium text-[#f2545b] truncate">
                         {subtitle}
                       </p>
                       <span className="text-xs sm:text-sm text-[#c2bbb0] tabular-nums shrink-0">
@@ -68,7 +68,7 @@ export function CategoryGrid({ onNavigate }: CategoryGridProps) {
                           : `${count}`}
                       </span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ebd09e] transition-colors">
+                    <h3 className="text-base sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ff6b70] transition-colors">
                       {title}
                     </h3>
                     <p className="text-sm text-[#c2bbb0] leading-[1.75] line-clamp-3">
@@ -84,7 +84,7 @@ export function CategoryGrid({ onNavigate }: CategoryGridProps) {
                         e.stopPropagation();
                         onNavigate(targetUrl);
                       }}
-                      className="link-kinetic text-sm font-semibold text-[#d4b278] group-hover:text-[#f5f2eb] transition-colors py-1"
+                      className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors py-1"
                     >
                       <span>{t.categories.explorePrefix}</span>
                       <span className="kinetic-arrow-box" aria-hidden="true">

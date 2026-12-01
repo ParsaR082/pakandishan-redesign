@@ -7,8 +7,8 @@ export interface HeroTimelineState {
   isSettled: boolean;
 }
 
-export const DESKTOP_VIDEO_FRAMES = 120;
-export const MOBILE_VIDEO_FRAMES = 80;
+export const DESKTOP_VIDEO_FRAMES = 240;
+export const MOBILE_VIDEO_FRAMES = 180;
 export const TOTAL_VIDEO_FRAMES = DESKTOP_VIDEO_FRAMES;
 export const FRAMES_BASE_PATH = '/assets/frames';
 
@@ -40,7 +40,7 @@ export function getTotalFrames(isMobile = false): number {
 export function getFrameFileName(frameIndex: number, isMobile = false): string {
   const total = getTotalFrames(isMobile);
   const index = Math.max(1, Math.min(total, Math.round(frameIndex) + 1));
-  const folder = isMobile ? 'mobile-opt' : 'desktop-opt';
+  const folder = isMobile ? 'tour-mobile' : 'tour-desktop';
   return `${FRAMES_BASE_PATH}/${folder}/frame_${String(index).padStart(4, '0')}.webp`;
 }
 
@@ -114,13 +114,11 @@ export function computeVideoFocalPosition(
     return '50% 50%';
   }
   if (viewportWidth >= 768) {
-    const xPct = 50 - p * 8;
-    return `${xPct.toFixed(1)}% 50%`;
+    return '50% 50%';
   }
-  // Dedicated 9:16 portrait mobile frames: subtle horizontal and vertical centering
-  const xPct = 50 - p * 6;
-  const yPct = 50 + p * 3;
-  return `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
+  // Smooth centered cover framing across the 16:9 factory tour on mobile
+  void p;
+  return '50% 50%';
 }
 
 function smoothRange(value: number, start: number, end: number): number {

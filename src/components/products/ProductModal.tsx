@@ -54,7 +54,7 @@ export function ProductModal({
         {/* Top bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-5 bg-[#161513] border-b border-white/10">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#d4b278] mb-0.5">
+            <p className="text-xs font-semibold text-[#f2545b] mb-0.5">
               {currentProduct.category}
             </p>
             <h3
@@ -68,7 +68,7 @@ export function ProductModal({
             type="button"
             onClick={onClose}
             aria-label={`${t.products.modalClose} ${currentProduct.name}`}
-            className="w-10 h-10 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#f5f2eb] hover:bg-white/10 hover:border-[#d4b278]/50 transition-colors cursor-pointer shrink-0"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#f5f2eb] hover:bg-white/10 hover:border-[#e01b22]/50 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -92,7 +92,7 @@ export function ProductModal({
               <p className="text-sm font-medium text-[#c2bbb0] mb-1.5">
                 {t.products.primaryApplications}
               </p>
-              <p className="text-sm font-semibold text-[#ebd09e] leading-relaxed">
+              <p className="text-sm font-semibold text-[#ff6b70] leading-relaxed">
                 {currentProduct.applications.join(' · ')}
               </p>
             </div>
@@ -115,7 +115,7 @@ export function ProductModal({
                       className="flex items-start gap-2.5 text-sm text-[#f5f2eb]"
                     >
                       <Check
-                        className="w-4 h-4 text-[#d4b278] mt-1 shrink-0"
+                        className="w-4 h-4 text-[#f2545b] mt-1 shrink-0"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -133,7 +133,7 @@ export function ProductModal({
               <button
                 type="button"
                 onClick={() => onRequestConsultation(currentProduct.name)}
-                className="w-full h-12 inline-flex items-center justify-center gap-2.5 px-6 rounded-md bg-[#d4b278] text-[#090908] text-sm font-semibold hover:bg-[#ebd09e] transition-colors cursor-pointer"
+                className="w-full h-12 inline-flex items-center justify-center gap-2.5 px-6 rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
               >
                 <span>{t.products.modalInquire}</span>
                 <ArrowLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />

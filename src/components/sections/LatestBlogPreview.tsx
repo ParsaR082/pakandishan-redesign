@@ -74,14 +74,14 @@ export function LatestBlogPreview({ onNavigate }: LatestBlogPreviewProps) {
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                   <div>
                     <div className="flex items-center justify-between gap-3 text-sm mb-2.5">
-                      <span className="font-medium text-[#d4b278]">{cat}</span>
+                      <span className="font-medium text-[#f2545b]">{cat}</span>
                       <span className="text-[#c2bbb0] tabular-nums">
                         {language === 'fa'
                           ? `${formatNumber(article.readTimeMin)} دقیقه`
                           : `${article.readTimeMin} min read`}
                       </span>
                     </div>
-                    <h3 className="text-lg font-semibold text-[#f5f2eb] mb-2.5 leading-snug group-hover:text-[#ebd09e] transition-colors">
+                    <h3 className="text-lg font-semibold text-[#f5f2eb] mb-2.5 leading-snug group-hover:text-[#ff6b70] transition-colors">
                       {title}
                     </h3>
                     <p className="text-sm text-[#c2bbb0] leading-[1.8] line-clamp-3">
@@ -97,7 +97,7 @@ export function LatestBlogPreview({ onNavigate }: LatestBlogPreviewProps) {
                         e.stopPropagation();
                         onNavigate(href);
                       }}
-                      className="link-kinetic text-sm font-semibold text-[#d4b278] group-hover:text-[#f5f2eb] transition-colors py-1"
+                      className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors py-1"
                     >
                       <span>
                         {language === 'fa' ? 'مطالعه مقاله' : 'Read Article'}

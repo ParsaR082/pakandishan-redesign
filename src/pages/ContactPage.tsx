@@ -33,7 +33,7 @@ export function ContactPage() {
                 className="surface-panel panel-kinetic rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-2.5">
-                  <p className="text-sm font-semibold text-[#d4b278]">
+                  <p className="text-sm font-semibold text-[#f2545b]">
                     {pickLocale(office.role, language)}
                   </p>
                   <h2 className="text-lg font-bold text-[#f5f2eb]">
@@ -51,7 +51,7 @@ export function ContactPage() {
                   <a
                     href={`tel:${office.phone}`}
                     dir="ltr"
-                    className="font-semibold text-[#ebd09e] hover:text-[#f5f2eb] transition-colors tabular-nums"
+                    className="font-semibold text-[#ff6b70] hover:text-[#f5f2eb] transition-colors tabular-nums"
                   >
                     {language === 'fa' ? '۰۹۹۶۰۷۸۶۶۱۷' : '+98 996 078 6617'}
                   </a>

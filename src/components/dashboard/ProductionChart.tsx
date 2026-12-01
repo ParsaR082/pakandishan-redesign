@@ -95,7 +95,7 @@ export function ProductionChart({ data }: ProductionChartProps) {
         </div>
         <div className="flex items-center gap-5 text-sm text-[#c2bbb0]">
           <span className="inline-flex items-center gap-2">
-            <span className="w-3.5 h-0.5 bg-[#d4b278]" aria-hidden="true" />
+            <span className="w-3.5 h-0.5 bg-[#e01b22]" aria-hidden="true" />
             <span>{t.dashboard.chartActualLegend}</span>
           </span>
           <span className="inline-flex items-center gap-2">
@@ -119,8 +119,8 @@ export function ProductionChart({ data }: ProductionChartProps) {
         >
           <defs>
             <linearGradient id="pakGoldArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#d4b278" stopOpacity="0.28" />
-              <stop offset="95%" stopColor="#d4b278" stopOpacity="0" />
+              <stop offset="5%" stopColor="#f2545b" stopOpacity="0.28" />
+              <stop offset="95%" stopColor="#f2545b" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -169,7 +169,7 @@ export function ProductionChart({ data }: ProductionChartProps) {
           <path
             d={geometry.outputPath}
             fill="none"
-            stroke="#ebd09e"
+            stroke="#ff6b70"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
@@ -188,7 +188,7 @@ export function ProductionChart({ data }: ProductionChartProps) {
                 cx={activeCoord.x}
                 cy={activeCoord.y}
                 r="5"
-                fill="#ebd09e"
+                fill="#ff6b70"
                 stroke="#090908"
                 strokeWidth="2"
               />
@@ -207,7 +207,7 @@ export function ProductionChart({ data }: ProductionChartProps) {
                   x={pt.x}
                   y={CHART_HEIGHT - 8}
                   textAnchor="middle"
-                  fill={activeIndex === idx ? '#ebd09e' : '#c2bbb0'}
+                  fill={activeIndex === idx ? '#ff6b70' : '#c2bbb0'}
                   fontSize="12"
                   className="tabular-nums"
                 >
@@ -232,14 +232,14 @@ export function ProductionChart({ data }: ProductionChartProps) {
 
         {activePoint && activeCoord && (
           <div
-            className="pointer-events-none absolute top-2 z-20 rounded-md bg-[#1b1916] border border-[#d4b278]/45 px-3.5 py-2.5 text-sm"
+            className="pointer-events-none absolute top-2 z-20 rounded-md bg-[#1b1916] border border-[#e01b22]/45 px-3.5 py-2.5 text-sm"
             style={{
               left: `${Math.min(68, Math.max(8, (activeCoord.x / CHART_WIDTH) * 100 - 12))}%`,
               direction: isRTL ? 'rtl' : 'ltr',
               textAlign: isRTL ? 'right' : 'left',
             }}
           >
-            <p className="font-semibold text-[#ebd09e] mb-1">{activePoint.hour}</p>
+            <p className="font-semibold text-[#ff6b70] mb-1">{activePoint.hour}</p>
             <p className="text-[#f5f2eb] tabular-nums">
               {t.dashboard.chartActualLegend}:{' '}
               <span className="font-semibold">

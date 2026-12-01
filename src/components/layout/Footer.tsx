@@ -30,12 +30,13 @@ export function Footer({ onNavigate }: FooterProps) {
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
-              className="inline-flex items-center gap-3 group"
+              aria-label={brandInfo.name}
+              className="inline-flex items-center group"
             >
-              <BrandMark className="w-8 h-8" />
-              <span className="text-base font-bold text-[#f5f2eb] group-hover:text-[#ebd09e] transition-colors">
-                {brandInfo.name}
-              </span>
+              <BrandMark
+                alt={brandInfo.name}
+                className="h-11 sm:h-12 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+              />
             </a>
             <p className="text-sm sm:text-[15px] text-[#c2bbb0] leading-[1.85] max-w-sm">
               {t.footer.tagline}
@@ -53,7 +54,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href)}
-                    className="link-kinetic text-[#c2bbb0] hover:text-[#ebd09e] transition-colors"
+                    className="link-kinetic text-[#c2bbb0] hover:text-[#ff6b70] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -73,7 +74,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     href={`/products?category=${cat.id}`}
                     onClick={(e) => handleLinkClick(e, `/products?category=${cat.id}`)}
-                    className="link-kinetic text-[#c2bbb0] hover:text-[#ebd09e] transition-colors"
+                    className="link-kinetic text-[#c2bbb0] hover:text-[#ff6b70] transition-colors"
                   >
                     {pickLocale(cat.title, language)}
                   </a>
@@ -95,7 +96,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={brandInfo.phoneHref}
                   dir="ltr"
-                  className="inline-block text-[#ebd09e] hover:text-[#f5f2eb] font-medium transition-colors"
+                  className="inline-block text-[#ff6b70] hover:text-[#f5f2eb] font-medium transition-colors"
                 >
                   {brandInfo.phonePlaceholder}
                 </a>
@@ -106,7 +107,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={`https://${brandInfo.website}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#d4b278] hover:text-[#ebd09e] underline-offset-4 hover:underline transition-colors"
+                  className="text-[#f2545b] hover:text-[#ff6b70] underline-offset-4 hover:underline transition-colors"
                 >
                   {brandInfo.website}
                 </a>

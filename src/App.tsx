@@ -232,51 +232,50 @@ export default function App() {
     };
   }, [reducedMotion]);
 
-  // Lock persistent video background to dimmed final frame on all sub-pages
+  // Global GSAP ScrollTrigger scrubbing the full-site factory tour video from top (0) to bottom (1) across every page
   useEffect(() => {
-    if (!isHome) {
-      videoRef.current?.setProgress(1, true);
-      videoRef.current?.setPostHeroMode(true);
-      // Re-assert briefly after frame loader finishes on direct sub-page land
-      const timer = window.setTimeout(() => {
-        videoRef.current?.setProgress(1, true);
-        videoRef.current?.setPostHeroMode(true);
-      }, 350);
-      return () => window.clearTimeout(timer);
+    if (reducedMotion || typeof window === 'undefined') {
+      videoRef.current?.setProgress(0, true);
+      return;
     }
-  }, [isHome]);
 
-  // Safety sync on Home (desktop GSAP ScrollTrigger only; mobile uses native sticky scroll handler directly)
-  useEffect(() => {
-    if (!isHome || reducedMotion || typeof window === 'undefined') return;
-    if (window.innerWidth < 768) return;
+    const isMobile = window.innerWidth < 768;
+    videoRef.current?.setPostHeroMode(true);
 
-    let lockTicking = false;
-    let rafId = 0;
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        id: 'site-video-scrub',
+        start: 0,
+        end: () => Math.max(1, ScrollTrigger.maxScroll(window)),
+        scrub: isMobile ? true : 0.35,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          videoRef.current?.setProgress(self.progress, isMobile);
+        },
+      });
+    }, appRef);
 
-    const checkLock = () => {
-      lockTicking = false;
-      const heroTrigger = ScrollTrigger.getById('hero-video-scrub');
-      if (!heroTrigger) return;
-      if (window.scrollY >= heroTrigger.end - 2) {
-        videoRef.current?.setProgress(1, true);
-        videoRef.current?.setPostHeroMode(true);
-      }
-    };
+    // Refresh ScrollTrigger cleanly whenever lazy content or filters change document height
+    let refreshTimer = 0;
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => {
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 140);
+      });
+      ro.observe(document.body);
+    }
 
-    const enforcePostHeroLock = () => {
-      if (!lockTicking) {
-        lockTicking = true;
-        rafId = requestAnimationFrame(checkLock);
-      }
-    };
+    ScrollTrigger.refresh();
 
-    window.addEventListener('scroll', enforcePostHeroLock, { passive: true });
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', enforcePostHeroLock);
+      window.clearTimeout(refreshTimer);
+      ro?.disconnect();
+      ctx.revert();
     };
-  }, [isHome, reducedMotion]);
+  }, [pathname, belowFoldReady, reducedMotion]);
 
   // Choreographed one-shot scroll reveals on Home (Lead masked heading -> Support copy -> Organic wave grid)
   useEffect(() => {
@@ -471,11 +470,10 @@ export default function App() {
       return <ContactPage />;
     }
 
-    // Default: Home page with untouched GSAP 3D scroll video hero + authentic Pakandishan sections
+    // Default: Home page with live factory tour background + authentic Pakandishan sections
     return (
       <>
         <VideoHeroSection
-          videoRef={videoRef}
           onNavigate={handleNavigate}
           reducedMotion={reducedMotion}
         />
@@ -498,7 +496,7 @@ export default function App() {
 
       <a
         href="#main-content"
-        className={`sr-only focus:not-sr-only focus:fixed focus:top-4 ${isRTL ? 'focus:right-4' : 'focus:left-4'} focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#c5a46d] focus:text-[#090909] focus:rounded-md focus:font-semibold`}
+        className={`sr-only focus:not-sr-only focus:fixed focus:top-4 ${isRTL ? 'focus:right-4' : 'focus:left-4'} focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#e01b22] focus:text-white focus:rounded-md focus:font-semibold`}
       >
         {language === 'en'
           ? 'Skip to main content'
