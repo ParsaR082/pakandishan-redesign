@@ -21,12 +21,20 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- High-priority LCP hero poster preload per viewport -->
+    <!-- High-priority official brand logo preload for cinematic intro & navbar -->
     <link
       rel="preload"
       as="image"
       type="image/webp"
-      href="/assets/frames/tour-mobile/frame_0001.webp"
+      href="/assets/pakandishan/logo-official.webp"
+      fetchpriority="high"
+    />
+    <!-- High-priority LCP Hero background preload per viewport -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/pakandishan/hero-bg-mobile.webp"
       media="(max-width: 767px)"
       fetchpriority="high"
     />
@@ -34,7 +42,7 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/assets/frames/tour-desktop/frame_0001.webp"
+      href="/assets/pakandishan/hero-bg-desktop.webp"
       media="(min-width: 768px)"
       fetchpriority="high"
     />

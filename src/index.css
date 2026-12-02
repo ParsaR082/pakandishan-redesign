@@ -392,6 +392,67 @@
   animation: pageEnter 420ms var(--ease-out) 150ms both;
 }
 
+/* Interruptible Hero Entrance & Exit Transitions (compositor-only, retargets mid-scroll) */
+.hero-item {
+  transition-property: transform, opacity;
+  transition-duration: 460ms;
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--hero-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.hero-machine {
+  transition-property: transform, opacity;
+  transition-duration: 520ms;
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--hero-delay, 110ms);
+  will-change: transform, opacity;
+}
+
+[data-hero-state="pre"] .hero-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+[data-hero-state="entered"] .hero-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-hero-state="exited"] .hero-item {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  transition-duration: 320ms;
+  transition-delay: calc(var(--hero-delay, 0ms) * 0.45);
+}
+
+[data-hero-state="pre"] .hero-machine {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.96);
+}
+
+[data-hero-state="entered"] .hero-machine {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-hero-state="exited"] .hero-machine {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0) scale(0.96);
+  transition-duration: 340ms;
+  transition-delay: 40ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-item,
+  .hero-machine {
+    transition-property: opacity;
+    transition-duration: 220ms;
+    transition-delay: 0ms;
+    transform: none !important;
+  }
+}
+
 /* Gate ALL hover motion strictly to fine-pointer desktop devices */
 @media (hover: hover) and (pointer: fine) {
   .btn-kinetic:hover .kinetic-roll-line--main,
@@ -462,6 +523,46 @@
     opacity: 1;
     transform: scaleX(1);
   }
+
+  /* Synchronized staggered typography motion on card hover */
+  :is(.reveal-card, .panel-kinetic, article.group):hover h3,
+  :is(.reveal-card, .panel-kinetic, article.group):hover h4 {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  :is(.reveal-card, .panel-kinetic, article.group):hover p {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  :is(.reveal-card, .panel-kinetic, article.group):hover .tabular-nums {
+    transform: translate3d(0, -3px, 0);
+    color: #ff6b70;
+  }
+
+  [dir="rtl"] :is(.reveal-card, .panel-kinetic, article.group):hover .link-kinetic {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  [dir="ltr"] :is(.reveal-card, .panel-kinetic, article.group):hover .link-kinetic {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+:is(.reveal-card, .panel-kinetic, article.group) h3,
+:is(.reveal-card, .panel-kinetic, article.group) h4 {
+  transition: transform 280ms var(--ease-out), color 220ms ease;
+}
+
+:is(.reveal-card, .panel-kinetic, article.group) p {
+  transition: transform 300ms var(--ease-out) 35ms, color 220ms ease, opacity 240ms ease;
+}
+
+:is(.reveal-card, .panel-kinetic, article.group) .tabular-nums {
+  transition: transform 260ms var(--ease-out) 20ms, color 220ms ease;
+}
+
+:is(.reveal-card, .panel-kinetic, article.group) .link-kinetic {
+  transition: transform 280ms var(--ease-out) 50ms, color 220ms ease;
 }
 
 .floating-machine-img {

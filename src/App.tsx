@@ -16,7 +16,13 @@ import {
   PersistentVideoBackground,
   PersistentVideoHandle,
 } from './components/video/PersistentVideoBackground';
+import { ScrollSectionBackground } from './components/video/ScrollSectionBackground';
 import { VideoHeroSection } from './components/hero/VideoHeroSection';
+import {
+  INTRO_ENABLED,
+  INTRO_STORAGE_KEY,
+  LogoIntro,
+} from './components/intro/LogoIntro';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
 import { useLanguage } from './context/LanguageContext';
 import { useRouter } from './context/RouterContext';
@@ -117,14 +123,28 @@ function HomeBelowFoldContent({
 
   return (
     <>
-      <DashboardSection />
-      <TechnologySection onNavigate={onNavigate} />
-      <ProductShowcase onNavigate={onNavigate} />
-      <CategoryGrid onNavigate={onNavigate} />
-      <AdvantagesSection onNavigate={onNavigate} />
-      <ShowcaseSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
-      <LatestBlogPreview onNavigate={onNavigate} />
-      <ContactSection onNavigate={onNavigate} />
+      <ScrollSectionBackground
+        imageSrc="/assets/pakandishan/section-bg-1.webp"
+        mobileImageSrc="/assets/pakandishan/section-bg-1-mobile.webp"
+        overlayOpacity={0.34}
+      >
+        <DashboardSection />
+        <TechnologySection onNavigate={onNavigate} />
+        <ProductShowcase onNavigate={onNavigate} />
+        <CategoryGrid onNavigate={onNavigate} />
+      </ScrollSectionBackground>
+
+      <ScrollSectionBackground
+        imageSrc="/assets/pakandishan/section-bg-2.webp"
+        mobileImageSrc="/assets/pakandishan/section-bg-2-mobile.webp"
+        overlayOpacity={0.34}
+      >
+        <AdvantagesSection onNavigate={onNavigate} />
+        <ShowcaseSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
+        <LatestBlogPreview onNavigate={onNavigate} />
+        <ContactSection onNavigate={onNavigate} />
+        <Footer onNavigate={onNavigate} />
+      </ScrollSectionBackground>
     </>
   );
 }
@@ -139,6 +159,15 @@ export default function App() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [belowFoldReady, setBelowFoldReady] = useState(false);
+  const [showIntro, setShowIntro] = useState(() => {
+    if (!INTRO_ENABLED || typeof window === 'undefined') return false;
+    if (window.location.pathname !== '/') return false;
+    try {
+      return sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
 
   const isHome = pathname === '/';
 
@@ -232,30 +261,23 @@ export default function App() {
     };
   }, [reducedMotion]);
 
-  // Global GSAP ScrollTrigger scrubbing the full-site factory tour video from top (0) to bottom (1) across every page
+  // Dynamic background dimming: light black veil in Hero on Home, normal dark veil below Hero and on sub-pages
   useEffect(() => {
-    if (reducedMotion || typeof window === 'undefined') {
-      videoRef.current?.setProgress(0, true);
-      return;
-    }
+    if (typeof window === 'undefined') return;
 
-    const isMobile = window.innerWidth < 768;
-    videoRef.current?.setPostHeroMode(true);
+    const updateVeilMode = () => {
+      if (!isHome) {
+        videoRef.current?.setPostHeroMode(true);
+        return;
+      }
+      const threshold = Math.max(220, window.innerHeight * 0.45);
+      videoRef.current?.setPostHeroMode(window.scrollY > threshold);
+    };
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        id: 'site-video-scrub',
-        start: 0,
-        end: () => Math.max(1, ScrollTrigger.maxScroll(window)),
-        scrub: isMobile ? true : 0.35,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          videoRef.current?.setProgress(self.progress, isMobile);
-        },
-      });
-    }, appRef);
+    updateVeilMode();
+    window.addEventListener('scroll', updateVeilMode, { passive: true });
+    window.addEventListener('resize', updateVeilMode, { passive: true });
 
-    // Refresh ScrollTrigger cleanly whenever lazy content or filters change document height
     let refreshTimer = 0;
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
@@ -268,14 +290,13 @@ export default function App() {
       ro.observe(document.body);
     }
 
-    ScrollTrigger.refresh();
-
     return () => {
+      window.removeEventListener('scroll', updateVeilMode);
+      window.removeEventListener('resize', updateVeilMode);
       window.clearTimeout(refreshTimer);
       ro?.disconnect();
-      ctx.revert();
     };
-  }, [pathname, belowFoldReady, reducedMotion]);
+  }, [isHome, pathname, belowFoldReady]);
 
   // Choreographed one-shot scroll reveals on Home (Lead masked heading -> Support copy -> Organic wave grid)
   useEffect(() => {
@@ -490,9 +511,15 @@ export default function App() {
 
   return (
     <div ref={appRef} className="relative min-h-screen text-[#f4f0e8]" dir={direction}>
+      {showIntro && isHome && (
+        <LogoIntro
+          reducedMotion={reducedMotion}
+          onComplete={() => setShowIntro(false)}
+        />
+      )}
       <ScrollProgressBar />
-      {/* Persistent Full-Screen Fixed Video Background (lives from Hero through Footer and across sub-pages) */}
-      <PersistentVideoBackground ref={videoRef} reducedMotion={reducedMotion} />
+      {/* Persistent Full-Screen Fixed Factory Background (lives from Hero through Footer and across sub-pages) */}
+      <PersistentVideoBackground ref={videoRef} />
 
       <a
         href="#main-content"
@@ -536,9 +563,11 @@ export default function App() {
           </Suspense>
         </main>
 
-        <Suspense fallback={null}>
-          <Footer onNavigate={handleNavigate} />
-        </Suspense>
+        {!isHome && (
+          <Suspense fallback={null}>
+            <Footer onNavigate={handleNavigate} />
+          </Suspense>
+        )}
       </div>
     </div>
   );

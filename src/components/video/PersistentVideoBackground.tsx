@@ -1,633 +1,70 @@
 import {
   forwardRef,
   useCallback,
-  useEffect,
   useImperativeHandle,
   useRef,
-  useState,
-} from 'react';
-import {
-  DESKTOP_VIDEO_FRAMES,
-  MOBILE_VIDEO_FRAMES,
-  VIDEO_SCROLL_CONFIG,
-  clamp01,
-  computeTargetFrameIndex,
-  getFrameFileName,
-  getTotalFrames,
-} from '../../lib/videoScroll';
+} from "react";
 
 export interface PersistentVideoHandle {
   setProgress: (progress: number, immediate?: boolean) => void;
   setPostHeroMode: (isPostHero: boolean) => void;
 }
 
-interface PersistentVideoBackgroundProps {
-  reducedMotion: boolean;
-}
+const DESKTOP_BG_URL = "/assets/pakandishan/factory-bg-desktop.webp";
+const MOBILE_BG_URL = "/assets/pakandishan/factory-bg-mobile.webp";
 
-type DecodedFrame = ImageBitmap | HTMLImageElement;
+// Hero has a light black veil so the factory facade shines through; below Hero & sub-pages use a normal darker veil for crisp typography.
+const HERO_VEIL_OPACITY = "0.42";
+const POST_HERO_VEIL_OPACITY = "0.88";
 
-function isFrameReady(frame: DecodedFrame | null): frame is DecodedFrame {
-  if (!frame) return false;
-  if (typeof ImageBitmap !== 'undefined' && frame instanceof ImageBitmap) {
-    return frame.width > 0 && frame.height > 0;
-  }
-  const img = frame as HTMLImageElement;
-  return img.complete && img.naturalWidth > 0;
-}
+export const PersistentVideoBackground = forwardRef<PersistentVideoHandle>(
+  function PersistentVideoBackground(_, ref) {
+    const veilRef = useRef<HTMLDivElement | null>(null);
+    const isPostHeroRef = useRef<boolean>(false);
 
-function getFrameDimensions(frame: DecodedFrame): { w: number; h: number } {
-  if (typeof ImageBitmap !== 'undefined' && frame instanceof ImageBitmap) {
-    return { w: frame.width, h: frame.height };
-  }
-  const img = frame as HTMLImageElement;
-  return { w: img.naturalWidth || 1280, h: img.naturalHeight || 720 };
-}
+    const setPostHeroMode = useCallback((isPostHero: boolean) => {
+      if (isPostHeroRef.current === isPostHero) return;
+      isPostHeroRef.current = isPostHero;
+      const veil = veilRef.current;
+      if (veil) {
+        veil.style.opacity = isPostHero
+          ? POST_HERO_VEIL_OPACITY
+          : HERO_VEIL_OPACITY;
+      }
+    }, []);
 
-function closeFrame(frame: DecodedFrame | null) {
-  if (
-    frame &&
-    typeof ImageBitmap !== 'undefined' &&
-    frame instanceof ImageBitmap
-  ) {
-    try {
-      frame.close();
-    } catch {
-      // Ignore already-closed bitmaps
-    }
-  }
-}
-
-export const PersistentVideoBackground = forwardRef<
-  PersistentVideoHandle,
-  PersistentVideoBackgroundProps
->(function PersistentVideoBackground({ reducedMotion }, ref) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
-  const posterRef = useRef<HTMLPictureElement>(null);
-  const veilRef = useRef<HTMLDivElement>(null);
-
-  const [hasError, setHasError] = useState(false);
-
-  const desktopFramesRef = useRef<(DecodedFrame | null)[]>(
-    new Array(DESKTOP_VIDEO_FRAMES).fill(null)
-  );
-  const mobileFramesRef = useRef<(DecodedFrame | null)[]>(
-    new Array(MOBILE_VIDEO_FRAMES).fill(null)
-  );
-  const isMobileRef = useRef<boolean>(
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
-  );
-
-  const isReadyRef = useRef<boolean>(false);
-  const progressRef = useRef<number>(reducedMotion ? 1 : 0);
-  const targetFrameRef = useRef<number>(
-    reducedMotion ? getTotalFrames(isMobileRef.current) - 1 : 0
-  );
-  const displayedFrameRef = useRef<number>(
-    reducedMotion ? getTotalFrames(isMobileRef.current) - 1 : 0
-  );
-  const rafIdRef = useRef<number>(0);
-  const posterHiddenRef = useRef<boolean>(false);
-  const settledAttrRef = useRef<boolean>(reducedMotion);
-  const dimensionsRef = useRef<{
-    cW: number;
-    cH: number;
-    windowWidth: number;
-  }>({
-    cW: 0,
-    cH: 0,
-    windowWidth: typeof window !== 'undefined' ? window.innerWidth : 1280,
-  });
-  const lastDrawnFrameObjRef = useRef<DecodedFrame | null>(null);
-  const postHeroRef = useRef<boolean>(true);
-
-  const updateDimensions = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const winW = typeof window !== 'undefined' ? window.innerWidth : 1280;
-    const isMobile = winW < 768;
-    // DPR 1.0 on mobile cuts GPU pixel fill-rate by up to 75% on Retina screens while staying crisp
-    const maxDpr = isMobile ? 1 : 1.75;
-    const dpr = Math.min(
-      typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1,
-      maxDpr
+    useImperativeHandle(
+      ref,
+      () => ({
+        setProgress: () => {},
+        setPostHeroMode,
+      }),
+      [setPostHeroMode]
     );
 
-    const rect = canvas.getBoundingClientRect();
-    const targetW = Math.max(1, Math.round((rect.width || winW) * dpr));
-    const stableH = Math.max(
-      rect.height || 0,
-      typeof window !== 'undefined' ? window.innerHeight : 720
-    );
-    const targetH = Math.max(1, Math.round(stableH * dpr));
-
-    if (canvas.width !== targetW || canvas.height !== targetH) {
-      canvas.width = targetW;
-      canvas.height = targetH;
-      lastDrawnFrameObjRef.current = null;
-    }
-
-    if (!ctxRef.current) {
-      ctxRef.current = canvas.getContext('2d', {
-        alpha: false,
-        desynchronized: isMobile,
-      });
-    }
-
-    if (ctxRef.current && isMobile) {
-      ctxRef.current.imageSmoothingQuality = 'low';
-    }
-
-    dimensionsRef.current = {
-      cW: targetW,
-      cH: targetH,
-      windowWidth: winW,
-    };
-  }, []);
-
-  const drawFrame = useCallback(
-    (frameFloat: number, force = false) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-
-      let ctx = ctxRef.current;
-      if (!ctx) {
-        ctx = canvas.getContext('2d', {
-          alpha: false,
-          desynchronized: isMobileRef.current,
-        });
-        ctxRef.current = ctx;
-      }
-      if (!ctx) return;
-
-      const isMobile = isMobileRef.current;
-      const totalFrames = getTotalFrames(isMobile);
-      const targetIdx = Math.max(
-        0,
-        Math.min(totalFrames - 1, Math.round(frameFloat))
-      );
-
-      const primarySet = isMobile
-        ? mobileFramesRef.current
-        : desktopFramesRef.current;
-      const secondarySet = isMobile
-        ? desktopFramesRef.current
-        : mobileFramesRef.current;
-
-      // Exact frame or nearest pre-decoded neighbour
-      let bestFrame: DecodedFrame | null = primarySet[targetIdx] ?? null;
-      if (!isFrameReady(bestFrame)) {
-        bestFrame = null;
-        for (let radius = 1; radius < totalFrames; radius++) {
-          const prev = targetIdx - radius;
-          if (prev >= 0 && isFrameReady(primarySet[prev])) {
-            bestFrame = primarySet[prev];
-            break;
-          }
-          const next = targetIdx + radius;
-          if (next < totalFrames && isFrameReady(primarySet[next])) {
-            bestFrame = primarySet[next];
-            break;
-          }
-        }
-      }
-
-      if (!bestFrame) {
-        const secTotal = secondarySet.length;
-        const mappedIdx = Math.min(
-          secTotal - 1,
-          Math.round((targetIdx / Math.max(1, totalFrames - 1)) * (secTotal - 1))
-        );
-        if (isFrameReady(secondarySet[mappedIdx])) {
-          bestFrame = secondarySet[mappedIdx];
-        } else {
-          for (let radius = 1; radius < secTotal; radius++) {
-            const prev = mappedIdx - radius;
-            if (prev >= 0 && isFrameReady(secondarySet[prev])) {
-              bestFrame = secondarySet[prev];
-              break;
-            }
-            const next = mappedIdx + radius;
-            if (next < secTotal && isFrameReady(secondarySet[next])) {
-              bestFrame = secondarySet[next];
-              break;
-            }
-          }
-        }
-      }
-
-      if (!bestFrame) return;
-
-      // Skip redundant GPU blit if exact same decoded bitmap is already painted
-      if (!force && bestFrame === lastDrawnFrameObjRef.current) {
-        return;
-      }
-
-      let dims = dimensionsRef.current;
-      if (dims.cW === 0 || dims.cH === 0) {
-        updateDimensions();
-        dims = dimensionsRef.current;
-      }
-
-      const cW = dims.cW || canvas.width || 1280;
-      const cH = dims.cH || canvas.height || 720;
-      const { w: imgW, h: imgH } = getFrameDimensions(bestFrame);
-
-      // Centered cover-fit geometry
-      const scale = Math.max(cW / imgW, cH / imgH);
-      const renderW = imgW * scale;
-      const renderH = imgH * scale;
-      const offsetX = (cW - renderW) * 0.5;
-      const offsetY = (cH - renderH) * 0.5;
-
-      ctx.drawImage(bestFrame, offsetX, offsetY, renderW, renderH);
-      lastDrawnFrameObjRef.current = bestFrame;
-
-      // Hide initial LCP poster once canvas has painted cleanly
-      if (
-        !posterHiddenRef.current &&
-        posterRef.current &&
-        (targetIdx > 0 || reducedMotion)
-      ) {
-        posterHiddenRef.current = true;
-        posterRef.current.style.opacity = '0';
-        posterRef.current.style.visibility = 'hidden';
-      }
-
-      const isNowSettled = progressRef.current >= 0.98;
-      if (settledAttrRef.current !== isNowSettled && wrapperRef.current) {
-        settledAttrRef.current = isNowSettled;
-        wrapperRef.current.dataset.settled = isNowSettled ? 'true' : 'false';
-        wrapperRef.current.dataset.frame = String(targetIdx);
-      }
-    },
-    [reducedMotion, updateDimensions]
-  );
-
-  const stopScrubLoop = () => {
-    if (rafIdRef.current) {
-      cancelAnimationFrame(rafIdRef.current);
-      rafIdRef.current = 0;
-    }
-  };
-
-  const startScrubLoop = useCallback(() => {
-    if (rafIdRef.current) return;
-
-    const step = () => {
-      rafIdRef.current = 0;
-      const target = targetFrameRef.current;
-      const current = displayedFrameRef.current;
-      const diff = target - current;
-
-      if (Math.abs(diff) < 0.08) {
-        displayedFrameRef.current = target;
-        drawFrame(target);
-        return;
-      }
-
-      const next = current + diff * VIDEO_SCROLL_CONFIG.scrubLerpFactor;
-      displayedFrameRef.current = next;
-      drawFrame(next);
-      rafIdRef.current = requestAnimationFrame(step);
-    };
-
-    rafIdRef.current = requestAnimationFrame(step);
-  }, [drawFrame]);
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      setProgress(rawProgress: number, immediate = false) {
-        const p = reducedMotion ? 0 : clamp01(rawProgress);
-        progressRef.current = p;
-
-        const isMobile = isMobileRef.current;
-        const totalFrames = getTotalFrames(isMobile);
-        const nextTarget = computeTargetFrameIndex(p, totalFrames);
-        targetFrameRef.current = nextTarget;
-
-        // On mobile: direct 1:1 GPU blit synced to GSAP/native scroll (zero secondary lerp lag)
-        if (immediate || isMobile || reducedMotion || !isReadyRef.current) {
-          stopScrubLoop();
-          displayedFrameRef.current = nextTarget;
-          drawFrame(nextTarget);
-        } else {
-          startScrubLoop();
-        }
-      },
-      setPostHeroMode(isPostHero: boolean) {
-        postHeroRef.current = isPostHero;
-        if (!veilRef.current) return;
-        veilRef.current.style.opacity = isPostHero ? '1' : '0.82';
-      },
-    }),
-    [reducedMotion, drawFrame, startScrubLoop]
-  );
-
-  // Off-main-thread ImageBitmap progressive frame decoder:
-  // 1. Frame 0 paints immediately via <picture> LCP poster + first ImageBitmap decode.
-  // 2. Streams 24 anchor keyframes across the full 75s video right after first paint (60ms),
-  //    then even frames, then odd frames — prioritizing frames closest to scroll position.
-  useEffect(() => {
-    let isCancelled = false;
-    const preloadedModes = new Set<'mobile' | 'desktop'>();
-    const pendingInFlight = new Set<string>();
-    const supportsBitmap = typeof createImageBitmap === 'function';
-
-    const decodeToFrame = async (url: string): Promise<DecodedFrame> => {
-      if (supportsBitmap) {
-        try {
-          const res = await fetch(url, { cache: 'force-cache' });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const blob = await res.blob();
-          return await createImageBitmap(blob);
-        } catch {
-          // Fall through to HTMLImageElement decode fallback
-        }
-      }
-
-      return new Promise<HTMLImageElement>((resolve, reject) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = url;
-        img.onload = () => {
-          if (typeof img.decode === 'function') {
-            img
-              .decode()
-              .then(() => resolve(img))
-              .catch(() => resolve(img));
-          } else {
-            resolve(img);
-          }
-        };
-        img.onerror = () => reject(new Error(`Failed to load ${url}`));
-      });
-    };
-
-    const loadSingleFrame = (
-      idx: number,
-      isMobile: boolean
-    ): Promise<DecodedFrame | null> => {
-      const cache = isMobile
-        ? mobileFramesRef.current
-        : desktopFramesRef.current;
-      const key = `${isMobile ? 'm' : 'd'}_${idx}`;
-
-      if (isFrameReady(cache[idx])) {
-        return Promise.resolve(cache[idx]);
-      }
-
-      if (pendingInFlight.has(key)) {
-        return Promise.resolve(cache[idx]);
-      }
-      pendingInFlight.add(key);
-
-      const url = getFrameFileName(idx, isMobile);
-      return decodeToFrame(url)
-        .then((frame) => {
-          pendingInFlight.delete(key);
-          if (isCancelled) {
-            closeFrame(frame);
-            return null;
-          }
-          cache[idx] = frame;
-          if (
-            isMobile === isMobileRef.current &&
-            Math.abs(idx - Math.round(displayedFrameRef.current)) <= 2
-          ) {
-            drawFrame(displayedFrameRef.current);
-          }
-          return frame;
-        })
-        .catch(() => {
-          pendingInFlight.delete(key);
-          return null;
-        });
-    };
-
-    const runBackgroundQueue = (isMobile: boolean) => {
-      const modeKey = isMobile ? 'mobile' : 'desktop';
-      if (preloadedModes.has(modeKey) || isCancelled) return;
-      preloadedModes.add(modeKey);
-
-      const cache = isMobile
-        ? mobileFramesRef.current
-        : desktopFramesRef.current;
-      const total = getTotalFrames(isMobile);
-      const batchSize = isMobile ? 6 : 8;
-
-      const ordered: number[] = [];
-      const seen = new Set<number>();
-      const pushIfNeeded = (i: number) => {
-        if (i >= 0 && i < total && !seen.has(i) && !isFrameReady(cache[i])) {
-          seen.add(i);
-          ordered.push(i);
-        }
-      };
-
-      const anchorStep = Math.max(1, Math.floor(total / 24));
-      for (let i = 0; i < total; i += anchorStep) pushIfNeeded(i);
-      pushIfNeeded(total - 1);
-      for (let i = 0; i < total; i += 2) pushIfNeeded(i);
-      for (let i = 1; i < total; i += 2) pushIfNeeded(i);
-
-      let cursor = 0;
-      const pump = () => {
-        if (isCancelled || isMobile !== isMobileRef.current) return;
-        if (cursor >= ordered.length) return;
-
-        const focus = targetFrameRef.current;
-        const immediateSlice: number[] = [];
-        for (let delta = 0; delta <= 5 && immediateSlice.length < batchSize; delta++) {
-          const candidates = delta === 0 ? [focus] : [focus + delta, focus - delta];
-          for (const c of candidates) {
-            if (
-              c >= 0 &&
-              c < total &&
-              !isFrameReady(cache[c]) &&
-              !pendingInFlight.has(`${isMobile ? 'm' : 'd'}_${c}`) &&
-              !immediateSlice.includes(c)
-            ) {
-              immediateSlice.push(c);
-            }
-          }
-        }
-
-        const slice =
-          immediateSlice.length > 0
-            ? immediateSlice
-            : ordered.slice(cursor, (cursor += batchSize));
-
-        Promise.allSettled(slice.map((i) => loadSingleFrame(i, isMobile))).then(
-          () => {
-            if (isCancelled) return;
-            setTimeout(pump, isMobile ? 10 : 6);
-          }
-        );
-      };
-
-      pump();
-    };
-
-    const bootMode = (isMobile: boolean) => {
-      const initialFrame = 0;
-
-      loadSingleFrame(initialFrame, isMobile)
-        .then((frame) => {
-          if (isCancelled) return;
-          if (!frame) {
-            setHasError(true);
-            return;
-          }
-          isReadyRef.current = true;
-          updateDimensions();
-          drawFrame(displayedFrameRef.current || initialFrame, true);
-
-          if (wrapperRef.current) {
-            wrapperRef.current.dataset.ready = 'true';
-            wrapperRef.current.dataset.duration = '75.720';
-            wrapperRef.current.dataset.mode = isMobile ? 'mobile' : 'desktop';
-            wrapperRef.current.dataset.frame = String(
-              Math.round(displayedFrameRef.current || initialFrame)
-            );
-          }
-
-          if (reducedMotion) return;
-
-          window.setTimeout(() => {
-            if (!isCancelled) {
-              runBackgroundQueue(isMobile);
-            }
-          }, 60);
-        })
-        .catch(() => {
-          if (!isCancelled) {
-            setHasError(true);
-          }
-        });
-    };
-
-    const initialIsMobile =
-      typeof window !== 'undefined' ? window.innerWidth < 768 : false;
-    isMobileRef.current = initialIsMobile;
-    bootMode(initialIsMobile);
-
-    let resizeTimer = 0;
-    const handleResize = () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        if (isCancelled) return;
-        const winW = window.innerWidth;
-        const newIsMobile = winW < 768;
-
-        // Ignore vertical-only mobile address-bar collapse/expand resizes
-        if (
-          newIsMobile &&
-          isMobileRef.current &&
-          Math.abs(winW - dimensionsRef.current.windowWidth) <= 2
-        ) {
-          return;
-        }
-
-        if (newIsMobile !== isMobileRef.current) {
-          isMobileRef.current = newIsMobile;
-          const total = getTotalFrames(newIsMobile);
-          const mapped = computeTargetFrameIndex(progressRef.current, total);
-          targetFrameRef.current = mapped;
-          displayedFrameRef.current = mapped;
-          if (wrapperRef.current) {
-            wrapperRef.current.dataset.mode = newIsMobile ? 'mobile' : 'desktop';
-          }
-          bootMode(newIsMobile);
-        }
-        updateDimensions();
-        drawFrame(displayedFrameRef.current, true);
-      }, 140);
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
-
-    const mobileFrames = mobileFramesRef.current;
-    const desktopFrames = desktopFramesRef.current;
-
-    return () => {
-      isCancelled = true;
-      window.clearTimeout(resizeTimer);
-      stopScrubLoop();
-      window.removeEventListener('resize', handleResize);
-      for (let i = 0; i < mobileFrames.length; i++) {
-        closeFrame(mobileFrames[i]);
-        mobileFrames[i] = null;
-      }
-      for (let i = 0; i < desktopFrames.length; i++) {
-        closeFrame(desktopFrames[i]);
-        desktopFrames[i] = null;
-      }
-    };
-  }, [reducedMotion, drawFrame, updateDimensions]);
-
-  return (
-    <div
-      ref={wrapperRef}
-      data-testid="persistent-bg-video"
-      data-ready="true"
-      data-progress={reducedMotion ? '0.0000' : '0.0000'}
-      data-current-time="0.000"
-      data-settled={reducedMotion ? 'true' : 'false'}
-      aria-hidden="true"
-      className="bg-video-stage fixed top-0 inset-x-0 z-0 w-full overflow-hidden bg-[#060606] pointer-events-none select-none"
-    >
-      {hasError ? (
-        <img
-          src="/assets/frames/tour-desktop/frame_0001.webp"
-          alt=""
-          className="w-full h-full object-cover object-center opacity-60"
-        />
-      ) : (
-        <>
-          <canvas
-            ref={canvasRef}
-            id="pakandishan-bg-canvas"
-            className="w-full h-full block"
-          />
-          {/* Immediate LCP Poster (Frame 0) */}
-          <picture
-            ref={posterRef}
-            className="absolute inset-0 w-full h-full pointer-events-none"
-            style={{
-              opacity: reducedMotion ? 0 : 1,
-              visibility: reducedMotion ? 'hidden' : 'visible',
-            }}
-          >
-            <source
-              media="(max-width: 767px)"
-              srcSet="/assets/frames/tour-mobile/frame_0001.webp"
-              type="image/webp"
-            />
-            <img
-              src="/assets/frames/tour-desktop/frame_0001.webp"
-              alt=""
-              width={1280}
-              height={720}
-              fetchPriority="high"
-              loading="eager"
-              decoding="sync"
-              className="w-full h-full object-cover object-center"
-            />
-          </picture>
-        </>
-      )}
-
-      {/* Permanent subtle dark readability veil so the factory tour stays atmospheric and all foreground typography/cutouts pop clearly */}
+    return (
       <div
-        ref={veilRef}
-        className="absolute inset-0 bg-[#060606]/58 transition-opacity duration-500 pointer-events-none"
-        style={{ opacity: 0.88 }}
-      />
-    </div>
-  );
-});
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#060606]"
+      >
+        <picture className="block h-full w-full">
+          <source media="(max-width: 767px)" srcSet={MOBILE_BG_URL} />
+          <img
+            src={DESKTOP_BG_URL}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center brightness-[0.86] contrast-[1.06]"
+          />
+        </picture>
+
+        {/* Dynamic black dimming veil: subtle in Hero, normal dark below Hero and on sub-pages */}
+        <div
+          ref={veilRef}
+          className="pointer-events-none absolute inset-0 bg-[#060606]/78 transition-opacity duration-500"
+          style={{ opacity: HERO_VEIL_OPACITY }}
+        />
+      </div>
+    );
+  }
+);

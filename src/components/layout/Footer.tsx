@@ -21,7 +21,7 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       role="contentinfo"
-      className="bg-[#090908]/82 pt-20 pb-12"
+      className="bg-[#090908]/52 border-t border-white/10 pt-20 pb-12"
     >
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16">

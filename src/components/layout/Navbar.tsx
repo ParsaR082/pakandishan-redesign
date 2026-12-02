@@ -18,31 +18,12 @@ export function Navbar({
   onNavigate,
   onOpenMobileMenu,
   mobileMenuOpen,
-  forceVisible = false,
 }: NavbarProps) {
   const { language, setLanguage, supportedLanguages, t } = useLanguage();
-  const [isVisible, setIsVisible] = useState(forceVisible);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const langDropdownRef = useRef<HTMLDivElement>(null);
   const navItems = getNavItems(language);
-
-  useEffect(() => {
-    if (forceVisible) {
-      setIsVisible(true);
-      return;
-    }
-    let lastVisible = window.scrollY > 90;
-    setIsVisible(lastVisible);
-    const onScroll = () => {
-      const shouldBeVisible = window.scrollY > 90;
-      if (shouldBeVisible !== lastVisible) {
-        lastVisible = shouldBeVisible;
-        setIsVisible(shouldBeVisible);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [forceVisible]);
+  const isVisible = true;
 
   useEffect(() => {
     if (!langDropdownOpen) return;
