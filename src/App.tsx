@@ -24,6 +24,7 @@ import {
   LogoIntro,
 } from './components/intro/LogoIntro';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
+import { NeonCursorTrail } from './components/ui/NeonCursorTrail';
 import { useLanguage } from './context/LanguageContext';
 import { useRouter } from './context/RouterContext';
 import { getBlogBySlug, getProductBySlug, pickLocale } from './data/pakandishanCatalog';
@@ -518,6 +519,7 @@ export default function App() {
         />
       )}
       <ScrollProgressBar />
+      <NeonCursorTrail reducedMotion={reducedMotion} />
       {/* Persistent Full-Screen Fixed Factory Background (lives from Hero through Footer and across sub-pages) */}
       <PersistentVideoBackground ref={videoRef} />
 
