@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Globe, Menu } from 'lucide-react';
+import { ChevronDown, Globe, Menu, Search } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { getNavItems } from '../../data/navigation';
 import { BrandMark } from '../ui/BrandMark';
 import { KineticButton } from '../ui/KineticButton';
+import { buildLocalizedPath } from '../../lib/routes';
 
 interface NavbarProps {
   activeSection: string;
   onNavigate: (href: string) => void;
   onOpenMobileMenu: () => void;
+  onOpenSearch?: () => void;
   mobileMenuOpen: boolean;
   forceVisible?: boolean;
 }
@@ -17,6 +19,7 @@ export function Navbar({
   activeSection,
   onNavigate,
   onOpenMobileMenu,
+  onOpenSearch,
   mobileMenuOpen,
 }: NavbarProps) {
   const { language, setLanguage, supportedLanguages, t } = useLanguage();
@@ -48,7 +51,7 @@ export function Navbar({
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 px-3 sm:px-6 lg:px-10 pt-3 pointer-events-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed top-0 inset-x-0 z-50 px-3 sm:px-6 lg:px-10 pt-3 pb-2 bg-gradient-to-b from-[#090908] via-[#090908]/92 to-transparent pointer-events-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible
           ? 'translate-y-0 opacity-100'
           : '-translate-y-[120%] opacity-0'
@@ -58,7 +61,7 @@ export function Navbar({
       <div className="pointer-events-auto mx-auto w-full max-w-[1200px] h-[60px] sm:h-[68px] px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 sm:gap-4 rounded-lg glass-nav-scrolled">
         {/* Official Pakandishan Logo */}
         <a
-          href="/"
+          href={buildLocalizedPath('/', language)}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
@@ -82,13 +85,13 @@ export function Navbar({
             return (
               <a
                 key={item.id}
-                href={item.href}
+                href={buildLocalizedPath(item.href, language)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(item.href);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`group relative py-2 transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                className={`group relative inline-flex items-center min-h-[44px] px-1 transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#ff6b70] font-semibold'
                     : 'text-[#c2bbb0] hover:text-[#f5f2eb]'
@@ -116,8 +119,18 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Action Zone: Multi-Language Selector + Desktop CTA (strictly wrapper-hidden on mobile) + Drawer Trigger */}
+        {/* Action Zone: Quick Search + Multi-Language Selector + Desktop CTA + Drawer Trigger */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {onOpenSearch && (
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label={language === 'fa' ? 'جستجو در سایت' : 'Search site'}
+              className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-white/15 bg-[#141311] text-[#f5f2eb] hover:bg-[#1f1d1a] hover:border-[#e01b22]/60 transition-colors shrink-0 cursor-pointer"
+            >
+              <Search className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
           <div className="relative shrink-0" ref={langDropdownRef}>
             <button
               type="button"
@@ -125,9 +138,9 @@ export function Navbar({
               aria-expanded={langDropdownOpen}
               aria-haspopup="listbox"
               aria-label="Select Language"
-              className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-md border border-white/15 bg-[#141311] hover:bg-[#1f1d1a] hover:border-[#e01b22]/60 text-xs sm:text-sm font-medium text-[#f5f2eb] transition-colors cursor-pointer select-none"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-md border border-white/15 bg-[#141311] hover:bg-[#1f1d1a] hover:border-[#e01b22]/60 text-xs sm:text-sm font-medium text-[#f5f2eb] transition-colors cursor-pointer select-none"
             >
-              <Globe className="w-3.5 h-3.5 text-[#f2545b] shrink-0" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-[#ff7a80] shrink-0" aria-hidden="true" />
               <span className="uppercase">{language}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-[#c2bbb0] shrink-0 transition-transform duration-200 ${
@@ -177,6 +190,7 @@ export function Navbar({
               size="sm"
               variant="primary"
               onClick={() => onNavigate('/contact')}
+              className="min-h-[44px]"
             >
               {t.common.requestConsultation}
             </KineticButton>
@@ -188,7 +202,7 @@ export function Navbar({
             aria-label={t.nav.mobileMenuTitle}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            className="xl:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-white/15 bg-[#141311] text-[#f5f2eb] hover:bg-[#1f1d1a] hover:border-[#e01b22]/60 transition-colors shrink-0 cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-white/15 bg-[#141311] text-[#f5f2eb] hover:bg-[#1f1d1a] hover:border-[#e01b22]/60 transition-colors shrink-0 cursor-pointer"
           >
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>

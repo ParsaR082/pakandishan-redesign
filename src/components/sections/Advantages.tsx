@@ -50,9 +50,11 @@ export function AdvantagesSection({ onNavigate }: AdvantagesSectionProps) {
           {advantages.map((item, idx) => (
             <article
               key={item.id}
-              className="reveal-card surface-panel panel-kinetic rounded-lg p-6 flex flex-col justify-between gap-6 text-start"
+              className={`reveal-card surface-panel panel-kinetic rounded-lg p-6 flex flex-col justify-between gap-6 text-start ${
+                idx === advantages.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+              }`}
             >
-              <span className="text-lg font-bold text-[#f2545b] tabular-nums">
+              <span className="text-lg font-bold text-[#ff7a80] tabular-nums">
                 {formatNumber(String(idx + 1).padStart(2, '0'))}
               </span>
 

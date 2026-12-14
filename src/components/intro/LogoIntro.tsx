@@ -21,6 +21,11 @@ export function LogoIntro({ reducedMotion, onComplete }: LogoIntroProps) {
   const artworkRefs = useRef<LogoArtworkRefs | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const completedRef = useRef(false);
+  const startedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+  const reducedMotionRef = useRef(reducedMotion);
+  reducedMotionRef.current = reducedMotion;
 
   const finishIntro = useCallback(() => {
     if (completedRef.current) return;
@@ -31,8 +36,8 @@ export function LogoIntro({ reducedMotion, onComplete }: LogoIntroProps) {
       // Ignore storage quota / privacy mode restrictions
     }
     document.body.style.overflow = '';
-    onComplete();
-  }, [onComplete]);
+    onCompleteRef.current();
+  }, []);
 
   const handleSkip = useCallback(() => {
     if (completedRef.current) return;
@@ -51,6 +56,15 @@ export function LogoIntro({ reducedMotion, onComplete }: LogoIntroProps) {
   }, [finishIntro]);
 
   useEffect(() => {
+    if (startedRef.current || completedRef.current) return;
+    startedRef.current = true;
+
+    try {
+      sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage quota / privacy mode restrictions
+    }
+
     const root = rootRef.current;
     const stage = stageRef.current;
     const art = artworkRefs.current;
@@ -60,7 +74,7 @@ export function LogoIntro({ reducedMotion, onComplete }: LogoIntroProps) {
     document.body.style.overflow = 'hidden';
 
     const ctx = gsap.context(() => {
-      if (reducedMotion) {
+      if (reducedMotionRef.current) {
         gsap.set(
           [
             art.pakLayer,
@@ -299,7 +313,7 @@ export function LogoIntro({ reducedMotion, onComplete }: LogoIntroProps) {
       document.body.style.overflow = prevOverflow;
       ctx.revert();
     };
-  }, [finishIntro, reducedMotion]);
+  }, [finishIntro]);
 
   const skipLabel =
     language === 'fa'

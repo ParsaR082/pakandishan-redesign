@@ -155,7 +155,7 @@ export function ExportPage({ onNavigate }: ExportPageProps) {
                 key={pillar.num}
                 className="surface-panel panel-kinetic rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
-                <span className="text-xl font-bold text-[#f2545b] tabular-nums">
+                <span className="text-xl font-bold text-[#ff7a80] tabular-nums">
                   {pillar.num}
                 </span>
                 <div>

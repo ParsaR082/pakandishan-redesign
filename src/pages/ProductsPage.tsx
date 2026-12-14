@@ -10,6 +10,7 @@ import {
   pickLocale,
 } from '../data/pakandishanCatalog';
 import { SafeImage } from '../components/ui/SafeImage';
+import { buildLocalizedPath } from '../lib/routes';
 
 interface ProductsPageProps {
   onNavigate: (href: string) => void;
@@ -114,7 +115,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label={language === 'fa' ? 'پاک کردن جستجو' : 'Clear search'}
-                  className="absolute top-1/2 -translate-y-1/2 rtl:left-3 ltr:right-3 text-[#c2bbb0] hover:text-[#f5f2eb] cursor-pointer"
+                  className="absolute top-1/2 -translate-y-1/2 rtl:left-1 ltr:right-1 w-11 h-11 inline-flex items-center justify-center text-[#c2bbb0] hover:text-[#f5f2eb] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -122,18 +123,18 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             </div>
           </div>
 
-          {/* Category Filter Tabs — horizontally scrollable on mobile so cards stay visible above the fold */}
+          {/* Category Filter Tabs — horizontally scrollable on mobile with hidden scrollbar */}
           <div
             role="tablist"
             aria-label={language === 'fa' ? 'فیلتر دسته‌بندی محصولات' : 'Product categories'}
-            className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap"
+            className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeCategory === 'all'}
               onClick={() => handleSelectCategory('all')}
-              className={`h-10 px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+              className={`min-h-[44px] px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                 activeCategory === 'all'
                   ? 'bg-[#e01b22] border-[#e01b22] text-white font-semibold'
                   : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'
@@ -154,7 +155,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`h-10 px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                  className={`min-h-[44px] px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                     isSelected
                       ? 'bg-[#e01b22] border-[#e01b22] text-white font-semibold'
                       : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'
@@ -198,7 +199,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-8 sm:gap-y-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-8 sm:gap-y-12">
               {filteredProducts.map((product) => {
                 const name = pickLocale(product.name, language);
                 const desc = pickLocale(product.shortDescription, language);
@@ -208,8 +209,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 return (
                   <article
                     key={product.slug}
-                    onClick={() => onNavigate(href)}
-                    className="group rounded-lg bg-transparent flex flex-col justify-between transition-colors duration-200 hover:bg-white/[0.035] cursor-pointer text-start p-3 sm:p-4 -m-3 sm:-m-4"
+                    className="group relative rounded-lg bg-transparent flex flex-col justify-between transition-colors duration-200 hover:bg-white/[0.035] text-start p-3 sm:p-4 -m-3 sm:-m-4"
                   >
                     <div className="floating-stage aspect-[4/3] w-full bg-transparent mb-4 sm:mb-5">
                       <SafeImage
@@ -224,7 +224,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
                     <div className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 px-1">
                       <div>
-                        <p className="text-xs sm:text-sm font-medium text-[#f2545b] mb-1.5 sm:mb-2 truncate">
+                        <p className="text-xs sm:text-sm font-medium text-[#ff7a80] mb-1.5 sm:mb-2 truncate">
                           {catTitle}
                         </p>
                         <h2 className="text-sm sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ff6b70] transition-colors">
@@ -237,13 +237,12 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
                       <div className="pt-3 sm:pt-4 border-t border-white/10">
                         <a
-                          href={href}
+                          href={buildLocalizedPath(href, language)}
                           onClick={(e) => {
                             e.preventDefault();
-                            e.stopPropagation();
                             onNavigate(href);
                           }}
-                          className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors py-1"
+                          className="link-kinetic inline-flex items-center min-h-[44px] text-sm font-semibold text-[#ff7a80] group-hover:text-[#f5f2eb] transition-colors py-1 after:absolute after:inset-0"
                         >
                           <span>
                             {language === 'fa' ? 'مشخصات و استعلام' : 'Specs & Quote'}

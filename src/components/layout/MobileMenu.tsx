@@ -110,7 +110,7 @@ export function MobileMenu({
               type="button"
               onClick={onClose}
               aria-label={t.nav.closeMenu}
-              className="w-10 h-10 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/60 transition-colors cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/60 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -119,7 +119,7 @@ export function MobileMenu({
           {/* Multi-Language Selector in Mobile Menu */}
           <div className="mt-6">
             <div className="flex items-center gap-2 text-sm text-[#c2bbb0] mb-3">
-              <Globe className="w-4 h-4 text-[#f2545b]" aria-hidden="true" />
+              <Globe className="w-4 h-4 text-[#ff7a80]" aria-hidden="true" />
               <span>
                 {language === 'fa'
                   ? 'انتخاب زبان'
@@ -132,7 +132,7 @@ export function MobileMenu({
                   : 'Select Language'}
               </span>
             </div>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
               {supportedLanguages.map((item) => {
                 const isCurrent = language === item.code;
                 return (
@@ -140,7 +140,7 @@ export function MobileMenu({
                     key={item.code}
                     type="button"
                     onClick={() => setLanguage(item.code)}
-                    className={`flex items-center justify-center h-10 rounded-md text-xs font-semibold transition-colors cursor-pointer border ${
+                    className={`flex items-center justify-center min-h-[44px] rounded-md text-xs font-semibold transition-colors cursor-pointer border ${
                       isCurrent
                         ? 'bg-[#e01b22] border-[#e01b22] text-white'
                         : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'

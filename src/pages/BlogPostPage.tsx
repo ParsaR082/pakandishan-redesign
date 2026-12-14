@@ -8,6 +8,7 @@ import {
 } from '../data/pakandishanCatalog';
 import { KineticButton } from '../components/ui/KineticButton';
 import { SafeImage } from '../components/ui/SafeImage';
+import { buildLocalizedPath } from '../lib/routes';
 
 interface BlogPostPageProps {
   slug: string;
@@ -55,7 +56,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
                 e.preventDefault();
                 onNavigate('/blog');
               }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f2545b] hover:text-[#ff6b70] transition-colors mb-8"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ff7a80] hover:text-[#ff6b70] transition-colors mb-8"
             >
               <ArrowRight
                 className="w-4 h-4 rtl:rotate-0 ltr:rotate-180"
@@ -65,7 +66,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
             </a>
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-[#c2bbb0] mb-4">
-              <span className="font-semibold text-[#f2545b]">{category}</span>
+              <span className="font-semibold text-[#ff7a80]">{category}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{article.date}</span>
               <span aria-hidden="true">·</span>
@@ -142,8 +143,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               return (
                 <article
                   key={item.slug}
-                  onClick={() => onNavigate(itemHref)}
-                  className="group surface-panel panel-kinetic rounded-lg overflow-hidden flex flex-col justify-between cursor-pointer"
+                  className="group relative surface-panel panel-kinetic rounded-lg overflow-hidden flex flex-col justify-between"
                 >
                   <div className="aspect-[16/9] w-full overflow-hidden bg-[#0c0b0a]">
                     <SafeImage
@@ -159,13 +159,20 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
                     <h3 className="text-base font-semibold text-[#f5f2eb] leading-snug group-hover:text-[#ff6b70] transition-colors">
                       {itemTitle}
                     </h3>
-                    <span className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors self-start py-1">
+                    <a
+                      href={buildLocalizedPath(itemHref, language)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(itemHref);
+                      }}
+                      className="link-kinetic inline-flex items-center min-h-[44px] text-sm font-semibold text-[#ff7a80] group-hover:text-[#f5f2eb] transition-colors self-start py-1 after:absolute after:inset-0"
+                    >
                       <span>{language === 'fa' ? 'مطالعه مقاله' : 'Read Article'}</span>
                       <span className="kinetic-arrow-box" aria-hidden="true">
                         <ArrowLeft className="kinetic-arrow kinetic-arrow--main rtl:rotate-0 ltr:rotate-180" />
                         <ArrowLeft className="kinetic-arrow kinetic-arrow--trail rtl:rotate-0 ltr:rotate-180" />
                       </span>
-                    </span>
+                    </a>
                   </div>
                 </article>
               );

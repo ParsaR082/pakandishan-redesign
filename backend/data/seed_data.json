@@ -1,0 +1,3276 @@
+{
+  "categories": [
+    {
+      "slug": "lavash",
+      "sort_order": 1,
+      "image_url": "/assets/pakandishan/products/lavash-rotary-automatic-set.webp",
+      "title": {
+        "fa": "خطوط و دستگاه‌های نان لواش",
+        "en": "Lavash Bread Lines & Sets",
+        "ar": "خطوط وأجهزة خبز اللافاش",
+        "tr": "Lavaş Ekmek Hatları ve Setleri",
+        "ru": "Линии для выпечки лаваша"
+      },
+      "subtitle": {
+        "fa": "ست اتوماتیک روتاری، تونلی گردان و ست ربات",
+        "en": "Rotary Automatic Sets, Tunnel Ovens & Robot Lines",
+        "ar": "مجموعات أوتوماتيكية وروتاري وروبوت",
+        "tr": "Otomatik Döner ve Robot Lavaş Hatları",
+        "ru": "Ротационные и роботизированные линии"
+      },
+      "description": {
+        "fa": "پخت پیوسته نان لواش با پهن‌کن هماهنگ، مصرف سوخت بهینه و کیفیت یکنواخت در تیراژ بالا.",
+        "en": "Continuous high-output lavash production combining synchronized sheeting, rotary baking, and thermal efficiency.",
+        "ar": "إنتاج مستمر لخبز اللافاش بجودة متجانسة واستهلاك طاقة مثالي.",
+        "tr": "Yüksek kapasiteli, homojen pişirme sağlayan tam otomatik lavaş üretim hatları.",
+        "ru": "Непрерывная выпечка лаваша с равномерным нагревом и экономией энергии."
+      }
+    },
+    {
+      "slug": "tafton",
+      "sort_order": 2,
+      "image_url": "/assets/pakandishan/products/tafton-rotary-automatic-set.webp",
+      "title": {
+        "fa": "خطوط و دستگاه‌های نان تافتون",
+        "en": "Taftoon Bread Lines",
+        "ar": "خطوط وأجهزة خبز التافتون",
+        "tr": "Tafton Ekmek Hatları",
+        "ru": "Линии для хлеба тафтун"
+      },
+      "subtitle": {
+        "fa": "ست اتوماتیک روتاری و تنور دوار سنتی",
+        "en": "Automatic Rotary Sets & Revolving Ovens",
+        "ar": "مجموعة روتاري أوتوماتيكية وتنور دوار",
+        "tr": "Otomatik Döner Setler ve Döner Tandırlar",
+        "ru": "Автоматические комплексы и вращающиеся печи"
+      },
+      "description": {
+        "fa": "طراحی پرتابل با عایق‌کاری دومرحله‌ای آجر نسوز و پتوی سرامیکی برای حفظ عطر و بافت اصیل نان تافتون.",
+        "en": "Portable dual-insulated refractory brick and ceramic blanket chamber preserving authentic taftoon texture and aroma.",
+        "ar": "عزل حراري مزدوج بالطوب الحراري للحفاظ على النكهة الأصيلة لخبز التافتون.",
+        "tr": "Ateş tuğlası ve seramik battaniye izolasyonu ile geleneksel lezzet ve yüksek verimlilik.",
+        "ru": "Двойная теплоизоляция огнеупорным кирпичом для традиционного вкуса и аромата."
+      }
+    },
+    {
+      "slug": "barbari",
+      "sort_order": 3,
+      "image_url": "/assets/pakandishan/products/barbari-automatic-set.webp",
+      "title": {
+        "fa": "خطوط و دستگاه‌های نان بربری",
+        "en": "Barbari Bread Lines",
+        "ar": "خطوط وأجهزة خبز البربري",
+        "tr": "Barbari Ekmek Hatları",
+        "ru": "Линии для хлеба барбари"
+      },
+      "subtitle": {
+        "fa": "ست اتوماتیک بربری، فر تونلی مدرن و تزریق خمیر",
+        "en": "Automatic Barbari Sets, Tunnel Ovens & Injectors",
+        "ar": "مجموعة بربري أوتوماتيكية وأفران نفقية حديثة",
+        "tr": "Otomatik Barbari Setleri ve Tünel Fırınlar",
+        "ru": "Туннельные печи и автоматические линии барбари"
+      },
+      "description": {
+        "fa": "پخت استاندارد نان بربری با کنترل دقیق حرارت بالا و پایین، تزریق یکنواخت و پوسته طلایی برشته.",
+        "en": "Precision top-and-bottom thermal profiling for crisp golden barbari crust and consistent crumb structure.",
+        "ar": "تحكم دقيق بالحرارة العلوية والسفلية للحصول على قشرة ذهبية مثالية.",
+        "tr": "Üst ve alt hassas ısı kontrolü ile altın rengi çıtır kabuk ve standart pişirme.",
+        "ru": "Точный контроль верхнего и нижнего нагрева для золотистой хрустящей корочки."
+      }
+    },
+    {
+      "slug": "sangak",
+      "sort_order": 4,
+      "image_url": "/assets/pakandishan/products/sangak-automatic-set.webp",
+      "title": {
+        "fa": "خطوط اتوماتیک نان سنگک",
+        "en": "Sangak Automatic Lines",
+        "ar": "خطوط خبز السنغك الأوتوماتيكية",
+        "tr": "Otomatik Sengak Ekmek Hatları",
+        "ru": "Автоматические линии сангак"
+      },
+      "subtitle": {
+        "fa": "ست تونلی اتوماتیک سنگک با بستر حرارتی یکپارچه",
+        "en": "Tunnel Automatic Sangak Line with Refractory Bed",
+        "ar": "خط نفق أوتوماتيكي متكامل لخبز السنغك",
+        "tr": "Tam Otomatik Tünel Sengak Pişirme Hattı",
+        "ru": "Туннельный автоматический комплекс сангак"
+      },
+      "description": {
+        "fa": "مکانیزاسیون کامل پخت نان سنگک سنتی با کاهش چشمگیر ضایعات، مصرف انرژی پایین و بهداشت حداکثری.",
+        "en": "Full mechanization of traditional sangak baking with minimal waste, reduced fuel draw, and hygienic stainless handling.",
+        "ar": "ميكنة كاملة لخبز السنغك التقليدي بأعلى معايير النظافة وأقل فاقد.",
+        "tr": "Geleneksel sengak ekmeğinin hijyenik ve düşük yakıtlı tam otomatik üretimi.",
+        "ru": "Полная автоматизация традиционного сангака с минимальными потерями и высокой гигиеной."
+      }
+    },
+    {
+      "slug": "sheeters",
+      "sort_order": 5,
+      "image_url": "/assets/pakandishan/products/shateryar-round-3in1.webp",
+      "title": {
+        "fa": "خمیر پهن‌کن‌های شاطریار و اتوماتیک",
+        "en": "Shateryar 3-in-1 & Automatic Sheeters",
+        "ar": "فرادات العجين الأوتوماتيكية شاطريار",
+        "tr": "Şateryar 3’ü 1 Arada Hamur Açıcılar",
+        "ru": "Тестораскаточные машины Шатерьяр"
+      },
+      "subtitle": {
+        "fa": "ثبت اختراع پاک‌اندیشان با نشان ملی استاندارد",
+        "en": "Patented by Pakandishan with National Standard Mark",
+        "ar": "براءة اختراع باك أنديشان بعلامة المواصفات الوطنية",
+        "tr": "Patentli ve Ulusal Standart Belgeli Hamur Açıcılar",
+        "ru": "Запатентованная разработка со знаком стандарта"
+      },
+      "description": {
+        "fa": "پهن‌کن‌های سه‌کاره شاطریار و معمولی (گردبر و مستطیل‌بر) سازگار با انواع فرهای روتاری و تونلی خطی.",
+        "en": "Three-in-one Shateryar and standard round/rectangular sheeters engineered for both rotary and linear tunnel ovens.",
+        "ar": "فرادات عجين دائرية ومستطيلة متوافقة مع الأفران الدوارة والنفقية.",
+        "tr": "Döner ve doğrusal tünel fırınlarla uyumlu yuvarlak ve dikdörtgen hamur açma makineleri.",
+        "ru": "Круглые и прямоугольные тестораскатки для ротационных и линейных печей."
+      }
+    },
+    {
+      "slug": "robotics",
+      "sort_order": 6,
+      "image_url": "/assets/pakandishan/products/robot-shater-automatic.webp",
+      "title": {
+        "fa": "ربات شاطر و تجهیزات تکمیلی",
+        "en": "Robotic Shater & Auxiliary Systems",
+        "ar": "روبوت الشاطر والتجهيزات المكملة",
+        "tr": "Otomatik Şater Robotu ve Yardımcı Ekipmanlar",
+        "ru": "Робот-пекарь и вспомогательное оборудование"
+      },
+      "subtitle": {
+        "fa": "ربات ضربه‌زن، میز گردان، کنجدپاش، برش و دسته‌بندی",
+        "en": "Robotic Striker, Turntable, Sesame Sprinkler & Stacker",
+        "ar": "روبوت الضرب، الطاولة الدوارة، رشاش السمسم والتصنيف",
+        "tr": "Robotik Şater, Döner Masa, Susam Serpici ve İstifleme",
+        "ru": "Робот-пекарь, поворотный стол, посыпка кунжутом и укладчик"
+      },
+      "description": {
+        "fa": "تکمیل زنجیره اتوماسیون نانوایی از پاشش کنجد و برش دقیق تا ضربه‌زنی رباتیک و دسته‌بندی بهداشتی نان.",
+        "en": "Completing end-to-end bakery automation from precision cutting and sesame application to robotic transfer and stacking.",
+        "ar": "إكمال سلسلة الأتمتة من التقطيع ورش السمسم حتى التصنيف الصحي للخبز.",
+        "tr": "Kesim ve susamlamadan robotik aktarım ve istiflemeye kadar eksiksiz otomasyon.",
+        "ru": "Полная автоматизация линии от нарезки и посыпки до роботизированной укладки."
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "lavash-rotary-automatic-set",
+      "category_slug": "lavash",
+      "featured": true,
+      "is_used": false,
+      "sort_order": 1,
+      "image_url": "/assets/pakandishan/products/lavash-rotary-automatic-set.webp",
+      "related_slugs": [
+        "rotary-tunnel-lavash-tafton",
+        "tafton-rotary-automatic-set",
+        "lavash-robot-set"
+      ],
+      "name": {
+        "fa": "ست دستگاه تونلی گردان (روتاری) اتوماتیک نان لواش",
+        "en": "Automatic Rotary Tunnel Lavash Production Set",
+        "ar": "مجموعة خبز اللافاش الأوتوماتيكية (تنور دوار)",
+        "tr": "Otomatik Döner Lavaş Üretim Seti",
+        "ru": "Автоматический ротационный комплекс для лаваша"
+      },
+      "tagline": {
+        "fa": "خط کامل پخت تمام‌اتوماتیک لواش با بهره‌وری بالا",
+        "en": "End-to-End High-Output Automatic Lavash Line",
+        "ar": "خط إنتاج كامل يجمع بين الفرد الأوتوماتيكي والتنور الدوار غير المباشر",
+        "tr": "Tam otomatik hamur açıcı ve dolaylı ısıtmalı döner fırın hattı",
+        "ru": "Полная линия с раскаткой и вращающейся печью косвенного нагрева"
+      },
+      "short_description": {
+        "fa": "ترکیب هماهنگ فر تونلی گردان روتاری، پهن‌کن اتوماتیک و سیستم کنترل دقیق حرارت برای تولید مداوم نان لواش با کیفیت یکنواخت.",
+        "en": "Integrated rotary tunnel oven, automatic dough sheeter, and digital thermal control engineered for continuous high-volume lavash production.",
+        "ar": "مجموعة متكاملة لخَبز اللافاش عالي الإنتاجية مع فرد متزامن وحرارة غير مباشرة متجانسة.",
+        "tr": "Senkronize hamur açma ve homojen ısı dağılımı ile yüksek kapasiteli lavaş üretim seti.",
+        "ru": "Высокопроизводительный комплекс для лаваша с синхронной раскаткой и равномерной выпечкой."
+      },
+      "full_description": {
+        "fa": "ست دستگاه تونلی گردان اتوماتیک نان لواش پاک‌اندیشان حاصل بیش از دو دهه تجربه مهندسی در صنعت ماشین‌آلات نانوایی است. این مجموعه با هماهنگی کامل میان واحد پهن‌کن اتوماتیک خمیر، محفظه پخت با عایق‌کاری دومرحله‌ای آجر نسوز و پتوی سرامیکی، و سیستم خروج بهداشتی نان، ضایعات خمیر و مصرف سوخت را به حداقل رسانده و نانی نرم، خوش‌عطر و یکدست تحویل می‌دهد.",
+        "en": "Built on over two decades of Pakandishan engineering, the Automatic Rotary Tunnel Lavash Set synchronizes automated dough sheeting with a dual-insulated refractory baking chamber and hygienic discharge conveyor—minimizing fuel draw and waste while maintaining uniform bread softness.",
+        "ar": "خط اللافاش الدوار الأوتوماتيكي هو المنظومة الرائدة لدى باك أنديشان، حيث يدمج فرادة شاطريار مع الفرن الدوار المعزول لتسريع الإنتاج وخفض فاقد العجين والوقود.",
+        "tr": "Pakandishan’ın amiral gemisi olan tam otomatik döner lavaş seti; Şateryar hamur açıcı, aktarma ünitesi ve çift izolasyonlu döner fırını tek hatta birleştirir.",
+        "ru": "Флагманский автоматический комплекс Pakandishan объединяет тестораскатку Shateryar, транспортёр и теплоизолированную ротационную печь для стабильного качества и экономии топлива."
+      },
+      "highlights": {
+        "fa": [
+          "عایق‌کاری دومرحله‌ای با آجر نسوز و پتوی سرامیکی ۱۰ سانتی‌متری",
+          "کاهش چشمگیر مصرف سوخت و اتلاف حرارت محیطی",
+          "بدنه تمام استیل ضدزنگ بهداشتی و طراحی پرتابل با قابلیت جابه‌جایی",
+          "کنترل دقیق سرعت پخت و دمای محفظه برای یکنواختی کامل رنگ نان"
+        ],
+        "en": [
+          "Dual-stage thermal insulation with refractory brick and 10 cm ceramic blanket",
+          "Significantly lowered fuel consumption and ambient heat loss",
+          "Food-grade stainless steel enclosure with crane-ready portable chassis",
+          "Precision speed and temperature regulation for uniform bake color"
+        ],
+        "ar": [
+          "حرارة غير مباشرة صحية تحافظ على نكهة اللافاش الأصيلة",
+          "تخفيض استهلاك الوقود وتقليل هدر العجين",
+          "مزامنة كاملة بين الفرد والنقل والخَبز",
+          "ضمان ١٢ إلى ٢٤ شهراً مع تركيب وتدريب ميداني"
+        ],
+        "tr": [
+          "Geleneksel lezzeti koruyan hijyenik dolaylı pişirme",
+          "Düşük yakıt tüketimi ve minimum hamur firesi",
+          "Açıcı, robot ve fırın arasında tam hız senkronizasyonu",
+          "12–24 ay garanti ve yerinde kurulum desteği"
+        ],
+        "ru": [
+          "Гигиеничный косвенный нагрев с традиционным ароматом лаваша",
+          "Снижение расхода топлива и минимизация потерь теста",
+          "Полная синхронизация скорости узлов линии",
+          "Гарантия 12–24 месяца и пусконаладка специалистами завода"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع نان",
+            "en": "Bread Type",
+            "ar": "نوع الخبز",
+            "tr": "Ekmek Türü",
+            "ru": "Тип хлеба"
+          },
+          "value": {
+            "fa": "نان لواش (سنتی و صنعتی)",
+            "en": "Lavash (Traditional & Industrial)",
+            "ar": "Lavash (Traditional & Industrial)",
+            "tr": "Lavash (Traditional & Industrial)",
+            "ru": "Lavash (Traditional & Industrial)"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "ساختار عایق",
+            "en": "Insulation",
+            "ar": "العزل الحراري",
+            "tr": "Yalıtım",
+            "ru": "Теплоизоляция"
+          },
+          "value": {
+            "fa": "آجر نسوز + پتوی سرامیکی ۱۰ سانتی‌متری",
+            "en": "Refractory Brick + 10 cm Ceramic Blanket",
+            "ar": "Refractory Brick + 10 cm Ceramic Blanket",
+            "tr": "Refractory Brick + 10 cm Ceramic Blanket",
+            "ru": "Refractory Brick + 10 cm Ceramic Blanket"
+          }
+        },
+        {
+          "sort_order": 3,
+          "unit": "",
+          "label": {
+            "fa": "سیستم انتقال",
+            "en": "Transfer",
+            "ar": "نظام النقل",
+            "tr": "Aktarım",
+            "ru": "Транспортёр"
+          },
+          "value": {
+            "fa": "پهن‌کن اتوماتیک هماهنگ با فر روتاری",
+            "en": "Synchronized Auto Sheeter + Rotary Oven",
+            "ar": "Synchronized Auto Sheeter + Rotary Oven",
+            "tr": "Synchronized Auto Sheeter + Rotary Oven",
+            "ru": "Synchronized Auto Sheeter + Rotary Oven"
+          }
+        },
+        {
+          "sort_order": 4,
+          "unit": "",
+          "label": {
+            "fa": "گارانتی رسمی",
+            "en": "Warranty",
+            "ar": "الضمان",
+            "tr": "Garanti",
+            "ru": "Гарантия"
+          },
+          "value": {
+            "fa": "۱۲ تا ۲۴ ماه گارانتی + پشتیبانی سراسری",
+            "en": "12–24 Months Official Warranty",
+            "ar": "12–24 Months Official Warranty",
+            "tr": "12–24 Months Official Warranty",
+            "ru": "12–24 Months Official Warranty"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tafton-rotary-automatic-set",
+      "category_slug": "tafton",
+      "featured": true,
+      "is_used": false,
+      "sort_order": 2,
+      "image_url": "/assets/pakandishan/products/tafton-rotary-automatic-set.webp",
+      "related_slugs": [
+        "lavash-rotary-automatic-set",
+        "rotary-bakery-oven",
+        "shateryar-round-3in1"
+      ],
+      "name": {
+        "fa": "ست دستگاه تونلی گردان (روتاری) اتوماتیک نان تافتون",
+        "en": "Automatic Rotary Tunnel Taftoon Production Set",
+        "ar": "مجموعة خبز التافتون الأوتوماتيكية (روتاري)",
+        "tr": "Otomatik Döner Tafton Üretim Seti",
+        "ru": "Автоматический ротационный комплекс для тафтуна"
+      },
+      "tagline": {
+        "fa": "پخت سریع و اصیل نان تافتون با سازه پرتابل",
+        "en": "High-Speed Authentic Taftoon Line with Portable Architecture",
+        "ar": "خط متكامل مخصص لخبز التافتون الدائري بالعزل الحراري المزدوج",
+        "tr": "Çift katlı refrakter izolasyonlu tam otomatik tafton hattı",
+        "ru": "Непрерывная линия для круглого тафтуна с двойной термоизоляцией"
+      },
+      "short_description": {
+        "fa": "ست کامل تمام‌اتوماتیک تافتون شامل فر تونلی گردان، پهن‌کن اختصاصی و سیستم کنترل هوشمند دما با امکان جابه‌جایی آسان.",
+        "en": "Complete automatic taftoon production set combining rotary tunnel baking, dedicated sheeting, and dual-layer ceramic insulation.",
+        "ar": "نظام خَبز مستمر للتافتون يجمع بين فرادة العجين والفرن الدوار ذي الطوب الحراري.",
+        "tr": "Ateş tuğlası ve seramik battaniye izolasyonlu döner fırın ile kesintisiz tafton üretimi.",
+        "ru": "Комплекс с огнеупорной камерой и автоматической раскаткой для традиционного тафтуна."
+      },
+      "full_description": {
+        "fa": "ست کامل روتاری نان تافتون یکی از پیشرفته‌ترین تجهیزات نانوایی صنعتی تمام‌اتوماتیک پاک‌اندیشان است. مهندسی دقیق شاسی امکان حمل‌ونقل و انتقال آسان با جرثقیل (طراحی پرتابل) را فراهم می‌کند و عایق‌کاری دومرحله‌ای با آجر نسوز و پتوی سرامیکی ۱۰ سانتی‌متری موجب حفظ حرارت داخلی و پخت مغزپخت و یکنواخت تافتون می‌شود.",
+        "en": "One of Pakandishan’s flagship fully automatic bakery systems, engineered with a crane-portable steel frame and dual-stage refractory + 10 cm ceramic blanket insulation to deliver fast, thorough, and consistent taftoon baking.",
+        "ar": "صُمم خط التافتون الأوتوماتيكي لتقديم قوام طري ونكهة تقليدية بفضل العزل المزدوج بالطوب الحراري وبطانية السيراميك.",
+        "tr": "Geleneksel tafton ekmeğinin aromasını ve yumuşak dokusunu korurken yüksek saatlik verimlilik sunar.",
+        "ru": "Обеспечивает аутентичный вкус и мягкость тафтуна за счёт двойной теплоизоляции огнеупорным кирпичом и керамическим волокном."
+      },
+      "highlights": {
+        "fa": [
+          "طراحی مهندسی پرتابل با امکان انتقال آسان با جرثقیل",
+          "عایق‌کاری دومرحله‌ای آجر نسوز + پتوی سرامیکی ۱۰ سانتی‌متری",
+          "پخت یکنواخت با قابلیت تنظیم ضخامت خمیر و سرعت چرخش",
+          "مجهز به استاندارد ملی ایران، ISO 9001 و استاندارد CE اروپا"
+        ],
+        "en": [
+          "Portable engineered chassis for effortless relocation and installation",
+          "Dual-stage refractory brick + 10 cm ceramic blanket insulation",
+          "Adjustable dough thickness and rotational bake speed",
+          "Certified under ISO 9001, CE, and Iranian National Standard"
+        ],
+        "ar": [
+          "عزل مزدوج بالطوب الحراري وألياف السيراميك",
+          "تسخين غير مباشر خالٍ من الدخان",
+          "إنتاج مستمر بجودة ومقاس ثابتين",
+          "تشغيل سهل وصيانة منخفضة"
+        ],
+        "tr": [
+          "Ateş tuğlası + seramik battaniye çift ısı izolasyonu",
+          "Dumansız ve hijyenik dolaylı pişirme",
+          "Standart gramaj ve homojen kızarma",
+          "Kolay operatör kontrolü ve düşük bakım ihtiyacı"
+        ],
+        "ru": [
+          "Двойная изоляция: огнеупорный кирпич + керамоволокно",
+          "Гигиеничный косвенный нагрев без контакта с пламенем",
+          "Стабильная форма и равномерное пропекание",
+          "Простое управление и низкие эксплуатационные затраты"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع نان",
+            "en": "Bread Type",
+            "ar": "نوع الخبز",
+            "tr": "Ekmek Türü",
+            "ru": "Тип хлеба"
+          },
+          "value": {
+            "fa": "نان تافتون سنتی و ماشینی",
+            "en": "Taftoon Bread",
+            "ar": "Taftoon Bread",
+            "tr": "Taftoon Bread",
+            "ru": "Taftoon Bread"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "سازه و انتقال",
+            "en": "Chassis",
+            "ar": "الهيكل والنقل",
+            "tr": "Şasi ve Aktarım",
+            "ru": "Рама и привод"
+          },
+          "value": {
+            "fa": "پرتابل مهندسی (قابل جابه‌جایی با جرثقیل)",
+            "en": "Portable Crane-Ready Industrial Frame",
+            "ar": "Portable Crane-Ready Industrial Frame",
+            "tr": "Portable Crane-Ready Industrial Frame",
+            "ru": "Portable Crane-Ready Industrial Frame"
+          }
+        },
+        {
+          "sort_order": 3,
+          "unit": "",
+          "label": {
+            "fa": "عایق حرارتی",
+            "en": "Thermal Layer",
+            "ar": "الطبقة الحرارية",
+            "tr": "Termal Katman",
+            "ru": "Тепловой слой"
+          },
+          "value": {
+            "fa": "آجر نسوز + پتوی سرامیکی",
+            "en": "Refractory Brick + Ceramic Blanket",
+            "ar": "Refractory Brick + Ceramic Blanket",
+            "tr": "Refractory Brick + Ceramic Blanket",
+            "ru": "Refractory Brick + Ceramic Blanket"
+          }
+        },
+        {
+          "sort_order": 4,
+          "unit": "",
+          "label": {
+            "fa": "استانداردها",
+            "en": "Standards",
+            "ar": "المعايير",
+            "tr": "Standartlar",
+            "ru": "Стандарты"
+          },
+          "value": {
+            "fa": "ISO 9001 • CE • استاندارد ملی",
+            "en": "ISO 9001 • CE • National Standard",
+            "ar": "ISO 9001 • CE • National Standard",
+            "tr": "ISO 9001 • CE • National Standard",
+            "ru": "ISO 9001 • CE • National Standard"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "barbari-automatic-set",
+      "category_slug": "barbari",
+      "featured": true,
+      "is_used": false,
+      "sort_order": 3,
+      "image_url": "/assets/pakandishan/products/barbari-automatic-set.webp",
+      "related_slugs": [
+        "barbari-tunnel-oven",
+        "barbari-sangak-injector",
+        "sesame-sprinkler"
+      ],
+      "name": {
+        "fa": "ست اتوماتیک نان بربری",
+        "en": "Automatic Barbari Bread Production Set",
+        "ar": "مجموعة خبز البربري الأوتوماتيكية",
+        "tr": "Otomatik Barbari Ekmek Üretim Seti",
+        "ru": "Автоматический комплекс для хлеба барбари"
+      },
+      "tagline": {
+        "fa": "خط یکپارچه تزریق، شیارزنی و پخت تونلی بربری",
+        "en": "Integrated Injection, Scoring & Tunnel Baking Line",
+        "ar": "خط نفق متكامل مع حاقن عجين وتحكم مستقل بحرارة السقف والقاع",
+        "tr": "Hamur enjektörlü ve bağımsız alt/üst ısı kontrollü tünel hat",
+        "ru": "Туннельная линия с инъектором теста и раздельным нагревом"
+      },
+      "short_description": {
+        "fa": "سیستم کامل مکانیزه پخت نان بربری با کنترل مستقل حرارت بالا و پایین، دستگاه تزریق دقیق و راندمان بالای شیفت‌های طولانی.",
+        "en": "Complete mechanized barbari baking line featuring independent top/bottom thermal zones, precision dough injection, and high shift durability.",
+        "ar": "خط أوتوماتيكي متكامل لإنتاج خبز البربري بقشرة ذهبية مقرمشة ولب ناضج.",
+        "tr": "Altın sarısı çıtır kabuk ve tam pişmiş iç doku için tam otomatik barbari hattı.",
+        "ru": "Комплекс для барбари с независимым контролем верхнего и нижнего нагрева."
+      },
+      "full_description": {
+        "fa": "ست اتوماتیک نان بربری پاک‌اندیشان تمام مراحل فرم‌دهی، تزریق، کنجدپاشی و پخت تونلی را در یک خط هماهنگ ادغام می‌کند. توزیع یکنواخت حرارت در طول تونل پخت و کیفیت ساخت صنعتی، امکان تولید مداوم نان بربری برشته و خوش‌عطر را با کمترین نیاز به نیروی انسانی فراهم می‌سازد.",
+        "en": "Pakandishan’s Automatic Barbari Set integrates dough forming, precision injection, optional sesame application, and continuous tunnel baking for golden, aromatic barbari bread with minimal manual labor.",
+        "ar": "يدمج خط البربري الأوتوماتيكي وحدة حقن العجين مع فرن نفقي دقيق للتحكم المستقل بالحرارة العلوية والسفلية.",
+        "tr": "Hamur enjeksiyon ünitesi ve hassas tünel fırını birleştirerek sürekli ticari barbari üretimi sağlar.",
+        "ru": "Объединяет инъектор теста и туннельную печь для получения хрустящей золотистой корочки и пропечённого мякиша."
+      },
+      "highlights": {
+        "fa": [
+          "هماهنگی کامل واحد تزریق خمیر بربری با فر تونلی تمام‌استیل",
+          "کنترل دقیق حرارت سطح و کف برای پوسته طلایی و مغز پف‌دار",
+          "بهینه‌سازی مصرف گاز و برق در کارکرد ۲۴ ساعته",
+          "دسترسی سریع برای نظافت روزانه و نگهداری آسان"
+        ],
+        "en": [
+          "Seamless integration of barbari injector with stainless tunnel oven",
+          "Independent top and bottom heat control for crisp crust and airy crumb",
+          "Optimized gas and electrical draw for 24-hour production",
+          "Hygienic access panels for fast daily cleaning and maintenance"
+        ],
+        "ar": [
+          "تحكم مستقل بدرجة حرارة السقف والقاع",
+          "متوافق مع رشاش السمسم الأوتوماتيكي",
+          "هيكل صناعي متين للعمل المستمر",
+          "توحيد جودة الرغيف وتقليل الاعتماد على العمالة اليدوية"
+        ],
+        "tr": [
+          "Bağımsız alt ve üst fırın sıcaklık kontrolü",
+          "Otomatik susam serpici ile tam uyum",
+          "Uzun vardiyalara uygun ağır hizmet şasisi",
+          "Standart gramaj ve düşük işçilik maliyeti"
+        ],
+        "ru": [
+          "Раздельная регулировка температуры верха и низа",
+          "Совместимость с автоматической посыпкой кунжутом",
+          "Усиленная промышленная рама для длительных смен",
+          "Снижение зависимости от ручного труда пекаря"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع نان",
+            "en": "Bread Type",
+            "ar": "نوع الخبز",
+            "tr": "Ekmek Türü",
+            "ru": "Тип хлеба"
+          },
+          "value": {
+            "fa": "نان بربری سنتی و کنجدی",
+            "en": "Traditional & Sesame Barbari",
+            "ar": "Traditional & Sesame Barbari",
+            "tr": "Traditional & Sesame Barbari",
+            "ru": "Traditional & Sesame Barbari"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "ساختار پخت",
+            "en": "Baking System",
+            "ar": "نظام الخَبز",
+            "tr": "Pişirme Sistemi",
+            "ru": "Система выпечки"
+          },
+          "value": {
+            "fa": "فر تونلی مدرن با کنترل حرارت چندناحیه‌ای",
+            "en": "Multi-Zone Modern Tunnel Oven",
+            "ar": "Multi-Zone Modern Tunnel Oven",
+            "tr": "Multi-Zone Modern Tunnel Oven",
+            "ru": "Multi-Zone Modern Tunnel Oven"
+          }
+        },
+        {
+          "sort_order": 3,
+          "unit": "",
+          "label": {
+            "fa": "تجهیزات هماهنگ",
+            "en": "Paired Units",
+            "ar": "الوحدات المتوافقة",
+            "tr": "Uyumlu Üniteler",
+            "ru": "Совместимые узлы"
+          },
+          "value": {
+            "fa": "دستگاه تزریق بربری + کنجدپاش",
+            "en": "Barbari Injector + Sesame Sprinkler",
+            "ar": "Barbari Injector + Sesame Sprinkler",
+            "tr": "Barbari Injector + Sesame Sprinkler",
+            "ru": "Barbari Injector + Sesame Sprinkler"
+          }
+        },
+        {
+          "sort_order": 4,
+          "unit": "",
+          "label": {
+            "fa": "پشتیبانی",
+            "en": "Support",
+            "ar": "الدعم",
+            "tr": "Destek",
+            "ru": "Поддержка"
+          },
+          "value": {
+            "fa": "نصب، آموزش و تأمین قطعات اورجینال",
+            "en": "On-Site Setup, Training & Original Parts",
+            "ar": "On-Site Setup, Training & Original Parts",
+            "tr": "On-Site Setup, Training & Original Parts",
+            "ru": "On-Site Setup, Training & Original Parts"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sangak-automatic-set",
+      "category_slug": "sangak",
+      "featured": true,
+      "is_used": false,
+      "sort_order": 4,
+      "image_url": "/assets/pakandishan/products/sangak-automatic-set.webp",
+      "related_slugs": [
+        "barbari-sangak-injector",
+        "sesame-sprinkler",
+        "barbari-automatic-set"
+      ],
+      "name": {
+        "fa": "ست اتوماتیک نان سنگک تونلی",
+        "en": "Automatic Tunnel Sangak Production Set",
+        "ar": "مجموعة خبز السنغك النفقية الأوتوماتيكية",
+        "tr": "Otomatik Tünel Sengak Üretim Seti",
+        "ru": "Автоматический туннельный комплекс для сангака"
+      },
+      "tagline": {
+        "fa": "پخت مکانیزه و بهداشتی نان سنگک اصیل",
+        "en": "Hygienic Mechanized Authentic Sangak Baking",
+        "ar": "ميكنة كاملة لخبز السنغك التقليدي بحرارة غير مباشرة وصفائح زهر هندسية",
+        "tr": "Döküm plakalı ve dolaylı ısıtmalı tam otomatik sengak hattı",
+        "ru": "Механизированная линия сангака с чугунной подом и косвенным нагревом"
+      },
+      "short_description": {
+        "fa": "خط تمام‌اتوماتیک تولید نان سنگک تونلی با پخت غیرمستقیم و یکنواخت، کنترل دیجیتال سرعت و حداقل دورریز خمیر.",
+        "en": "Fully automated tunnel sangak baking line delivering uniform indirect heat, digital conveyor speed control, and minimal dough waste.",
+        "ar": "خط نفقي متكامل لخبز السنغك يحافظ على النكهة التقليدية بأعلى معايير النظافة.",
+        "tr": "Duman ve yanma sorunlarını ortadan kaldıran hijyenik tam otomatik sengak üretim hattı.",
+        "ru": "Полная автоматизация выпечки сангака без дыма и подгорания краёв."
+      },
+      "full_description": {
+        "fa": "ست اتوماتیک نان سنگک تونلی پاک‌اندیشان با هدف ارتقای کیفیت، بهداشت و بهره‌وری نانوایی‌های سنگک طراحی شده است. این سیستم با ترکیب واحد تزریق هوشمند خمیر شل سنگک و فر تونلی با توزیع حرارت یکنواخت، طعم و ظاهر سنتی نان سنگک را با استاندارد صنعتی و سرعت پخت بالا ترکیب می‌کند.",
+        "en": "Designed to elevate quality, hygiene, and throughput for sangak bakeries, this automated tunnel system pairs soft-dough injection with uniform radiant tunnel baking—preserving classic sangak character at industrial output.",
+        "ar": "يقضي خط السنغك الأوتوماتيكي على مشكلات الدخان واحتراق الأطراف بفضل الألواح الحديدية الهندسية والحرارة غير المباشرة.",
+        "tr": "Mühendislik ürünü döküm pişirme yüzeyi ve dolaylı ısıtma ile geleneksel sengak lezzetini yüksek hijyenle sunar.",
+        "ru": "Сохраняет традиционную текстуру сангака благодаря инженерным чугунным плитам и многослойной теплоизоляции."
+      },
+      "highlights": {
+        "fa": [
+          "پخت یکنواخت و کاملاً بهداشتی بدون سوختگی و خام‌ماندگی",
+          "کنترل دیجیتال دما و سرعت حرکت بستر پخت",
+          "کاهش قابل توجه مصرف سوخت نسبت به تنورهای سنتی",
+          "بدنه تمام استیل ضدزنگ مقاوم در برابر حرارت و رطوبت"
+        ],
+        "en": [
+          "Uniform hygienic baking free from scorching or under-baking",
+          "Digital chamber temperature and conveyor speed regulation",
+          "Substantial fuel savings compared to conventional stone ovens",
+          "Heat- and moisture-resistant food-grade stainless steel housing"
+        ],
+        "ar": [
+          "حرارة غير مباشرة صحية مطابقة للمواصفات القياسية",
+          "نضج متوازن دون احتراق الحواف",
+          "عزل متعدد الطبقات يقلل حرارة صالة المخبز",
+          "دعم شامل وتوفر سريع لصفائح الزهر وقطع الغيار"
+        ],
+        "tr": [
+          "Ulusal standartlara uygun hijyenik dolaylı ısıtma",
+          "Kenar yanması olmadan homojen pişirme",
+          "Çok katmanlı izolasyon ile serin çalışma ortamı",
+          "Hızlı döküm plaka ve yedek parça desteği"
+        ],
+        "ru": [
+          "Гигиеничный косвенный нагрев по стандарту",
+          "Равномерное пропекание без сырой середины",
+          "Снижение нагрева помещения пекарни",
+          "Быстрая поставка чугунных плит и запчастей"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع نان",
+            "en": "Bread Type",
+            "ar": "نوع الخبز",
+            "tr": "Ekmek Türü",
+            "ru": "Тип хлеба"
+          },
+          "value": {
+            "fa": "نان سنگک سنتی و صنعتی",
+            "en": "Traditional & Commercial Sangak",
+            "ar": "Traditional & Commercial Sangak",
+            "tr": "Traditional & Commercial Sangak",
+            "ru": "Traditional & Commercial Sangak"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "نوع پخت",
+            "en": "Heating Mode",
+            "ar": "نمط التسخين",
+            "tr": "Isıtma Modu",
+            "ru": "Режим нагрева"
+          },
+          "value": {
+            "fa": "تونلی حرارتی یکنواخت",
+            "en": "Uniform Radiant Tunnel Baking",
+            "ar": "Uniform Radiant Tunnel Baking",
+            "tr": "Uniform Radiant Tunnel Baking",
+            "ru": "Uniform Radiant Tunnel Baking"
+          }
+        },
+        {
+          "sort_order": 3,
+          "unit": "",
+          "label": {
+            "fa": "واحد خمیر",
+            "en": "Feeding Unit",
+            "ar": "وحدة التغذية",
+            "tr": "Hamur Besleme",
+            "ru": "Подача теста"
+          },
+          "value": {
+            "fa": "تزریق اتوماتیک خمیر سنگک",
+            "en": "Automatic Sangak Dough Injector",
+            "ar": "Automatic Sangak Dough Injector",
+            "tr": "Automatic Sangak Dough Injector",
+            "ru": "Automatic Sangak Dough Injector"
+          }
+        },
+        {
+          "sort_order": 4,
+          "unit": "",
+          "label": {
+            "fa": "گارانتی",
+            "en": "Warranty",
+            "ar": "الضمان",
+            "tr": "Garanti",
+            "ru": "Гарантия"
+          },
+          "value": {
+            "fa": "۱۲ تا ۲۴ ماه گارانتی معتبر",
+            "en": "12–24 Months Official Warranty",
+            "ar": "12–24 Months Official Warranty",
+            "tr": "12–24 Months Official Warranty",
+            "ru": "12–24 Months Official Warranty"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "shateryar-round-3in1",
+      "category_slug": "sheeters",
+      "featured": true,
+      "is_used": false,
+      "sort_order": 5,
+      "image_url": "/assets/pakandishan/products/shateryar-round-3in1.webp",
+      "related_slugs": [
+        "shateryar-rectangular-3in1",
+        "lavash-rotary-automatic-set",
+        "tafton-rotary-automatic-set"
+      ],
+      "name": {
+        "fa": "خمیر پهن‌کن گردبر شاطریار — سه‌کاره",
+        "en": "Shateryar 3-in-1 Round Dough Sheeter",
+        "ar": "فرادة العجين الدائرية شاطريار ٣ في ١",
+        "tr": "Şateryar Yuvarlak 3’ü 1 Arada Hamur Açıcı",
+        "ru": "Круглая тестораскатка Шатерьяр 3-в-1"
+      },
+      "tagline": {
+        "fa": "دستگاه سه‌کاره چانه‌گیر، پهن‌کن و گردبر با استاندارد ملی",
+        "en": "Patented 3-in-1 Divider, Sheeter & Round Cutter",
+        "ar": "براءة اختراع باك أنديشان — فرد، تقطيع وضبط وزن العجين لخبز التافتون واللافاش",
+        "tr": "Patentli 4 merdaneli yuvarlak kesim ve gramaj ayarlı hamur açıcı",
+        "ru": "Запатентованная 4-валковая машина для раскатки, резки и дозировки"
+      },
+      "short_description": {
+        "fa": "تجمیع سه مرحله آماده‌سازی خمیر در یک دستگاه فشرده؛ مناسب برای نان‌های گرد لواش و تافتون با ضخامت دقیق و قابل تنظیم.",
+        "en": "Combines three dough-preparation stages in one compact stainless chassis with precision thickness calibration for round lavash and taftoon.",
+        "ar": "آلة متطورة بثلاث وظائف مع ٤ أسطوانات لفرد العجين الدائري بدقة متناهية.",
+        "tr": "Hamur açma, yuvarlak kesim ve ağırlık kontrolünü tek makinede birleştiren patentli sistem.",
+        "ru": "Объединяет раскатку, круглую вырубку и контроль веса заготовки в одном корпусе."
+      },
+      "full_description": {
+        "fa": "پهن‌کن گردبر سه‌کاره شاطریار از محصولات شاخص و ثبت‌اختراع‌شده پاک‌اندیشان است که نخستین پروانه استاندارد ملی ایران در این حوزه را دریافت کرده است. این دستگاه با کاربری بسیار ساده، جایگزین نیروی انسانی متعدد در مرحله چانه‌گیری و پهن کردن خمیر شده و ورقه‌ای یکنواخت و بدون پارگی تحویل می‌دهد.",
+        "en": "A flagship patented innovation by Pakandishan—and the first automatic dough sheeter in Iran to receive the National Standard license—Shateryar 3-in-1 replaces heavy manual sheeting with tear-free, uniform dough sheets.",
+        "ar": "فرادة شاطريار الدائرية ٣ في ١ الحائزة على علامة المواصفات الوطنية تقوم بتشكيل وقص وضبط وزن كرات العجين تلقائياً.",
+        "tr": "Tafton ve yuvarlak lavaş üretimi için geliştirilen Şateryar 3’ü 1 arada serisi, hamuru yırtmadan homojen kalınlıkta açar.",
+        "ru": "Разработана для круглого тафтуна и лаваша: бережно раскатывает тесто 4 валками без разрыва клейковины."
+      },
+      "highlights": {
+        "fa": [
+          "نخستین دارنده پروانه علامت استاندارد ملی ایران در دستگاه پهن‌کن اتوماتیک",
+          "انجام هم‌زمان سه مرحله آماده‌سازی، پهن‌کردن و برش گرد خمیر",
+          "تنظیم میکرومتری ضخامت خمیر متناسب با نوع نان",
+          "اشغال فضای کم و سازگاری با انواع فرهای دوار و روتاری"
+        ],
+        "en": [
+          "First Iran National Standard certified automatic dough sheeter",
+          "Three integrated stages: forming, sheeting, and precision round cutting",
+          "Fine thickness adjustment tailored to recipe requirements",
+          "Compact footprint compatible with rotary and revolving ovens"
+        ],
+        "ar": [
+          "براءة اختراع وطنية وعلامة المواصفات القياسية",
+          "٤ أسطوانات لتقليل الضغط على شبكة الجلوتين",
+          "تغيير سريع للقالب وضبط دقيق للسمك",
+          "متوافقة مع الأفران الدوارة والنفقية"
+        ],
+        "tr": [
+          "Ulusal standart belgeli patentli 4 merdaneli tasarım",
+          "Ayarlanabilir hamur kalınlığı ve hızlı kalıp değişimi",
+          "Döner ve tünel fırınlarla tam uyumluluk",
+          "Gıdaya uygun paslanmaz temas yüzeyleri"
+        ],
+        "ru": [
+          "Запатентованная конструкция с национальным знаком стандарта",
+          "Точная регулировка толщины и быстрая смена матрицы",
+          "Совместимость с ротационными и туннельными печами",
+          "Санитарные поверхности из пищевой стали"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع برش",
+            "en": "Cut Shape",
+            "ar": "شكل القص",
+            "tr": "Kesim Şekli",
+            "ru": "Форма резки"
+          },
+          "value": {
+            "fa": "گردبر دقیق",
+            "en": "Precision Round Cut",
+            "ar": "Precision Round Cut",
+            "tr": "Precision Round Cut",
+            "ru": "Precision Round Cut"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "عملکرد",
+            "en": "Function",
+            "ar": "الوظيفة",
+            "tr": "İşlev",
+            "ru": "Функция"
+          },
+          "value": {
+            "fa": "سه‌کاره یکپارچه شاطریار",
+            "en": "Integrated 3-in-1 Shateryar",
+            "ar": "Integrated 3-in-1 Shateryar",
+            "tr": "Integrated 3-in-1 Shateryar",
+            "ru": "Integrated 3-in-1 Shateryar"
+          }
+        },
+        {
+          "sort_order": 3,
+          "unit": "",
+          "label": {
+            "fa": "استاندارد",
+            "en": "Certification",
+            "ar": "الشهادات",
+            "tr": "Sertifikasyon",
+            "ru": "Сертификация"
+          },
+          "value": {
+            "fa": "دارای نشان ملی استاندارد و ثبت اختراع",
+            "en": "National Standard & Patented Design",
+            "ar": "National Standard & Patented Design",
+            "tr": "National Standard & Patented Design",
+            "ru": "National Standard & Patented Design"
+          }
+        },
+        {
+          "sort_order": 4,
+          "unit": "",
+          "label": {
+            "fa": "بدنه",
+            "en": "Build",
+            "ar": "الهيكل",
+            "tr": "Gövde",
+            "ru": "Корпус"
+          },
+          "value": {
+            "fa": "استیل ضدزنگ بهداشتی",
+            "en": "Food-Grade Stainless Steel",
+            "ar": "Food-Grade Stainless Steel",
+            "tr": "Food-Grade Stainless Steel",
+            "ru": "Food-Grade Stainless Steel"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "robot-shater-automatic",
+      "category_slug": "robotics",
+      "featured": true,
+      "is_used": false,
+      "sort_order": 6,
+      "image_url": "/assets/pakandishan/products/robot-shater-automatic.webp",
+      "related_slugs": [
+        "lavash-robot-set",
+        "rotary-bakery-oven",
+        "shateryar-rectangular-3in1"
+      ],
+      "name": {
+        "fa": "ربات ضربه‌زن — شاطر اتوماتیک نانوایی",
+        "en": "Automatic Robotic Shater (Bread Transfer Robot)",
+        "ar": "روبوت الشاطر الأوتوماتيكي (روبوت الضرب)",
+        "tr": "Otomatik Şater Robotu",
+        "ru": "Автоматический робот-пекарь (Шатёр)"
+      },
+      "tagline": {
+        "fa": "جایگزین هوشمند و دقیق ضربه‌زنی دستی روی تنور",
+        "en": "Intelligent Precision Automation for Traditional Oven Transfer",
+        "ar": "نقل آلي وصحي للعجين المفرود إلى سطح الخبز دون تدخل يدوي",
+        "tr": "Açılmış hamuru fırıncı müdahalesi olmadan pişirme yüzeyine aktaran robot",
+        "ru": "Гигиеничная автоматическая укладка раскатанного теста в печь"
+      },
+      "short_description": {
+        "fa": "ربات تخصصی شاطر اتوماتیک برای انتقال و چسباندن دقیق خمیر به سطح پخت با ریتم پایدار، بهداشت کامل و کاهش خستگی پرسنل.",
+        "en": "Specialized robotic bread-transfer arm automating dough placement onto the baking surface with consistent rhythm and maximum hygiene.",
+        "ar": "بديل ذكي للشاطر اليدوي لنقل ووضع العجين داخل الفرن بدقة وثبات.",
+        "tr": "El değmeden hijyenik hamur aktarma ve fırıncı iş yükünü azaltan akıllı robot.",
+        "ru": "Исключает ручной труд и обеспечивает точную подачу тестовой заготовки на под печи."
+      },
+      "full_description": {
+        "fa": "ربات ضربه‌زن (شاطر اتوماتیک) پاک‌اندیشان یکی از نوآوری‌های مهندسی برای حذف سخت‌ترین و پرحرارت‌ترین مرحله نانوایی است. این ربات با دقت حرکتی بالا، خمیر پهن‌شده را به صورت کاملاً منظم و بهداشتی به سطح پخت منتقل کرده و کیفیت یکنواختی را در تمام ساعات شبانه‌روز تضمین می‌کند.",
+        "en": "Engineered to eliminate the most physically demanding, high-heat step in traditional baking, Pakandishan’s Robotic Shater transfers sheeted dough with repeatable precision around the clock.",
+        "ar": "يعمل روبوت الشاطر الأوتوماتيكي على أتمتة مرحلة نقل العجين إلى الفرن، مما يرفع مستوى النظافة ويقلل الإجهاد البدني.",
+        "tr": "Otomatik Şater Robotu, açılan hamuru fırın bandına veya taşına hassas zamanlama ile yerleştirir.",
+        "ru": "Робот-пекарь синхронизируется с тестораскаткой и печью, повышая гигиену и стабильность ритма выпечки."
+      },
+      "highlights": {
+        "fa": [
+          "حذف تماس مستقیم دست و ارتقای کامل بهداشت تولید نان",
+          "عملکرد پیوسته و دقیق بدون افت ریتم در شیفت‌های طولانی",
+          "هماهنگی کامل با ست‌های رباتیک لواش و پهن‌کن‌های پاک‌اندیشان",
+          "تنظیم آسان سرعت و کورس حرکتی از طریق پنل کنترل"
+        ],
+        "en": [
+          "Eliminates manual hand contact for superior bakery hygiene",
+          "Continuous, fatigue-free accuracy across long production shifts",
+          "Direct synchronization with Pakandishan sheeters and lavash sets",
+          "Simple stroke and speed tuning via industrial control panel"
+        ],
+        "ar": [
+          "منع التلامس اليدوي المباشر مع العجين",
+          "تحكم كهربائي دقيق بسرعة وتوقيت الضرب",
+          "قابلية النقل بالرافعة وسهولة الصيانة",
+          "تركيب وتشغيل عبر فريق باك أنديشان الفني"
+        ],
+        "tr": [
+          "El temasını ortadan kaldıran hijyenik çalışma",
+          "220V düşük enerji tüketimi ve hassas zamanlama",
+          "Vinç ile taşınabilir kompakt endüstriyel şasi",
+          "Pakandishan teknisyenlerince yerinde kurulum"
+        ],
+        "ru": [
+          "Полное исключение контакта рук с тестом",
+          "Питание 220 В и точная электронная синхронизация",
+          "Удобная транспортировка краном и быстрый монтаж",
+          "Пусконаладка специалистами Pakandishan"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "کاربرد",
+            "en": "Application",
+            "ar": "التطبيق",
+            "tr": "Uygulama",
+            "ru": "Назначение"
+          },
+          "value": {
+            "fa": "انتقال و ضربه‌زنی اتوماتیک خمیر",
+            "en": "Automated Dough Transfer & Placement",
+            "ar": "Automated Dough Transfer & Placement",
+            "tr": "Automated Dough Transfer & Placement",
+            "ru": "Automated Dough Transfer & Placement"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "کنترل حرکت",
+            "en": "Motion Control",
+            "ar": "التحكم بالحركة",
+            "tr": "Hareket Kontrolü",
+            "ru": "Управление"
+          },
+          "value": {
+            "fa": "الکترومکانیکی دقیق با پنل دیجیتال",
+            "en": "Precision Electromechanical + Digital Panel",
+            "ar": "Precision Electromechanical + Digital Panel",
+            "tr": "Precision Electromechanical + Digital Panel",
+            "ru": "Precision Electromechanical + Digital Panel"
+          }
+        },
+        {
+          "sort_order": 3,
+          "unit": "",
+          "label": {
+            "fa": "بهداشت",
+            "en": "Hygiene",
+            "ar": "النظافة الصحية",
+            "tr": "Hijyen",
+            "ru": "Гигиена"
+          },
+          "value": {
+            "fa": "قطعات در تماس با خمیر تمام استیل",
+            "en": "Food-Grade Stainless Contact Parts",
+            "ar": "Food-Grade Stainless Contact Parts",
+            "tr": "Food-Grade Stainless Contact Parts",
+            "ru": "Food-Grade Stainless Contact Parts"
+          }
+        },
+        {
+          "sort_order": 4,
+          "unit": "",
+          "label": {
+            "fa": "سازگاری",
+            "en": "Compatibility",
+            "ar": "التوافق",
+            "tr": "Uyumluluk",
+            "ru": "Совместимость"
+          },
+          "value": {
+            "fa": "تنورهای دوار و خطوط لواش و تافتون",
+            "en": "Revolving Ovens & Lavash/Taftoon Lines",
+            "ar": "Revolving Ovens & Lavash/Taftoon Lines",
+            "tr": "Revolving Ovens & Lavash/Taftoon Lines",
+            "ru": "Revolving Ovens & Lavash/Taftoon Lines"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rotary-tunnel-lavash-tafton",
+      "category_slug": "lavash",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 7,
+      "image_url": "/assets/pakandishan/products/rotary-tunnel-lavash-tafton.webp",
+      "related_slugs": [
+        "lavash-rotary-automatic-set",
+        "tafton-rotary-automatic-set",
+        "rotary-bakery-turntable"
+      ],
+      "name": {
+        "fa": "دستگاه تونلی گردان پخت نان لواش و تافتون (روتاری)",
+        "en": "Rotary Tunnel Oven for Lavash & Taftoon",
+        "ar": "فر تونلي دوار لخبز اللافاش والتافتون (روتاري)",
+        "tr": "Döner Tünel Lavaş ve Tafton Fırını (Rotary)",
+        "ru": "Ротационная туннельная печь для лаваша и тафтуна"
+      },
+      "tagline": {
+        "fa": "فر تونلی گردان دوکاره لواش و تافتون",
+        "en": "Dual-Purpose Rotary Tunnel Baking Chamber",
+        "ar": "فرن دوار عالي الكفاءة بنموذجين مثقب وغير مثقب",
+        "tr": "Çok delikli ve az delikli iki modelde yüksek verimli döner fırın",
+        "ru": "Компактная ротационная печь в двух исполнениях перфорации"
+      },
+      "short_description": {
+        "fa": "فر تونلی گردان با اشغال فضای بهینه و ظرفیت پخت بالا برای تولید هم‌زمان یا مجزای نان لواش و تافتون.",
+        "en": "Compact-footprint rotary tunnel oven delivering high-capacity uniform baking for both lavash and taftoon breads.",
+        "ar": "فرن دوار مدمج مناسب لللافاش الدائري والمستطيل والتافتون.",
+        "tr": "Yuvarlak/dikdörtgen lavaş ve tafton için kompakt döner tünel fırın.",
+        "ru": "Универсальная печь для круглого, прямоугольного лаваша и тафтуна."
+      },
+      "full_description": {
+        "fa": "دستگاه تونلی گردان (روتاری) پاک‌اندیشان با ترکیب مزایای فر تونلی و فضای کم تنورهای گردان، گزینه‌ای ایده‌آل برای نانوایی‌های پرتردد شهری و کارگاه‌های صنعتی است. عایق‌کاری پیشرفته و مشعل بهینه، پختی یکنواخت با کمترین هزینه انرژی ایجاد می‌کند.",
+        "en": "Combining tunnel-oven productivity with the compact footprint of rotary design, this oven is engineered for high-traffic urban bakeries and industrial baking plants.",
+        "ar": "يوفر الفرن التونلي الدوار توزيعاً حرارياً متجانساً مع خيارات غاز المدينة والغاز المسال والديزل.",
+        "tr": "Doğalgaz, LPG veya motorin seçenekleriyle homojen pişirme ve düşük yakıt sarfiyatı sunar.",
+        "ru": "Обеспечивает стабильный нагрев на природном газе, сжиженном газе или дизеле."
+      },
+      "highlights": {
+        "fa": [
+          "قابلیت پخت هر دو نوع نان لواش و تافتون با تنظیم سریع",
+          "اشغال فضای بهینه نسبت به تونل‌های خطی بلند",
+          "گردش حرارت متوازن در کل مسیر پخت"
+        ],
+        "en": [
+          "Fast switching between lavash and taftoon baking profiles",
+          "Space-saving footprint compared to long linear tunnels",
+          "Balanced thermal circulation throughout the chamber"
+        ],
+        "ar": [
+          "نموذجان عالي التثقيب ومنخفض التثقيب",
+          "عزل حراري مزدوج لتقليل استهلاك الوقود",
+          "متوافق مع فرادات شاطريار"
+        ],
+        "tr": [
+          "İki farklı pişirme yüzeyi seçeneği",
+          "Çift katlı refrakter ve seramik izolasyon",
+          "Şateryar açıcılarla tam uyum"
+        ],
+        "ru": [
+          "Два варианта перфорации пода",
+          "Двойная теплоизоляция для экономии топлива",
+          "Совместимость с раскатками Shateryar"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع پخت",
+            "en": "Oven Type",
+            "ar": "نوع الفرن",
+            "tr": "Fırın Tipi",
+            "ru": "Тип печи"
+          },
+          "value": {
+            "fa": "تونلی گردان (روتاری)",
+            "en": "Rotary Tunnel",
+            "ar": "Rotary Tunnel",
+            "tr": "Rotary Tunnel",
+            "ru": "Rotary Tunnel"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "محصولات",
+            "en": "Products",
+            "ar": "المنتجات",
+            "tr": "Ürünler",
+            "ru": "Продукция"
+          },
+          "value": {
+            "fa": "نان لواش و تافتون",
+            "en": "Lavash & Taftoon",
+            "ar": "Lavash & Taftoon",
+            "tr": "Lavash & Taftoon",
+            "ru": "Lavash & Taftoon"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rotary-bakery-oven",
+      "category_slug": "tafton",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 8,
+      "image_url": "/assets/pakandishan/products/rotary-bakery-oven.webp",
+      "related_slugs": [
+        "tafton-rotary-automatic-set",
+        "shateryar-round-3in1",
+        "robot-shater-automatic"
+      ],
+      "name": {
+        "fa": "تنور دوار نانوایی پاک‌اندیشان",
+        "en": "Pakandishan Revolving Bakery Oven",
+        "ar": "تنور دوار للمخابز (مديل ٢٢٠)",
+        "tr": "Döner Ekmek Tandırı (Model 220)",
+        "ru": "Вращающаяся печь-тандыр (Модель 220)"
+      },
+      "tagline": {
+        "fa": "پخت سنتی و باکیفیت با ایمنی و عایق صنعتی",
+        "en": "Traditional Hearth Quality with Industrial Safety & Insulation",
+        "ar": "تنور دوار متعدد الاستخدامات للبربري والتافتون واللافاش",
+        "tr": "Barbari, tafton ve lavaş için çok amaçlı döner tandır",
+        "ru": "Универсальная печь для барбари, тафтуна и лаваша"
+      },
+      "short_description": {
+        "fa": "تنور دوار تمام‌استیل با چرخش نرم صفحه چدنی، عایق حرارتی ضخیم و کنترل دقیق شعله برای نانوایی‌های سنتی مدرن.",
+        "en": "Stainless-steel revolving hearth oven with smooth cast-iron rotation, thick insulation, and precise burner control.",
+        "ar": "تنور دوار موفر للمساحة بإنتاج ٣ إلى ٨ أرغفة في الدقيقة.",
+        "tr": "Dakikada 3–8 ekmek kapasiteli, az yer kaplayan döner tandır.",
+        "ru": "Компактный тандыр производительностью 3–8 хлебов в минуту."
+      },
+      "full_description": {
+        "fa": "تنور دوار نانوایی پاک‌اندیشان با بهره‌گیری از چدن مقاوم در برابر شوک حرارتی، گیربکس بی‌صدا و عایق‌کاری چندلایه، ضمن حفظ طعم اصیل نان سنتی، محیط کار خنک‌تر و مصرف انرژی بسیار پایین‌تری نسبت به تنورهای قدیمی فراهم می‌آورد.",
+        "en": "Built with thermal-shock-resistant cast-iron plates, silent gear drive, and multi-layer insulation, Pakandishan’s revolving oven delivers traditional bread flavor with a cooler workspace and lower fuel bills.",
+        "ar": "مناسب للمخابز الحضرية التي تحتاج سرعة تسخين وجودة خبز تقليدي عالية.",
+        "tr": "Şehir içi fırınlar için yüksek ısı verimliliği ve geleneksel pişirme kalitesi sunar.",
+        "ru": "Идеален для городских пекарен с ограниченной площадью и высокими требованиями к качеству."
+      },
+      "highlights": {
+        "fa": [
+          "صفحه پخت مقاوم با توزیع یکنواخت دما در کل سطح",
+          "سیستم محرکه نرم و کم‌صدا با طول عمر بالا",
+          "قابلیت اتصال مستقیم به پهن‌کن شاطریار و ربات شاطر"
+        ],
+        "en": [
+          "Heavy-duty hearth plate with even heat distribution",
+          "Quiet, long-life electromechanical rotary drive",
+          "Compatible with Shateryar sheeters and robotic shater"
+        ],
+        "ar": [
+          "إنتاجية ٣–٨ أرغفة/دقيقة حسب نوع الخبز",
+          "تغطية معزولة تقلل حرارة المكان",
+          "تركيب سريع وتشغيل ميسر"
+        ],
+        "tr": [
+          "Ekmek türüne göre 3–8 adet/dk kapasite",
+          "Yüksek ısı yalıtımlı gövde",
+          "Kolay kurulum ve bakım"
+        ],
+        "ru": [
+          "3–8 шт/мин в зависимости от вида хлеба",
+          "Теплоизоляция снижает жар в цеху",
+          "Быстрый ввод в эксплуатацию"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع دستگاه",
+            "en": "Type",
+            "ar": "النوع",
+            "tr": "Tip",
+            "ru": "Тип"
+          },
+          "value": {
+            "fa": "تنور دوار نانوایی",
+            "en": "Revolving Bakery Oven",
+            "ar": "Revolving Bakery Oven",
+            "tr": "Revolving Bakery Oven",
+            "ru": "Revolving Bakery Oven"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "کاربرد",
+            "en": "Usage",
+            "ar": "الاستخدام",
+            "tr": "Kullanım",
+            "ru": "Использование"
+          },
+          "value": {
+            "fa": "لواش، تافتون و نان‌های محلی",
+            "en": "Lavash, Taftoon & Regional Flatbreads",
+            "ar": "Lavash, Taftoon & Regional Flatbreads",
+            "tr": "Lavash, Taftoon & Regional Flatbreads",
+            "ru": "Lavash, Taftoon & Regional Flatbreads"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "barbari-tunnel-oven",
+      "category_slug": "barbari",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 9,
+      "image_url": "/assets/pakandishan/products/barbari-tunnel-oven.webp",
+      "related_slugs": [
+        "barbari-automatic-set",
+        "barbari-sangak-injector",
+        "sesame-sprinkler"
+      ],
+      "name": {
+        "fa": "دستگاه تونلی پخت نان بربری — نانوایی مدرن",
+        "en": "Modern Tunnel Oven for Barbari Bread",
+        "ar": "فر تونلي لخبز البربري",
+        "tr": "Barbari Tünel Pişirme Fırını",
+        "ru": "Туннельная печь для хлеба барбари"
+      },
+      "tagline": {
+        "fa": "فر تونلی تخصصی بربری با راندمان حرارتی ممتاز",
+        "en": "Dedicated Barbari Tunnel Oven with Superior Thermal Efficiency",
+        "ar": "تصميم حديث لخطوط البربري المتصلة",
+        "tr": "Modern sürekli barbari hatları için tünel fırın",
+        "ru": "Современная конвейерная печь для непрерывного потока"
+      },
+      "short_description": {
+        "fa": "فر تونلی مدرن مخصوص نان بربری با نوار نسوز مقاوم، مشعل‌های قابل تنظیم و پخت یکنواخت از ابتدا تا انتهای تونل.",
+        "en": "Modern tunnel oven engineered specifically for barbari bread with heat-resistant belt and zoned burner regulation.",
+        "ar": "فرن نفقي بوزن ١١٠٠ كجم مع تحكم دقيق بحرارة السقف والقاع.",
+        "tr": "1100 kg gövde ve hassas alt/üst ısı kontrollü barbari tünel fırını.",
+        "ru": "Туннельная печь массой 1100 кг с раздельным контролем нагрева."
+      },
+      "full_description": {
+        "fa": "دستگاه تونلی پخت نان بربری پاک‌اندیشان با طراحی کاملاً مهندسی برای نانوایی‌های مدرن و کارگاه‌های تولید نان فانتزی و سنتی ساخته شده است. کنترل مستقل دمای سقف و کف، رنگ طلایی و بافت پوک استاندارد را در هر پخت تضمین می‌کند.",
+        "en": "Engineered for modern barbari bakeries and commercial baking workshops, offering independent ceiling and floor heat profiles for repeatable golden crust and soft texture.",
+        "ar": "يضمن نضجاً متوازناً لخبز البربري بفضل عزل حراري متعدد الطبقات وسرعة سير قابلة للتعديل.",
+        "tr": "Çok katmanlı yalıtımı ve ayarlanabilir bant hızı ile standart barbari pişirmesi sağlar.",
+        "ru": "Регулируемая скорость ленты и многослойная изоляция обеспечивают стабильный пропек."
+      },
+      "highlights": {
+        "fa": [
+          "پخت کاملاً غیرمستقیم و بهداشتی بدون تماس مستقیم دود با نان",
+          "کنترل دیجیتال سرعت نوار و دمای محفظه پخت",
+          "بدنه تمام استیل با عایق‌کاری متراکم جهت حفظ انرژی"
+        ],
+        "en": [
+          "Clean indirect thermal baking with zero flue contact",
+          "Digital belt speed and chamber temperature control",
+          "Dense insulation inside food-grade stainless steel housing"
+        ],
+        "ar": [
+          "تحكم حراري منفصل علوي وسفلي",
+          "استهلاك غاز منخفض",
+          "تصميم متين للخدمة الشاقة"
+        ],
+        "tr": [
+          "Bağımsız alt ve üst sıcaklık ayarı",
+          "Düşük gaz tüketimi",
+          "Sürekli çalışmaya uygun sağlam yapı"
+        ],
+        "ru": [
+          "Раздельная настройка верха и низа",
+          "Экономичный расход газа",
+          "Надёжная промышленная конструкция"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "ساختار",
+            "en": "Structure",
+            "ar": "البنية",
+            "tr": "Yapı",
+            "ru": "Конструкция"
+          },
+          "value": {
+            "fa": "فر تونلی خطی تمام‌استیل",
+            "en": "Stainless Linear Tunnel Oven",
+            "ar": "Stainless Linear Tunnel Oven",
+            "tr": "Stainless Linear Tunnel Oven",
+            "ru": "Stainless Linear Tunnel Oven"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "نوع نان",
+            "en": "Bread Type",
+            "ar": "نوع الخبز",
+            "tr": "Ekmek Türü",
+            "ru": "Тип хлеба"
+          },
+          "value": {
+            "fa": "نان بربری و نان‌های حجیم سنتی",
+            "en": "Barbari & Semi-Hearth Loaves",
+            "ar": "Barbari & Semi-Hearth Loaves",
+            "tr": "Barbari & Semi-Hearth Loaves",
+            "ru": "Barbari & Semi-Hearth Loaves"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "shateryar-rectangular-3in1",
+      "category_slug": "sheeters",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 10,
+      "image_url": "/assets/pakandishan/products/shateryar-rectangular-3in1.webp",
+      "related_slugs": [
+        "shateryar-round-3in1",
+        "lavash-robot-set",
+        "lavash-rotary-automatic-set"
+      ],
+      "name": {
+        "fa": "خمیر پهن‌کن مستطیل‌بر شاطریار — سه‌کاره",
+        "en": "Shateryar 3-in-1 Rectangular Dough Sheeter",
+        "ar": "فرادة العجين المستطيلة شاطريار ٣ في ١",
+        "tr": "Şateryar Dikdörtgen 3’ü 1 Arada Hamur Açıcı",
+        "ru": "Прямоугольная тестораскатка Шатерьяр 3-в-1"
+      },
+      "tagline": {
+        "fa": "پهن‌کن سه‌کاره اختصاصی نان‌های مستطیلی لواش",
+        "en": "Dedicated 3-in-1 Sheeter for Rectangular Flatbreads",
+        "ar": "فرد وتقطيع مستطيل وضبط وزن العجين لللافاش",
+        "tr": "Dikdörtgen lavaş için açma, kesme ve gramaj ayarı",
+        "ru": "Раскатка, прямоугольная резка и контроль веса для лаваша"
+      },
+      "short_description": {
+        "fa": "دستگاه سه‌کاره شاطریار با قالب مستطیل‌بر دقیق، بدون ایجاد ضایعات خمیر و با ضخامت کاملاً یکنواخت.",
+        "en": "Three-in-one Shateryar sheeter with clean rectangular cutting, zero dough trim waste, and uniform sheet thickness.",
+        "ar": "فرادة شاطريار مستطيلة ٣ في ١ متوافقة مع الأفران الدوارة والنفقية.",
+        "tr": "Döner ve tünel fırınlarla uyumlu dikdörtgen kesim Şateryar makinesi.",
+        "ru": "Машина 3-в-1 для прямоугольного лаваша, совместимая с печами."
+      },
+      "full_description": {
+        "fa": "خمیر پهن‌کن مستطیل‌بر شاطریار تمامی نیازهای نانوایی‌های لواش مستطیلی را در یک واحد فشرده و استاندارد پاسخ می‌دهد. استفاده از غلطک‌های بهداشتی و نوارهای مورد تأیید صنایع غذایی، دوام و کیفیت کارکرد روزمره را تضمین می‌کند.",
+        "en": "Purpose-built for rectangular lavash bakeries, integrating sanitary rollers and food-certified belts in a compact, easy-to-clean chassis.",
+        "ar": "تقوم بفرد وتقطيع اللافاش المستطيل بدقة وتقليل الهدر إلى أدنى حد.",
+        "tr": "Dikdörtgen lavaş hamurunu eşit kalınlıkta açar, keser ve firesiz aktarır.",
+        "ru": "Формирует ровный прямоугольный пласт теста с минимальными отходами."
+      },
+      "highlights": {
+        "fa": [
+          "برش مستطیلی دقیق با حداقل دورریز و بازگشت خمیر",
+          "غلطک‌ها و قطعات تمام بهداشتی با تنظیم سریع ضخامت",
+          "سازگار با ست ربات لواش و فرهای تونلی گردان"
+        ],
+        "en": [
+          "Clean rectangular cut minimizing trim recirculation",
+          "Sanitary rollers with quick thickness calibration",
+          "Seamless pairing with robotic lavash sets and rotary ovens"
+        ],
+        "ar": [
+          "فرد وقص مستطيل متزامن",
+          "ضبط دقيق للسمك والوزن",
+          "توافق تام مع الأفران الدوارة والخطية"
+        ],
+        "tr": [
+          "Senkronize dikdörtgen kesim ve açma",
+          "Hassas kalınlık ve gramaj kontrolü",
+          "Tüm fırın tipleriyle uyumlu"
+        ],
+        "ru": [
+          "Синхронная прямоугольная резка",
+          "Точная настройка толщины и веса",
+          "Совместимость с ротационными и линейными печами"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع برش",
+            "en": "Cut Shape",
+            "ar": "شكل القص",
+            "tr": "Kesim Şekli",
+            "ru": "Форма резки"
+          },
+          "value": {
+            "fa": "مستطیل‌بر دقیق",
+            "en": "Precision Rectangular Cut",
+            "ar": "Precision Rectangular Cut",
+            "tr": "Precision Rectangular Cut",
+            "ru": "Precision Rectangular Cut"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "عملکرد",
+            "en": "Function",
+            "ar": "الوظيفة",
+            "tr": "İşlev",
+            "ru": "Функция"
+          },
+          "value": {
+            "fa": "سه‌کاره شاطریار",
+            "en": "3-in-1 Shateryar",
+            "ar": "3-in-1 Shateryar",
+            "tr": "3-in-1 Shateryar",
+            "ru": "3-in-1 Shateryar"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lavash-robot-set",
+      "category_slug": "lavash",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 11,
+      "image_url": "/assets/pakandishan/products/lavash-robot-set.webp",
+      "related_slugs": [
+        "robot-shater-automatic",
+        "shateryar-rectangular-3in1",
+        "lavash-rotary-automatic-set"
+      ],
+      "name": {
+        "fa": "ست ربات لواش (نان مستطیلی)",
+        "en": "Robotic Lavash Set (Rectangular Bread)",
+        "ar": "مجموعة اللافاش الروبوتية (الخبز المستطيل)",
+        "tr": "Robotlu Lavaş Üretim Seti (Dikdörtgen)",
+        "ru": "Роботизированный комплекс для лаваша"
+      },
+      "tagline": {
+        "fa": "ترکیب ربات شاطر، پهن‌کن مستطیل‌بر و تنور دوار",
+        "en": "Integrated Robotic Shater, Rectangular Sheeter & Revolving Oven",
+        "ar": "دمج الفرادة مع روبوت الشاطر والفرن لتقليل التدخل اليدوي",
+        "tr": "Hamur açıcı, şater robotu ve fırını birleştiren tam otomatik hat",
+        "ru": "Интеграция раскатки, робота-пекаря и печи"
+      },
+      "short_description": {
+        "fa": "مجموعه رباتیک کامل برای پخت نان لواش مستطیلی بدون دخالت دست و با ریتم پایدار تولید.",
+        "en": "Complete robotic production line for rectangular lavash bread with touch-free hygiene and steady throughput.",
+        "ar": "خط آلي متكامل يجمع الفرادة وروبوت الضرب والفرن الدوار.",
+        "tr": "El değmeden dikdörtgen lavaş üretimi için robotik hat seti.",
+        "ru": "Автоматическая линия для прямоугольного лаваша с роботом-укладчиком."
+      },
+      "full_description": {
+        "fa": "ست ربات لواش پاک‌اندیشان با ترکیب هماهنگ پهن‌کن مستطیل‌بر، ربات ضربه‌زن اتوماتیک و تنور پخت، فرآیند تولید نان لواش مستطیلی را به سطح کاملاً مکانیزه و بهداشتی ارتقا می‌دهد.",
+        "en": "Synchronizing rectangular sheeting, automated robotic placement, and revolving hearth baking, this set modernizes traditional lavash output with industrial precision.",
+        "ar": "يرفع الإنتاجية والنظافة الصحية في إنتاج اللافاش المستطيل بأقل عدد من العمال.",
+        "tr": "Üretim hızını ve hijyeni artırırken personel ihtiyacını en aza indirir.",
+        "ru": "Повышает производительность и санитарию за счёт исключения ручной перекладки."
+      },
+      "highlights": {
+        "fa": [
+          "هماهنگی نرم‌افزاری و مکانیکی میان پهن‌کن و ربات ضربه‌زن",
+          "کاهش چشمگیر نیاز به نیروی کار ماهر در پای تنور",
+          "کیفیت و ابعاد کاملاً یکسان در تمام نان‌های خروجی"
+        ],
+        "en": [
+          "Synchronized electromechanical timing between sheeter and robot arm",
+          "Reduces dependence on high-heat manual oven labor",
+          "Consistent dimensions and baking across every loaf"
+        ],
+        "ar": [
+          "أتمتة كاملة من الفرد حتى الخَبز",
+          "تحكم إلكتروني متناغم",
+          "تقليل الاعتماد على العمالة"
+        ],
+        "tr": [
+          "Açmadan pişirmeye tam otomasyon",
+          "Senkronize elektronik kontrol",
+          "Düşük işçilik gereksinimi"
+        ],
+        "ru": [
+          "Полная автоматизация цикла",
+          "Синхронизированное управление",
+          "Минимальный штат операторов"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "نوع نان",
+            "en": "Bread Type",
+            "ar": "نوع الخبز",
+            "tr": "Ekmek Türü",
+            "ru": "Тип хлеба"
+          },
+          "value": {
+            "fa": "نان لواش مستطیلی",
+            "en": "Rectangular Lavash",
+            "ar": "Rectangular Lavash",
+            "tr": "Rectangular Lavash",
+            "ru": "Rectangular Lavash"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "اتوماسیون",
+            "en": "Automation",
+            "ar": "الأتمتة",
+            "tr": "Otomasyon",
+            "ru": "Автоматизация"
+          },
+          "value": {
+            "fa": "ست کامل رباتیک",
+            "en": "Full Robotic Set",
+            "ar": "Full Robotic Set",
+            "tr": "Full Robotic Set",
+            "ru": "Full Robotic Set"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "barbari-sangak-injector",
+      "category_slug": "barbari",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 12,
+      "image_url": "/assets/pakandishan/products/barbari-sangak-injector.webp",
+      "related_slugs": [
+        "barbari-automatic-set",
+        "sangak-automatic-set",
+        "sesame-sprinkler"
+      ],
+      "name": {
+        "fa": "دستگاه تزریق خمیر بربری و سنگک",
+        "en": "Barbari & Sangak Dough Injection Machine",
+        "ar": "آلة حقن عجين البربري والسنغك",
+        "tr": "Barbari ve Sengak Hamur Enjektörü",
+        "ru": "Инъектор теста для барбари и сангака"
+      },
+      "tagline": {
+        "fa": "پهن‌کردن و تزریق دقیق خمیرهای شل بدون آسیب به بافت",
+        "en": "Gentle High-Hydration Dough Forming Without Degassing",
+        "ar": "ضخ وتوزيع العجين بانتظام على السير الشبكي",
+        "tr": "Tel bant üzerine düzenli hamur besleme ünitesi",
+        "ru": "Равномерная подача теста на сетчатый конвейер"
+      },
+      "short_description": {
+        "fa": "طراحی ویژه برای خمیرهای با رطوبت بالای سنگک و بربری جهت فرم‌دهی یکنواخت و انتقال مستقیم به نوار فر تونلی.",
+        "en": "Engineered specifically for high-hydration sangak and barbari doughs, delivering even forming directly onto tunnel oven belts.",
+        "ar": "وحدة بوزن ٧٥ كجم لحقن العجين بدقة بمحرك ٠.٧٥ كيلوواط.",
+        "tr": "75 kg ağırlığında, 0,75 kW motorlu hassas hamur enjeksiyon ünitesi.",
+        "ru": "Компактный дозатор массой 75 кг с двигателем 0,75 кВт."
+      },
+      "full_description": {
+        "fa": "دستگاه تزریق بربری و سنگک پاک‌اندیشان با مکانیزم تغذیه ملایم، ساختار تخلخل و تخمیر خمیرهای شل را حفظ کرده و وزن و ضخامت هر نان را با دقت بالا یکسان‌سازی می‌کند.",
+        "en": "Using a gentle extrusion mechanism, this machine preserves fermentation structure in high-hydration doughs while keeping every loaf uniform in weight and thickness.",
+        "ar": "توفر تغذية منتظمة للعجين على السطح الشبكي لأفران البربري والسنغك.",
+        "tr": "Barbari ve sengak tünel fırınlarının bant sistemine eşit miktarda hamur besler.",
+        "ru": "Обеспечивает стабильную укладку теста на под туннельных печей."
+      },
+      "highlights": {
+        "fa": [
+          "حفظ کامل بافت تخمیرشده خمیرهای پرآب بربری و سنگک",
+          "تنظیم دقیق وزن، عرض و ضخامت خمیر خروجی",
+          "مخزن و اجزای تمام استیل با شستشوی سریع"
+        ],
+        "en": [
+          "Preserves delicate fermented structure of high-hydration dough",
+          "Accurate control of loaf weight, width, and thickness",
+          "Food-grade stainless hopper engineered for rapid washdown"
+        ],
+        "ar": [
+          "توزيع متجانس للعجين",
+          "هيكل مطلي حرارياً",
+          "محرك ٠.٧٥ كيلوواط موفر للطاقة"
+        ],
+        "tr": [
+          "Eşit ve kontrollü hamur besleme",
+          "Fırın boyalı dayanıklı gövde",
+          "0,75 kW ekonomik motor"
+        ],
+        "ru": [
+          "Точная дозировка подачи",
+          "Термостойкая порошковая окраска",
+          "Экономичный привод 0,75 кВт"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "کاربرد",
+            "en": "Usage",
+            "ar": "الاستخدام",
+            "tr": "Kullanım",
+            "ru": "Использование"
+          },
+          "value": {
+            "fa": "خمیر بربری و سنگک",
+            "en": "Barbari & Sangak Dough",
+            "ar": "Barbari & Sangak Dough",
+            "tr": "Barbari & Sangak Dough",
+            "ru": "Barbari & Sangak Dough"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "جنس مخزن",
+            "en": "Hopper Material",
+            "ar": "خامة الخزان",
+            "tr": "Hazne Malzemesi",
+            "ru": "Материал бункера"
+          },
+          "value": {
+            "fa": "استیل ضدزنگ گرید غذایی",
+            "en": "Food-Grade Stainless Steel",
+            "ar": "Food-Grade Stainless Steel",
+            "tr": "Food-Grade Stainless Steel",
+            "ru": "Food-Grade Stainless Steel"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "standard-rectangular-sheeter-linear",
+      "category_slug": "sheeters",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 13,
+      "image_url": "/assets/pakandishan/products/standard-rectangular-sheeter-linear.webp",
+      "related_slugs": [
+        "standard-round-sheeter-linear",
+        "standard-rectangular-sheeter-rotary",
+        "shateryar-rectangular-3in1"
+      ],
+      "name": {
+        "fa": "خمیر پهن‌کن مستطیل‌بر معمولی — مناسب تونلی خطی",
+        "en": "Standard Rectangular Sheeter (Linear Tunnel)",
+        "ar": "فرادة عجين مستطيلة قياسية (للأفران النفقية الخطية)",
+        "tr": "Standart Dikdörtgen Hamur Açıcı (Doğrusal Tünel)",
+        "ru": "Стандартная прямоугольная раскатка (для линейных печей)"
+      },
+      "tagline": {
+        "fa": "پهن‌کن اقتصادی و دقیق مخصوص خطوط تونلی خطی",
+        "en": "Reliable Precision Sheeting for Linear Tunnel Ovens",
+        "ar": "فرادة اقتصادية وموثوقة للخطوط النفقية المستقيمة",
+        "tr": "Doğrusal tünel fırınlar için ekonomik ve sağlam açıcı",
+        "ru": "Надёжная базовая модель для линейных туннельных линий"
+      },
+      "short_description": {
+        "fa": "پهن‌کن مستطیل‌بر با ساختار مقاوم و نگهداری آسان، طراحی‌شده برای هماهنگی کامل با فرهای تونلی خطی.",
+        "en": "Durable rectangular dough sheeter built for direct synchronization with linear tunnel baking ovens.",
+        "ar": "فرادة مستطيلة متوافقة مع الأفران النفقية الخطية.",
+        "tr": "Doğrusal tünel hatlarıyla uyumlu standart dikdörtgen hamur açıcı.",
+        "ru": "Практичная прямоугольная тестораскатка для линейных печей."
+      },
+      "full_description": {
+        "fa": "این مدل پهن‌کن با تمرکز بر سادگی کارکرد، استحکام مکانیکی بالا و سرعت تغذیه پایدار برای نانوایی‌های مجهز به فرهای تونلی خطی طراحی شده است.",
+        "en": "Focused on mechanical reliability, straightforward operation, and consistent feed speed for linear tunnel oven lines.",
+        "ar": "خيار عملي واقتصادي لتجهيز العجين المستطيل قبل دخوله النفق الحراري.",
+        "tr": "Tünel fırın öncesi dikdörtgen hamur şekillendirme için pratik ve uzun ömürlü çözüm.",
+        "ru": "Обеспечивает равномерную толщину прямоугольной заготовки перед подачей в тоннель."
+      },
+      "highlights": {
+        "fa": [
+          "هماهنگی دقیق ارتفاع و سرعت با خطوط تونلی خطی",
+          "تنظیم آسان ضخامت خمیر و دسترسی ساده به غلطک‌ها"
+        ],
+        "en": [
+          "Matched height and belt speed for linear tunnel lines",
+          "Simple thickness adjustment and fast roller access"
+        ],
+        "ar": [
+          "تشغيل مستقر وسهل الصيانة",
+          "ضبط سلس لسمك العجين",
+          "هيكل متين مطلي حرارياً"
+        ],
+        "tr": [
+          "Kararlı çalışma ve kolay bakım",
+          "Hassas kalınlık ayarı",
+          "Dayanıklı elektrostatik boyalı gövde"
+        ],
+        "ru": [
+          "Стабильная работа и простое ТО",
+          "Плавная регулировка зазора валков",
+          "Прочный окрашенный корпус"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "سازگاری",
+            "en": "Compatibility",
+            "ar": "التوافق",
+            "tr": "Uyumluluk",
+            "ru": "Совместимость"
+          },
+          "value": {
+            "fa": "فرهای تونلی خطی",
+            "en": "Linear Tunnel Ovens",
+            "ar": "Linear Tunnel Ovens",
+            "tr": "Linear Tunnel Ovens",
+            "ru": "Linear Tunnel Ovens"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "برش",
+            "en": "Cut",
+            "ar": "القص",
+            "tr": "Kesim",
+            "ru": "Резка"
+          },
+          "value": {
+            "fa": "مستطیل‌بر",
+            "en": "Rectangular",
+            "ar": "Rectangular",
+            "tr": "Rectangular",
+            "ru": "Rectangular"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "standard-round-sheeter-linear",
+      "category_slug": "sheeters",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 14,
+      "image_url": "/assets/pakandishan/products/standard-round-sheeter-linear.webp",
+      "related_slugs": [
+        "standard-rectangular-sheeter-linear",
+        "standard-round-sheeter-rotary",
+        "shateryar-round-3in1"
+      ],
+      "name": {
+        "fa": "خمیر پهن‌کن گردبر معمولی — مناسب تونلی خطی",
+        "en": "Standard Round Sheeter (Linear Tunnel)",
+        "ar": "فرادة عجين دائرية قياسية (للأفران النفقية الخطية)",
+        "tr": "Standart Yuvarlak Hamur Açıcı (Doğrusal Tünel)",
+        "ru": "Стандартная круглая раскатка (для линейных печей)"
+      },
+      "tagline": {
+        "fa": "برش گرد یکنواخت برای خطوط تونلی خطی",
+        "en": "Uniform Round Dough Cutting for Linear Tunnels",
+        "ar": "فرادة اقتصادية لتشكيل الأقراص الدائرية في الخطوط الخطية",
+        "tr": "Doğrusal tünel fırınlar için yuvarlak kesim hamur açıcı",
+        "ru": "Экономичная модель для круглого теста на линейных печах"
+      },
+      "short_description": {
+        "fa": "پهن‌کن گردبر صنعتی با قالب دقیق برای انتقال مستقیم خمیر گرد به ورودی فرهای تونلی خطی.",
+        "en": "Industrial round-cut sheeter engineered to feed uniform circular dough directly into linear tunnel ovens.",
+        "ar": "فرادة دائرية مصممة للأفران النفقية المستقيمة.",
+        "tr": "Doğrusal hatlar için standart yuvarlak hamur açma makinesi.",
+        "ru": "Круглая тестораскатка для линейных туннельных линий."
+      },
+      "full_description": {
+        "fa": "خمیر پهن‌کن گردبر معمولی پاک‌اندیشان با دقت بالا در ضخامت‌دهی و برش دایره‌ای، گزینه‌ای مطمئن برای خطوط پخت تونلی نان لواش و تافتون است.",
+        "en": "Delivers consistent dough thickness and crisp round cuts tailored for linear tunnel lavash and taftoon production.",
+        "ar": "تقدم قصاً دائرياً متجانساً لخبز التافتون واللافاش على الخطوط الخطية.",
+        "tr": "Tafton ve yuvarlak lavaş üretimi için dengeli yuvarlak kesim sağlar.",
+        "ru": "Формирует ровные круглые лепёшки тафтуна и лаваша."
+      },
+      "highlights": {
+        "fa": [
+          "برش گرد منظم با قطر استاندارد",
+          "سازه فلزی مقاوم با قطعات بهداشتی در تماس با خمیر"
+        ],
+        "en": [
+          "Consistent round cutting with calibrated diameter",
+          "Rugged frame with sanitary food-contact components"
+        ],
+        "ar": [
+          "قص دائري متناسق",
+          "توفير في المساحة والطاقة",
+          "متانة صناعية عالية"
+        ],
+        "tr": [
+          "Homojen yuvarlak kesim",
+          "Kompakt ve enerji tasarruflu",
+          "Uzun ömürlü mekanik yapı"
+        ],
+        "ru": [
+          "Ровная круглая вырубка",
+          "Компактные габариты",
+          "Высокая механическая надёжность"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "سازگاری",
+            "en": "Compatibility",
+            "ar": "التوافق",
+            "tr": "Uyumluluk",
+            "ru": "Совместимость"
+          },
+          "value": {
+            "fa": "فرهای تونلی خطی",
+            "en": "Linear Tunnel Ovens",
+            "ar": "Linear Tunnel Ovens",
+            "tr": "Linear Tunnel Ovens",
+            "ru": "Linear Tunnel Ovens"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "برش",
+            "en": "Cut",
+            "ar": "القص",
+            "tr": "Kesim",
+            "ru": "Резка"
+          },
+          "value": {
+            "fa": "گردبر",
+            "en": "Round",
+            "ar": "Round",
+            "tr": "Round",
+            "ru": "Round"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "standard-rectangular-sheeter-rotary",
+      "category_slug": "sheeters",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 15,
+      "image_url": "/assets/pakandishan/products/standard-rectangular-sheeter-rotary.webp",
+      "related_slugs": [
+        "standard-round-sheeter-rotary",
+        "lavash-rotary-automatic-set",
+        "rotary-tunnel-lavash-tafton"
+      ],
+      "name": {
+        "fa": "پهن‌کن مستطیل‌بر معمولی — مناسب روتاری",
+        "en": "Standard Rectangular Sheeter (Rotary)",
+        "ar": "فرادة عجين مستطيلة قياسية (للأفران الدوارة)",
+        "tr": "Standart Dikdörtgen Hamur Açıcı (Rotary Uyumlu)",
+        "ru": "Стандартная прямоугольная раскатка (для ротационных печей)"
+      },
+      "tagline": {
+        "fa": "طراحی اختصاصی برای تغذیه فرهای تونلی گردان روتاری",
+        "en": "Calibrated Feed Geometry for Rotary Tunnel Ovens",
+        "ar": "بوزن ٢٨٦ كجم ومحرك ١.١ كيلوواط متوافقة مع الروتاري",
+        "tr": "286 kg gövde ve 1,1 kW motor ile döner fırınlara uyumlu",
+        "ru": "Масса 286 кг, двигатель 1,1 кВт, совместимость с ротацией"
+      },
+      "short_description": {
+        "fa": "پهن‌کن مستطیل‌بر هماهنگ با زاویه و سرعت ورودی دستگاه‌های تونلی گردان روتاری پاک‌اندیشان.",
+        "en": "Rectangular sheeter engineered to match the exact intake height and rhythm of Pakandishan rotary tunnel ovens.",
+        "ar": "فرادة مستطيلة مصممة خصيصاً للأفران الدوارة (روتاري).",
+        "tr": "Döner (rotary) fırınlar için özel dikdörtgen hamur açıcı.",
+        "ru": "Прямоугольная раскатка, адаптированная для ротационных печей."
+      },
+      "full_description": {
+        "fa": "این دستگاه به‌طور اختصاصی برای کارکرد مداوم در کنار فرهای تونلی گردان روتاری طراحی شده و خمیر لواش مستطیلی را با ضخامت دلخواه و بدون کشیدگی به داخل محفظه هدایت می‌کند.",
+        "en": "Purpose-built to run continuously beside rotary tunnel ovens, guiding tension-free rectangular dough sheets smoothly into the baking chamber.",
+        "ar": "تعمل بكهرباء ٢٢٠ فولت مع قابلية النقل بالرافعة وتغذية سلسة للفرن الدوار.",
+        "tr": "220V elektrikle çalışan, vinçle taşınabilen sağlam ve verimli açıcı.",
+        "ru": "Питание 220 В, удобная транспортировка краном и точная подача на под."
+      },
+      "highlights": {
+        "fa": [
+          "هماهنگی کامل با فر تونلی گردان روتاری",
+          "تنظیم سریع ضخامت خمیر بدون توقف خط"
+        ],
+        "en": [
+          "Exact alignment with rotary tunnel oven intake",
+          "On-the-fly thickness adjustment without halting production"
+        ],
+        "ar": [
+          "كهرباء أحادية الطور ٢٢٠ فولت",
+          "تغذية متوافقة مع سرعة الروتاري",
+          "قابلة للنقل بالرافعة"
+        ],
+        "tr": [
+          "220V tek faz çalışma",
+          "Rotary fırın hızıyla senkron",
+          "Vinçle kolay taşıma"
+        ],
+        "ru": [
+          "Однофазное питание 220 В",
+          "Синхронизация с ротационной печью",
+          "Подъёмные проушины для крана"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "سازگاری",
+            "en": "Compatibility",
+            "ar": "التوافق",
+            "tr": "Uyumluluk",
+            "ru": "Совместимость"
+          },
+          "value": {
+            "fa": "فر تونلی گردان (روتاری)",
+            "en": "Rotary Tunnel Ovens",
+            "ar": "Rotary Tunnel Ovens",
+            "tr": "Rotary Tunnel Ovens",
+            "ru": "Rotary Tunnel Ovens"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "برش",
+            "en": "Cut",
+            "ar": "القص",
+            "tr": "Kesim",
+            "ru": "Резка"
+          },
+          "value": {
+            "fa": "مستطیل‌بر",
+            "en": "Rectangular",
+            "ar": "Rectangular",
+            "tr": "Rectangular",
+            "ru": "Rectangular"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "standard-round-sheeter-rotary",
+      "category_slug": "sheeters",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 16,
+      "image_url": "/assets/pakandishan/products/standard-round-sheeter-rotary.webp",
+      "related_slugs": [
+        "standard-rectangular-sheeter-rotary",
+        "tafton-rotary-automatic-set",
+        "rotary-tunnel-lavash-tafton"
+      ],
+      "name": {
+        "fa": "پهن‌کن گردبر معمولی — مناسب روتاری",
+        "en": "Standard Round Sheeter (Rotary)",
+        "ar": "فرادة عجين دائرية قياسية (للأفران الدوارة)",
+        "tr": "Standart Yuvarlak Hamur Açıcı (Rotary Uyumlu)",
+        "ru": "Стандартная круглая раскатка (для ротационных печей)"
+      },
+      "tagline": {
+        "fa": "تغذیه یکنواخت نان‌های گرد برای فر روتاری",
+        "en": "Smooth Round Flatbread Feeding for Rotary Ovens",
+        "ar": "بوزن ٢٨٦ كجم ومحرك ١.٥ كيلوواط لقص وضبط وزن العجين الدائري",
+        "tr": "286 kg gövde, 1,5 kW motor ile yuvarlak kesim ve gramaj ayarı",
+        "ru": "Масса 286 кг, привод 1,5 кВт для круглого теста"
+      },
+      "short_description": {
+        "fa": "پهن‌کن گردبر ویژه خطوط روتاری با قابلیت تنظیم دقیق ضخامت و انتقال نرم خمیر به صفحه پخت.",
+        "en": "Round dough sheeter designed for rotary lines with fine thickness adjustment and smooth transfer onto the baking deck.",
+        "ar": "فرادة دائرية قياسية مخصصة للأفران التونلية الدوارة.",
+        "tr": "Döner tünel fırınlar için standart yuvarlak hamur açıcı.",
+        "ru": "Стандартная круглая тестораскатка для ротационных печей."
+      },
+      "full_description": {
+        "fa": "دستگاه پهن‌کن معمولی گردبر برای پهن کردن خمیر نان لواش و تافتون گرد طراحی شده است؛ به‌طوری‌که خمیر پس از پهن شدن با ضخامت قابل تنظیم و برش دقیق، مستقیماً به داخل دستگاه تونلی گردان هدایت می‌شود.",
+        "en": "Shapes and cuts circular lavash and taftoon dough to adjustable thickness and transfers it smoothly straight into the rotary tunnel chamber.",
+        "ar": "تجمع بين فرد العجين الدائري وضبط الوزن والقص بكفاءة عالية.",
+        "tr": "Hamur açma, gramaj ayarı ve yuvarlak kesimi tek ünitede sunar.",
+        "ru": "Выполняет раскатку, настройку веса и круглую резку тестовой заготовки."
+      },
+      "highlights": {
+        "fa": [
+          "برش گرد تمیز و ضخامت یکنواخت در کل سطح خمیر",
+          "انتقال مستقیم به ورودی فر تونلی گردان روتاری"
+        ],
+        "en": [
+          "Clean circular cut with uniform thickness edge-to-edge",
+          "Direct transfer into rotary tunnel oven intake"
+        ],
+        "ar": [
+          "فرد وقص وضبط وزن متكامل",
+          "محرك ١.٥ كيلوواط على ٢٢٠ فولت",
+          "مناسبة للأفران الدوارة"
+        ],
+        "tr": [
+          "Açma, kesme ve gramaj kontrolü",
+          "1,5 kW motor / 220V besleme",
+          "Döner fırınlarla tam uyumlu"
+        ],
+        "ru": [
+          "Раскатка, резка и контроль веса",
+          "Двигатель 1,5 кВт, 220 В",
+          "Адаптирована под ротационные печи"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "سازگاری",
+            "en": "Compatibility",
+            "ar": "التوافق",
+            "tr": "Uyumluluk",
+            "ru": "Совместимость"
+          },
+          "value": {
+            "fa": "فر تونلی گردان (روتاری)",
+            "en": "Rotary Tunnel Ovens",
+            "ar": "Rotary Tunnel Ovens",
+            "tr": "Rotary Tunnel Ovens",
+            "ru": "Rotary Tunnel Ovens"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "برش",
+            "en": "Cut",
+            "ar": "القص",
+            "tr": "Kesim",
+            "ru": "Резка"
+          },
+          "value": {
+            "fa": "گردبر",
+            "en": "Round",
+            "ar": "Round",
+            "tr": "Round",
+            "ru": "Round"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rotary-bakery-turntable",
+      "category_slug": "robotics",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 17,
+      "image_url": "/assets/pakandishan/products/rotary-bakery-turntable.webp",
+      "related_slugs": [
+        "bread-stacking-machine",
+        "lavash-rotary-automatic-set",
+        "rotary-tunnel-lavash-tafton"
+      ],
+      "name": {
+        "fa": "میز گردان نانوایی (مخصوص تونلی گردان)",
+        "en": "Rotary Bakery Cooling & Collection Turntable",
+        "ar": "طاولة دوارة لتنظيم وتبريد الخبز",
+        "tr": "Döner Ekmek Soğutma ve Toplama Masası",
+        "ru": "Поворотный стол для приёма и охлаждения хлеба"
+      },
+      "tagline": {
+        "fa": "جمع‌آوری و خنک‌سازی منظم نان در خروجی فر",
+        "en": "Hygienic Bread Cooling & Collection at Oven Discharge",
+        "ar": "هيكل ستانلس ستيل مضاد للصدأ بوزن ٥٦ كجم",
+        "tr": "56 kg paslanmaz çelik gövdeli düzenli çıkış masası",
+        "ru": "Корпус из нержавеющей стали массой 56 кг"
+      },
+      "short_description": {
+        "fa": "میز گردان تمام‌استیل جهت دریافت، خنک‌سازی اولیه و سهولت تحویل نان در انتهای خطوط پخت روتاری.",
+        "en": "Stainless-steel rotary table streamlining bread cooling, inspection, and customer handover at the oven exit.",
+        "ar": "طاولة دوارة من الستانلس ستيل لتنظيم وتبريد الخبز الخارج من الفرن.",
+        "tr": "Fırından çıkan ekmekleri düzenleyen ve soğutan paslanmaz döner masa.",
+        "ru": "Нержавеющий поворотный стол для приёма готовой продукции из печи."
+      },
+      "full_description": {
+        "fa": "میز گردان نانوایی پاک‌اندیشان با سطح تمام استیل ضدزنگ و چرخش آرام و کنترل‌شده، از روی‌هم افتادن نان‌های داغ جلوگیری کرده و روند بسته‌بندی یا تحویل به مشتری را کاملاً منظم و بهداشتی می‌کند.",
+        "en": "With a food-grade stainless surface and gentle controlled rotation, this turntable prevents hot flatbreads from sticking while organizing packaging and customer service.",
+        "ar": "تحافظ على ترتيب ونظافة الخبز الساخن وتسمح بخروج البخار قبل التعبئة.",
+        "tr": "Sıcak ekmeklerin buharını atarak düzenli biçimde toplanmasını sağlar.",
+        "ru": "Обеспечивает аккуратное распределение и охлаждение горячего хлеба перед упаковкой."
+      },
+      "highlights": {
+        "fa": [
+          "سطح تمام استیل ضدزنگ با نظافت سریع و بهداشتی",
+          "سرعت چرخش ملایم و متناسب با خروجی فر روتاری"
+        ],
+        "en": [
+          "Food-grade stainless surface for effortless daily sanitation",
+          "Gentle rotation matched to rotary oven discharge speed"
+        ],
+        "ar": [
+          "هيكل من الفولاذ المقاوم للصدأ",
+          "محرك مخفض ٠.١٨ كيلوواط على ٢٢٠ فولت",
+          "تسهيل التبريد والتغليف"
+        ],
+        "tr": [
+          "Paslanmaz çelik hijyenik gövde",
+          "0,18 kW ekonomik redüktör",
+          "Kolay soğutma ve paketleme"
+        ],
+        "ru": [
+          "Пищевая нержавеющая сталь",
+          "Мотор-редуктор 0,18 кВт, 220 В",
+          "Удобное охлаждение и сбор"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "کاربرد",
+            "en": "Usage",
+            "ar": "الاستخدام",
+            "tr": "Kullanım",
+            "ru": "Использование"
+          },
+          "value": {
+            "fa": "خنک‌سازی و تحویل نان خروجی فر",
+            "en": "Post-Bake Cooling & Collection",
+            "ar": "Post-Bake Cooling & Collection",
+            "tr": "Post-Bake Cooling & Collection",
+            "ru": "Post-Bake Cooling & Collection"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "متریال",
+            "en": "Material",
+            "ar": "الخامة",
+            "tr": "Malzeme",
+            "ru": "Материал"
+          },
+          "value": {
+            "fa": "استیل ضدزنگ بهداشتی",
+            "en": "Food-Grade Stainless Steel",
+            "ar": "Food-Grade Stainless Steel",
+            "tr": "Food-Grade Stainless Steel",
+            "ru": "Food-Grade Stainless Steel"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bread-stacking-machine",
+      "category_slug": "robotics",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 18,
+      "image_url": "/assets/pakandishan/products/bread-stacking-machine.webp",
+      "related_slugs": [
+        "rotary-bakery-turntable",
+        "lavash-rotary-automatic-set",
+        "dough-cutting-system"
+      ],
+      "name": {
+        "fa": "دستگاه دسته‌بندی نان",
+        "en": "Automatic Bread Stacking & Counting Machine",
+        "ar": "آلة تصنيف وتكديس الخبز الأوتوماتيكية",
+        "tr": "Otomatik Ekmek İstifleme Makinesi",
+        "ru": "Автоматический укладчик (штабелёр) хлеба"
+      },
+      "tagline": {
+        "fa": "شمارش و دسته‌بندی منظم نان آماده بسته‌بندی",
+        "en": "Automated Counting & Neat Stacking for Packaging Lines",
+        "ar": "عدّ وترتيب آلي للأرغفة عند مخرج خط الإنتاج",
+        "tr": "Hat çıkışında ekmekleri otomatik sayma ve istifleme",
+        "ru": "Автоматический подсчёт и укладка готовых лепёшек в стопки"
+      },
+      "short_description": {
+        "fa": "دستگاه هوشمند شمارش و روی‌هم‌چینی دقیق نان‌های خروجی برای آماده‌سازی سریع خطوط بسته‌بندی صنعتی.",
+        "en": "Precision bread counting and stacking unit preparing freshly baked flatbreads directly for commercial packaging.",
+        "ar": "وحدة أوتوماتيكية لتجميع وتكديس الخبز المسطح بعد الخَبز.",
+        "tr": "Pişmiş lavaş ve tafton ekmeklerini otomatik düzenleyen istifleme ünitesi.",
+        "ru": "Устройство для аккуратной стопки лаваша и тафтуна на выходе линии."
+      },
+      "full_description": {
+        "fa": "دستگاه دسته‌بندی نان پاک‌اندیشان با سنسورهای شمارش دقیق و مکانیزم چیدمان ملایم، نان‌های خنک‌شده را در دسته‌های با تعداد دلخواه مرتب کرده و سرعت واحد بسته‌بندی را چند برابر می‌کند.",
+        "en": "Equipped with accurate counting sensors and gentle stacking mechanics, this unit groups cooled breads into preset batch counts to accelerate industrial packaging.",
+        "ar": "تقلل التكدس اليدوي عند نهاية الخط وتجهز الرزم للتغليف أو التسليم بسرعة.",
+        "tr": "Paketleme öncesi iş gücünü azaltır ve hijyenik istifleme sağlar.",
+        "ru": "Ускоряет подготовку к упаковке и снижает ручной труд на приёмке."
+      },
+      "highlights": {
+        "fa": [
+          "شمارش دقیق و تنظیم تعداد نان در هر دسته",
+          "حذف تماس دست در مرحله آماده‌سازی بسته‌بندی"
+        ],
+        "en": [
+          "Accurate batch counting with configurable stack sizes",
+          "Touch-free hygiene prior to packaging"
+        ],
+        "ar": [
+          "تنظيم آلي لأعداد الأرغفة",
+          "متوافقة مع خطوط اللافاش والتافتون",
+          "تحسين سرعة التغليف"
+        ],
+        "tr": [
+          "Otomatik adet sayma ve istifleme",
+          "Lavaş ve tafton hatlarıyla uyumlu",
+          "Hızlı paketleme hazırlığı"
+        ],
+        "ru": [
+          "Автоматический счёт и укладка",
+          "Совместимость с линиями лаваша",
+          "Повышение гигиены упаковки"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "عملکرد",
+            "en": "Function",
+            "ar": "الوظيفة",
+            "tr": "İşlev",
+            "ru": "Функция"
+          },
+          "value": {
+            "fa": "شمارش و دسته‌بندی اتوماتیک",
+            "en": "Automatic Counting & Stacking",
+            "ar": "Automatic Counting & Stacking",
+            "tr": "Automatic Counting & Stacking",
+            "ru": "Automatic Counting & Stacking"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "مناسب برای",
+            "en": "Ideal For",
+            "ar": "مناسب لـ",
+            "tr": "İdeal Kullanım",
+            "ru": "Применение"
+          },
+          "value": {
+            "fa": "واحدهای بسته‌بندی و کارخانجات نان",
+            "en": "Packaging & Commercial Bakeries",
+            "ar": "Packaging & Commercial Bakeries",
+            "tr": "Packaging & Commercial Bakeries",
+            "ru": "Packaging & Commercial Bakeries"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sesame-sprinkler",
+      "category_slug": "robotics",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 19,
+      "image_url": "/assets/pakandishan/products/sesame-sprinkler.webp",
+      "related_slugs": [
+        "barbari-automatic-set",
+        "sangak-automatic-set",
+        "barbari-sangak-injector"
+      ],
+      "name": {
+        "fa": "دستگاه کنجدپاش اتوماتیک",
+        "en": "Automatic Sesame & Seed Sprinkler",
+        "ar": "رشاش السمسم الأوتوماتيكي",
+        "tr": "Otomatik Susam Serpme Makinesi",
+        "ru": "Автоматический посыпатель кунжутом"
+      },
+      "tagline": {
+        "fa": "پاشش یکنواخت کنجد و سیاه‌دانه با قابلیت بازیافت مازاد",
+        "en": "Uniform Seed Application with Excess Recovery System",
+        "ar": "توزيع متجانس للسمسم على عجين البربري والسنغك",
+        "tr": "Barbari ve sengak hamuru üzerine homojen susam dağılımı",
+        "ru": "Равномерное нанесение кунжута на тесто перед выпечкой"
+      },
+      "short_description": {
+        "fa": "توزیع کاملاً یکنواخت کنجد روی سطح خمیر بربری، سنگک و تافتون بدون هدررفت و با تنظیم دقیق تراکم پاشش.",
+        "en": "Evenly distributes sesame and seeds over barbari, sangak, and taftoon dough with adjustable density and zero seed waste.",
+        "ar": "وحدة رش سمسم متصلة بخط الإنتاج لتقليل الهدر وتوحيد الشكل.",
+        "tr": "Tünel hat öncesi otomatik ve firesiz susam serpme ünitesi.",
+        "ru": "Навесной дозатор кунжута для линий барбари и сангака."
+      },
+      "full_description": {
+        "fa": "دستگاه کنجدپاش پاک‌اندیشان با طراحی بهداشتی تمام‌استیل و قابلیت تنظیم دقیق میزان پاشش، پوشش یکدست کنجد را روی تمام سطح نان ایجاد کرده و از هدررفت دانه‌ها جلوگیری می‌کند.",
+        "en": "Built in stainless steel with calibrated seed flow control, ensuring consistent topping coverage across every loaf while recovering excess seeds cleanly.",
+        "ar": "تضمن تغطية متساوية بالسمسم على سطح العجين قبل دخوله الفرن النفقي.",
+        "tr": "Hamur yüzeyine eşit miktarda susam serperek ürün görünümünü standartlaştırır.",
+        "ru": "Обеспечивает аккуратное покрытие поверхности теста с минимальным расходом сырья."
+      },
+      "highlights": {
+        "fa": [
+          "تنظیم دقیق میزان و تراکم پاشش کنجد",
+          "کاهش کامل ضایعات کنجد در خطوط پیوسته"
+        ],
+        "en": [
+          "Calibrated seed density adjustment",
+          "Eliminates seed waste on continuous lines"
+        ],
+        "ar": [
+          "توزيع منتظم دون هدر",
+          "تركيب سهل على خط البربري",
+          "نظافة وسهولة تعبئة الخزان"
+        ],
+        "tr": [
+          "Firesiz homojen dağılım",
+          "Barbari hattına kolay entegrasyon",
+          "Kolay temizlenen paslanmaz hazne"
+        ],
+        "ru": [
+          "Равномерное дозирование без потерь",
+          "Простая интеграция в линию",
+          "Гигиеничный бункер"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "کاربرد",
+            "en": "Usage",
+            "ar": "الاستخدام",
+            "tr": "Kullanım",
+            "ru": "Использование"
+          },
+          "value": {
+            "fa": "خطوط بربری، سنگک و تافتون",
+            "en": "Barbari, Sangak & Taftoon Lines",
+            "ar": "Barbari, Sangak & Taftoon Lines",
+            "tr": "Barbari, Sangak & Taftoon Lines",
+            "ru": "Barbari, Sangak & Taftoon Lines"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "بدنه",
+            "en": "Build",
+            "ar": "الهيكل",
+            "tr": "Gövde",
+            "ru": "Корпус"
+          },
+          "value": {
+            "fa": "استیل ضدزنگ بهداشتی",
+            "en": "Food-Grade Stainless Steel",
+            "ar": "Food-Grade Stainless Steel",
+            "tr": "Food-Grade Stainless Steel",
+            "ru": "Food-Grade Stainless Steel"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dough-cutting-system",
+      "category_slug": "robotics",
+      "featured": false,
+      "is_used": false,
+      "sort_order": 20,
+      "image_url": "/assets/pakandishan/products/dough-cutting-system.webp",
+      "related_slugs": [
+        "bread-stacking-machine",
+        "lavash-rotary-automatic-set",
+        "barbari-automatic-set"
+      ],
+      "name": {
+        "fa": "سیستم برش دقیق خمیر و نان",
+        "en": "Precision Dough & Bread Cutting System",
+        "ar": "نظام تقطيع وتقسيم العجين",
+        "tr": "Otomatik Hamur Kesme Sistemi",
+        "ru": "Система резки и деления теста"
+      },
+      "tagline": {
+        "fa": "برش یکنواخت در ابعاد سفارشی برای خطوط صنعتی",
+        "en": "Custom-Dimension Uniform Cutting for Industrial Lines",
+        "ar": "تقطيع دقيق للعجين وفق المقاس المطلوب قبل الفرد أو الخَبز",
+        "tr": "Pişirme öncesi hassas ölçü ve gramaj kesimi",
+        "ru": "Точная нарезка тестового пласта по заданному формату"
+      },
+      "short_description": {
+        "fa": "سیستم برش مهندسی با تیغه‌های ضدزنگ بهداشتی برای برش یکدست خمیر یا نان در ابعاد استاندارد بسته‌بندی.",
+        "en": "Engineered stainless cutting unit delivering uniform dough or bread sizing for standardized commercial packaging.",
+        "ar": "وحدة تقطيع ميكانيكية لضبط أبعاد وأوزان قطع العجين.",
+        "tr": "Hamuru istenen ölçüde ve eşit gramajda kesen endüstriyel sistem.",
+        "ru": "Узел механической резки для стандартизации размера и веса."
+      },
+      "full_description": {
+        "fa": "سیستم برش پاک‌اندیشان با دقت مکانیکی بالا و تیغه‌های استیل مقاوم، امکان برش سریع و تمیز را بدون تغییر فرم خمیر یا خرد شدن نان فراهم می‌سازد.",
+        "en": "High-precision stainless blades deliver crisp, repeatable cuts without deforming fresh dough or crumbling baked flatbreads.",
+        "ar": "توفر قصاً نظيفاً ومتساوياً لرفع تناسق الأرغفة وتقليل الفاقد.",
+        "tr": "Temiz kesim yüzeyi ile ekmek boyutlarını standartlaştırır.",
+        "ru": "Обеспечивает ровный срез и снижает отходы теста на поточной линии."
+      },
+      "highlights": {
+        "fa": [
+          "تیغه‌های استیل بهداشتی با قابلیت تعویض و تنظیم آسان",
+          "هماهنگی مستقیم با خطوط تونلی و بسته‌بندی"
+        ],
+        "en": [
+          "Easy-to-adjust sanitary stainless steel blades",
+          "Direct line integration with tunnel ovens and stackers"
+        ],
+        "ar": [
+          "قص نظيف ودقيق",
+          "قابلية ضبط الأبعاد",
+          "متوافق مع الخطوط الآلية"
+        ],
+        "tr": [
+          "Hassas ve temiz kesim",
+          "Ayarlanabilir kesim ölçüsü",
+          "Otomatik hatlarla tam uyum"
+        ],
+        "ru": [
+          "Чистый и точный срез",
+          "Регулировка формата резки",
+          "Интеграция в автоматические линии"
+        ]
+      },
+      "specs": [
+        {
+          "sort_order": 1,
+          "unit": "",
+          "label": {
+            "fa": "عملکرد",
+            "en": "Function",
+            "ar": "الوظيفة",
+            "tr": "İşlev",
+            "ru": "Функция"
+          },
+          "value": {
+            "fa": "برش دقیق طولی و عرضی",
+            "en": "Precision Cross & Length Cutting",
+            "ar": "Precision Cross & Length Cutting",
+            "tr": "Precision Cross & Length Cutting",
+            "ru": "Precision Cross & Length Cutting"
+          }
+        },
+        {
+          "sort_order": 2,
+          "unit": "",
+          "label": {
+            "fa": "جنس تیغه",
+            "en": "Blade Material",
+            "ar": "خامة الشفرة",
+            "tr": "Bıçak Malzemesi",
+            "ru": "Материал ножа"
+          },
+          "value": {
+            "fa": "استیل ضدزنگ صنعتی",
+            "en": "Industrial Stainless Steel",
+            "ar": "Industrial Stainless Steel",
+            "tr": "Industrial Stainless Steel",
+            "ru": "Industrial Stainless Steel"
+          }
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "article-10772",
+      "published_at": "2025-08-23",
+      "date_fa": "۱۴۰۴/۰۶/۰۱",
+      "read_time_min": 4,
+      "image_url": "/assets/pakandishan/blog/article-10772.webp",
+      "category": {
+        "fa": "شناخت نان سنتی",
+        "en": "Traditional Bread",
+        "ar": "الجودة والتغذية",
+        "tr": "Beslenme ve Kalite",
+        "ru": "Качество и польза"
+      },
+      "title": {
+        "fa": "خواص نان بربری: ۵ فایده اصلی که باید بدانید",
+        "en": "Health Benefits of Barbari Bread: 5 Key Facts",
+        "ar": "فوائد خبز البربري الصحية: ٥ حقائق أساسية",
+        "tr": "Barbari Ekmeğinin Sağlığa 5 Temel Faydası",
+        "ru": "5 полезных свойств хлеба барбари"
+      },
+      "excerpt": {
+        "fa": "نان بربری سنتی با تخمیر اصولی، سبوس مناسب و کنجد تازه یکی از مغذی‌ترین نان‌های سفره ایرانی است که پخت یکنواخت آن در فرهای مدرن ارزش غذایی‌اش را دوچندان می‌کند.",
+        "en": "Properly fermented barbari bread topped with fresh sesame delivers lasting energy, fiber, and minerals—especially when baked evenly in modern indirect ovens.",
+        "ar": "خبز البربري المخمر طبيعياً والمغطى بالسمسم يمنح طاقة مستدامة وأليافاً ومعادن مفيدة عند خَبزه بحرارة غير مباشرة.",
+        "tr": "Doğru fermente edilmiş ve susamla zenginleştirilmiş barbari ekmeği, dolaylı fırınlarda piştiğinde besin değerini korur.",
+        "ru": "Правильно ферментированный барбари с кунжутом при выпечке в современных печах косвенного нагрева сохраняет максимум пользы."
+      },
+      "paragraphs": {
+        "fa": [
+          "نان بربری یکی از اصیل‌ترین و پرطرفدارترین نان‌های ایرانی است که عطر پوسته طلایی و بافت نرم آن بخش جدایی‌ناپذیر صبحانه و وعده‌های روزانه است. ارزش غذایی این نان به‌شدت به کیفیت آرد، زمان تخمیر طبیعی خمیر و نحوه پخت در تنور یا فر بستگی دارد.",
+          "در فرآیند پخت مدرن با دستگاه‌های تونلی بربری، حرارت به صورت غیرمستقیم و کاملاً کنترل‌شده به سطح و کف خمیر می‌رسد. این ویژگی از سوختگی سطحی، ایجاد ترکیبات مضر و خام‌ماندگی مغز نان جلوگیری کرده و هضم نان را بسیار آسان‌تر می‌سازد.",
+          "افزودن کنجد یکنواخت پیش از ورود به تونل پخت نیز منبع غنی کلسیم، منیزیم و چربی‌های مفید را به نان اضافه می‌کند. زمانی که تخمیر کامل با خمیرمایه استاندارد انجام شود، اسید فیتیک آرد تجزیه شده و جذب آهن و روی برای بدن به حداکثر می‌رسد."
+        ],
+        "en": [
+          "Barbari is one of Iran’s most beloved traditional breads, prized for its crisp golden crust and tender crumb. Its true nutritional value depends directly on flour quality, patient natural fermentation, and even thermal baking.",
+          "In modern indirect tunnel ovens, calibrated top and bottom heat prevents surface charring and raw centers, making the bread noticeably easier to digest while locking in moisture.",
+          "Even sesame application prior to baking boosts calcium and healthy fats, while complete yeast fermentation neutralizes phytic acid so essential minerals are absorbed efficiently."
+        ],
+        "ar": [
+          "يُعد خبز البربري من أشهر أنواع الخبز التقليدي، وتعتمد قيمته الغذائية على جودة الدقيق ومدة التخمير الطبيعي وتوازن حرارة الفرن.",
+          "في الأفران النفقية الحديثة ذات الحرارة غير المباشرة، يتم طهي الرغيف بشكل متساوٍ دون احتراق السطح أو بقاء اللب نيئاً.",
+          "إضافة السمسم ترفع محتوى الكالسيوم والدهون الصحية، بينما يساهم التخمير الكامل في تسهيل امتصاص المعادن."
+        ],
+        "tr": [
+          "Barbari, altın rengi kabuğu ve yumuşak iç dokusuyla sevilen geleneksel bir ekmektir; besin değeri un kalitesi ve doğal fermantasyona bağlıdır.",
+          "Modern dolaylı ısıtmalı tünel fırınlarda alt ve üst ısı dengeli dağılır, yanma olmadan tam pişirme sağlanır.",
+          "Susam ilavesi kalsiyum ve sağlıklı yağlar kazandırırken tam fermantasyon minerallerin emilimini artırır."
+        ],
+        "ru": [
+          "Барбари ценится за хрустящую золотистую корочку и нежный мякиш; его пищевая ценность напрямую зависит от муки, ферментации и термопрофиля.",
+          "В современных туннельных печах косвенного нагрева тепло распределяется равномерно без подгорания и сырой середины.",
+          "Посыпка кунжутом обогащает хлеб кальцием, а полноценное брожение улучшает усвоение минералов."
+        ]
+      }
+    },
+    {
+      "slug": "article-2247",
+      "published_at": "2025-08-27",
+      "date_fa": "۱۴۰۴/۰۶/۰۵",
+      "read_time_min": 5,
+      "image_url": "/assets/pakandishan/blog/article-2247.webp",
+      "category": {
+        "fa": "تکنولوژی خمیر",
+        "en": "Dough Science",
+        "ar": "علوم العجين",
+        "tr": "Hamur Bilimi",
+        "ru": "Технология теста"
+      },
+      "title": {
+        "fa": "انواع بهبوددهنده خمیر و نحوه استفاده اصولی از آن‌ها",
+        "en": "Types of Dough Improvers and How to Use Them Properly",
+        "ar": "أنواع محسنات العجين وطريقة استخدامها الصحيحة",
+        "tr": "Hamur Geliştirici Türleri ve Doğru Kullanımı",
+        "ru": "Виды улучшителей теста и правила их применения"
+      },
+      "excerpt": {
+        "fa": "آشنایی تخصصی با نقش آنزیم‌ها، امولسیفایرها و تنظیم‌کننده‌های رطوبت در افزایش حجم، ماندگاری و کیفیت پخت نان‌های صنعتی و سنتی.",
+        "en": "Understanding enzymes, emulsifiers, and hydration stabilizers to improve loaf volume, softness, and shelf stability in commercial baking.",
+        "ar": "فهم دور الإنزيمات والمستحلبات ومثبتات الرطوبة في تحسين حجم الرغيف وطراوته في المخابز التجارية.",
+        "tr": "Enzimler, emülgatörler ve nem dengeleyicilerin ekmek hacmi ve tazeliği üzerindeki rolü.",
+        "ru": "Роль ферментов, эмульгаторов и стабилизаторов влаги для объёма и мягкости хлеба."
+      },
+      "paragraphs": {
+        "fa": [
+          "بهبوددهنده‌های خمیر ترکیبات مجاز و تخصصی هستند که برای جبران نوسانات کیفیت آرد و استانداردسازی بافت نان در نانوایی‌های صنعتی و نیمه‌صنعتی به کار می‌روند. شناخت دقیق نوع بهبوددهنده و دوز مصرف آن نقشی کلیدی در کاهش ضایعات نان دارد.",
+          "گروه اصلی بهبوددهنده‌ها شامل آنزیم‌های آمیلاز (برای تغذیه خمیرمایه و رنگ طلایی پوسته)، امولسیفایرها (برای تقویت شبکه گلوتن و تعویق بیات‌شدن) و اسید اسکوربیک (برای افزایش استحکام و تحمل خمیر در دستگاه‌های پهن‌کن اتوماتیک) است.",
+          "نکته حیاتی در خطوط مکانیزه این است که دوز مصرف دقیقاً مطابق توصیه فنی (معمولاً ۰.۳ تا ۱ درصد وزن آرد) توزین شده و پیش از افزودن آب، به صورت یکنواخت با آرد خشک مخلوط شود تا در دستگاه پهن‌کن و فر تونلی نتیجه کاملاً یکدست حاصل شود."
+        ],
+        "en": [
+          "Dough improvers are specialized food-grade formulations used to compensate for flour variability and standardize crumb texture across industrial and semi-industrial bakeries.",
+          "Key functional families include amylase enzymes for fermentation support and crust color, emulsifiers for softer crumb and slower staling, and ascorbic acid for gluten tolerance through automated dough sheeters.",
+          "On mechanized lines, accurate dosing (typically 0.3%–1% of flour weight) blended thoroughly into dry flour before hydration ensures repeatable volume and tear-free sheeting."
+        ],
+        "ar": [
+          "تُستخدم محسنات العجين الغذائية لتعويض تذبذب جودة الدقيق وتوحيد قوام الخبز في المخابز الصناعية.",
+          "تشمل المجموعات الرئيسية إنزيمات الأميلاز والمستحلبات وحمض الأسكوربيك لتقوية شبكة الجلوتين وتحمل الفرد الآلي.",
+          "يجب وزن الجرعة بدقة (٠.٣٪ إلى ١٪ من وزن الدقيق) وخلطها جيداً مع الدقيق الجاف قبل إضافة الماء."
+        ],
+        "tr": [
+          "Hamur geliştiriciler, un kalitesindeki dalgalanmaları dengelemek ve standart doku elde etmek için kullanılır.",
+          "Amilaz enzimleri, emülgatörler ve askorbik asit otomatik hamur açıcılarda hamurun yırtılmasını önler.",
+          "Genellikle un ağırlığının %0,3–1’i oranında kuru unla homojen karıştırılmalıdır."
+        ],
+        "ru": [
+          "Улучшители теста компенсируют колебания качества муки и стабилизируют структуру мякиша на поточных линиях.",
+          "Амилаза, эмульгаторы и аскорбиновая кислота укрепляют клейковину при прохождении через автоматические раскатки.",
+          "Точная дозировка (0,3–1% от массы муки) тщательно смешивается с сухой мукой до внесения воды."
+        ]
+      }
+    },
+    {
+      "slug": "article-1648",
+      "published_at": "2025-08-26",
+      "date_fa": "۱۴۰۴/۰۶/۰۴",
+      "read_time_min": 5,
+      "image_url": "/assets/pakandishan/blog/article-1648.webp",
+      "category": {
+        "fa": "عیب‌یابی پخت",
+        "en": "Baking Troubleshooting",
+        "ar": "حل مشكلات الخَبز",
+        "tr": "Pişirme Sorunları",
+        "ru": "Устранение дефектов"
+      },
+      "title": {
+        "fa": "علت سفت شدن نان و راهکارهای مهندسی جلوگیری از آن",
+        "en": "Why Bread Turns Hard — Practical Prevention Guide",
+        "ar": "أسباب قساوة الخبز وطرق الوقاية العملية",
+        "tr": "Ekmek Neden Sertleşir? Pratik Önleme Rehberi",
+        "ru": "Почему хлеб черствеет и становится жёстким: решения"
+      },
+      "excerpt": {
+        "fa": "بررسی دقیق عوامل کلیدی سفت‌شدن و بیاتی زودهنگام نان شامل میزان آب خمیر، زمان پخت، دمای محفظه فر و نحوه خنک‌سازی پس از خروج.",
+        "en": "Pinpointing the exact causes of tough or prematurely stale bread: hydration ratio, oven dwell time, chamber temperature, and post-bake cooling.",
+        "ar": "تحديد أسباب جفاف الخبز بسرعة: نسبة الترطيب، زمن المكوث في الفرن، حرارة الغرفة وطريقة التبريد.",
+        "tr": "Sert ve çabuk bayatlayan ekmeğin nedenleri: su oranı, fırın süresi, kabin sıcaklığı ve soğutma.",
+        "ru": "Основные причины жёсткого хлеба: гидратация, время выпечки, температура камеры и охлаждение."
+      },
+      "paragraphs": {
+        "fa": [
+          "سفت شدن سریع نان پس از خروج از تنور یا فر یکی از رایج‌ترین چالش‌های نانوایی‌هاست که مستقیماً روی رضایت مشتری اثر می‌گذارد. مهم‌ترین علت فنی این مشکل، تبخیر بیش از حد رطوبت در دمای نامناسب یا طولانی شدن زمان ماندگاری نان در محفظه پخت است.",
+          "علاوه بر نسبت آب به آرد و ورزدهی کافی خمیر برای تشکیل شبکه گلوتن، پایداری دمای فر نقش تعیین‌کننده دارد. در دستگاه‌های تونلی گردان و خطی پاک‌اندیشان به لطف عایق‌کاری آجر نسوز و پتوی سرامیکی، دما دچار افت ناگهانی نشده و نان در زمان کوتاه‌تر با حفظ رطوبت داخلی پخته می‌شود.",
+          "در نهایت، استفاده از میز گردان خنک‌کننده و خودداری از روی‌هم چیدن نان‌های بسیار داغ در کیسه پلاستیکی باعث می‌شود بخار اضافی به‌درستی خارج شده و بافت نان تا ساعت‌ها لطیف و تازه بماند."
+        ],
+        "en": [
+          "Bread hardening shortly after baking directly impacts customer retention. The primary technical cause is excessive moisture evaporation caused by low chamber heat paired with overly long bake times.",
+          "Alongside proper hydration and gluten development, thermal stability inside the oven is decisive. Dual-insulated refractory and ceramic chambers prevent temperature drops so loaves bake quickly while retaining internal softness.",
+          "Finally, allowing hot loaves to vent briefly on a stainless cooling turntable before stacking or bagging keeps the crumb tender for hours."
+        ],
+        "ar": [
+          "تُعد قساوة الخبز بعد الخروج من الفرن من أكثر التحديات شيوعاً، وسببها الرئيسي تبخر الرطوبة المفرط عند انخفاض الحرارة وطول زمن الخَبز.",
+          "يساهم العزل الحراري المزدوج بالطوب الحراري في ثبات حرارة الفرن وطهي الخبز بسرعة مع احتفاظه بالرطوبة.",
+          "كما يساعد تهوية الخبز على الطاولة الدوارة قبل التعبئة في إبقاء اللب طرياً لساعات."
+        ],
+        "tr": [
+          "Pişirme sonrası hızlı sertleşme genellikle düşük fırın ısısında uzun süre pişirme nedeniyle aşırı nem kaybından kaynaklanır.",
+          "Refrakter tuğla ve seramik yalıtım, sıcaklık düşüşlerini önleyerek ekmeğin nemini korur.",
+          "Paketlemeden önce paslanmaz döner masada kısa süre buhar atımı tazeliği uzatır."
+        ],
+        "ru": [
+          "Быстрое огрубение хлеба чаще всего вызвано потерей влаги при низкой температуре и затянутом времени выпечки.",
+          "Двойная теплоизоляция печи предотвращает просадку температуры, сохраняя мягкость мякиша.",
+          "Краткое охлаждение на поворотном столе перед упаковкой продлевает свежесть изделий."
+        ]
+      }
+    },
+    {
+      "slug": "article-9690",
+      "published_at": "2025-08-09",
+      "date_fa": "۱۴۰۴/۰۵/۱۸",
+      "read_time_min": 6,
+      "image_url": "/assets/pakandishan/blog/article-9690.webp",
+      "category": {
+        "fa": "راهنمای سرمایه‌گذاری",
+        "en": "Business Guide",
+        "ar": "دليل الاستثمار",
+        "tr": "Yatırım Rehberi",
+        "ru": "Бизнес-руководство"
+      },
+      "title": {
+        "fa": "راهنمای کامل و برآورد هزینه راه‌اندازی نانوایی مدرن در ایران",
+        "en": "Complete Guide to Launching a Modern Commercial Bakery",
+        "ar": "الدليل الشامل لتأسيس مخبز تجاري حديث",
+        "tr": "Modern Ticari Fırın Kurma Rehberi",
+        "ru": "Полное руководство по открытию современной пекарни"
+      },
+      "excerpt": {
+        "fa": "هر آنچه پیش از خرید دستگاه نانوایی، انتخاب مکان، مجوزها و برآورد سرمایه برای راه‌اندازی یک واحد پخت سودآور و استاندارد باید بدانید.",
+        "en": "Everything to evaluate before purchasing bakery equipment: line selection, space planning, utility requirements, and return on investment.",
+        "ar": "كل ما تحتاج معرفته قبل شراء معدات المخبز: اختيار الخط، تخطيط المساحة، المرافق والعائد الاستثماري.",
+        "tr": "Ekipman almadan önce değerlendirilmesi gerekenler: hat seçimi, alan planlaması ve yatırım getirisi.",
+        "ru": "Что учесть до покупки оборудования: выбор линии, планировка цеха, коммуникации и окупаемость."
+      },
+      "paragraphs": {
+        "fa": [
+          "راه‌اندازی یک نانوایی مدرن و مکانیزه به دلیل تقاضای دائمی و روزمره، یکی از پایدارترین کسب‌وکارهای تولیدی به شمار می‌رود. موفقیت مالی این واحدها در گرو انتخاب درست نوع خط پخت متناسب با ظرفیت فروش منطقه و فضای مغازه است.",
+          "برای فضاهای محدود شهری، استفاده از ست‌های تونلی گردان (روتاری) لواش و تافتون همراه با پهن‌کن سه‌کاره شاطریار بیشترین بازدهی را در کمترین متراژ ایجاد می‌کند و هزینه نیروی انسانی را به‌شکل چشمگیری کاهش می‌دهد.",
+          "تیم مشاوره مهندسی پاک‌اندیشان پیش از خرید، بر اساس متراژ محیط، انشعابات گاز و برق و ظرفیت تولید هدف، بهترین چیدمان خط تولید و برآورد دقیق سرمایه را به‌صورت رایگان در اختیار متقاضیان قرار می‌دهد."
+        ],
+        "en": [
+          "Because bread enjoys steady everyday demand, launching a mechanized bakery remains one of the most resilient manufacturing investments—provided equipment capacity matches local demand and floor space.",
+          "For compact urban shops, rotary tunnel ovens paired with a 3-in-1 Shateryar sheeter maximize hourly yield per square meter while sharply reducing manual labor costs.",
+          "Before any purchase, Pakandishan’s engineering desk provides free layout guidance, utility sizing, and capacity planning tailored to your site."
+        ],
+        "ar": [
+          "يبقى تأسيس مخبز آلي من أكثر المشاريع الإنتاجية استقراراً بشرط مواءمة طاقة الخط مع مساحة المحل والطلب المحلي.",
+          "للمساحات المحدودة، تحقق مجموعة الروتاري مع فرادة شاطريار ٣ في ١ أعلى إنتاجية بأقل عدد عمال.",
+          "يقدم فريق الهندسة في باك أنديشان مخطط التوزيع وحساب المرافق مجاناً قبل الشراء."
+        ],
+        "tr": [
+          "Doğru kapasite ve alan planlamasıyla otomatik fırın kurmak en istikrarlı gıda yatırımlarından biridir.",
+          "Kompakt dükkanlarda döner tünel fırın + Şateryar 3’ü 1 arada açıcı metrekare başına maksimum verim sağlar.",
+          "Pakandishan mühendislik ekibi satın alma öncesi ücretsiz yerleşim ve tesisat planlaması sunar."
+        ],
+        "ru": [
+          "Автоматизированная пекарня — устойчивый бизнес при правильном подборе производительности под площадь и спрос.",
+          "Для компактных помещений ротационная печь с раскаткой Shateryar 3-в-1 даёт максимальный выход продукции.",
+          "Инженеры Pakandishan бесплатно подготавливают схему расстановки и требования к коммуникациям."
+        ]
+      }
+    },
+    {
+      "slug": "article-1116",
+      "published_at": "2025-08-26",
+      "date_fa": "۱۴۰۴/۰۶/۰۴",
+      "read_time_min": 4,
+      "image_url": "/assets/pakandishan/blog/article-1116.webp",
+      "category": {
+        "fa": "عیب‌یابی پخت",
+        "en": "Baking Troubleshooting",
+        "ar": "حل مشكلات الخَبز",
+        "tr": "Pişirme Sorunları",
+        "ru": "Устранение дефектов"
+      },
+      "title": {
+        "fa": "علت خشک شدن نان در فر و روش تنظیم استاندارد دما",
+        "en": "Preventing Dry Bread in Ovens: Mastering Thermal Balance",
+        "ar": "منع جفاف الخبز داخل الفرن وضبط التوازن الحراري",
+        "tr": "Fırında Ekmeğin Kurumasını Önleme ve Isı Dengesi",
+        "ru": "Как предотвратить пересыхание хлеба в печи"
+      },
+      "excerpt": {
+        "fa": "چگونه با تنظیم دقیق سرعت نوار، رطوبت خمیر و شعله مشعل، نانی لطیف، مغزپخت و خوش‌خوراک تولید کنیم؟",
+        "en": "How calibrating belt speed, hydration, and burner flame produces tender, thoroughly baked bread every cycle.",
+        "ar": "كيف يؤدي ضبط سرعة السير والترطيب وشعلة الموقد إلى إنتاج خبز طري وناضج في كل دورة.",
+        "tr": "Bant hızı, su oranı ve brülör alev ayarı ile her döngüde yumuşak ve tam pişmiş ekmek.",
+        "ru": "Калибровка скорости конвейера, влажности теста и факела горелки для нежного мякиша."
+      },
+      "paragraphs": {
+        "fa": [
+          "خشک شدن نان داخل فر معمولاً زمانی رخ می‌دهد که دمای محفظه پایین‌تر از حد استاندارد بوده و نانوا برای رنگ‌گرفتن نان مجبور به کاهش سرعت حرکت صفحه یا نوار پخت می‌شود. در نتیجه، رطوبت مغز نان پیش از طلایی شدن پوسته تبخیر می‌گردد.",
+          "تنظیم دقیق نسبت هوا به سوخت در مشعل و پیش‌گرمایش کامل آجرهای نسوز پیش از شروع پخت، باعث انتقال سریع حرارت تابشی و تشکیل فوری پوسته محافظ رطوبت می‌شود."
+        ],
+        "en": [
+          "Dryness inside the oven typically occurs when chamber temperature is too low, forcing operators to slow the belt to get color—evaporating internal moisture in the process.",
+          "Preheating refractory bricks thoroughly and calibrating burner air-fuel ratio creates instant radiant heat that seals internal moisture inside a crisp crust."
+        ],
+        "ar": [
+          "يحدث الجفاف داخل الفرن غالباً عند انخفاض حرارة الغرفة واضطرار المشغل لإبطاء السير لاكتساب اللون.",
+          "التسخين المسبق الجيد للطوب الحراري وضبط نسبة الهواء والوقود يغلقان المسام السطحية بسرعة لحفظ الرطوبة."
+        ],
+        "tr": [
+          "Kabin sıcaklığı düşük olduğunda renk almak için bant yavaşlatılır ve bu durum iç nemi buharlaştırır.",
+          "Refrakter taşların ön ısıtması ve doğru hava-yakıt ayarı nemi içeride hapseder."
+        ],
+        "ru": [
+          "Пересыхание возникает, когда при низкой температуре в камере замедляют ленту ради колера корки.",
+          "Предварительный прогрев огнеупорного пода и настройка горелки быстро запечатывают влагу внутри."
+        ]
+      }
+    },
+    {
+      "slug": "article-8542",
+      "published_at": "2025-07-28",
+      "date_fa": "۱۴۰۴/۰۵/۰۶",
+      "read_time_min": 5,
+      "image_url": "/assets/pakandishan/blog/article-8542.webp",
+      "category": {
+        "fa": "نکات فنی پخت",
+        "en": "Technical Tips",
+        "ar": "نصائح فنية",
+        "tr": "Teknik İpuçları",
+        "ru": "Технические советы"
+      },
+      "title": {
+        "fa": "چرا نان در فر پف نمی‌کند؟ ۷ دلیل اصلی و راه‌حل عملی",
+        "en": "Why Bread Fails to Rise in the Oven: 7 Root Causes & Fixes",
+        "ar": "لماذا لا ينتفخ الخبز في الفرن؟ ٧ أسباب وحلول",
+        "tr": "Ekmek Fırında Neden Kabarmaz? 7 Temel Neden ve Çözüm",
+        "ru": "Почему хлеб не поднимается в печи: 7 причин и решений"
+      },
+      "excerpt": {
+        "fa": "بررسی علمی نقش دمای آب، سلامت خمیرمایه، استراحت میانی خمیر و شوک حرارتی ابتدای پخت در ایجاد پف و تخلخل استاندارد.",
+        "en": "The science of water temperature, yeast viability, intermediate proofing, and initial oven spring for airy bread structure.",
+        "ar": "دور حرارة الماء وحيوية الخميرة وتخمير العجين والصدمة الحرارية الأولية في انتفاخ الخبز.",
+        "tr": "Su sıcaklığı, maya aktivitesi, ara dinlendirme ve ilk fırın şokunun kabarma üzerindeki etkisi.",
+        "ru": "Влияние температуры воды, активности дрожжей, расстойки и начального термоудара."
+      },
+      "paragraphs": {
+        "fa": [
+          "پف مطلوب نان در ثانیه‌های اول ورود به فر (Oven Spring) حاصل انبساط سریع گازهای تولیدشده توسط خمیرمایه در برخورد با حرارت استاندارد است. هرگونه اختلال در دمای آب خمیرگیری، زمان استراحت چانه یا دمای اولیه فر می‌تواند مانع این فرآیند شود.",
+          "استفاده از دمای متعادل محیط خمیرخانه (۲۴ تا ۲۸ درجه)، جلوگیری از فشار بیش‌ازحد غلطک در پهن‌کن و اطمینان از دمای پایدار محفظه پخت، ۷ کلید اصلی دستیابی به بافتی سبک و متخلخل هستند."
+        ],
+        "en": [
+          "Proper oven spring occurs in the first seconds of baking when yeast gases rapidly expand under calibrated heat. Errors in water temperature, proofing time, or initial hearth heat suppress this rise.",
+          "Maintaining a 24–28°C dough room, avoiding excessive roller compression during sheeting, and keeping steady oven heat guarantee light, open crumb structure."
+        ],
+        "ar": [
+          "يحدث الانتفاخ الأولي في الثواني الأولى داخل الفرن عند تمدد غازات الخميرة بفعل الحرارة المضبوطة.",
+          "الحفاظ على حرارة غرفة العجين (٢٤–٢٨ مئوية) وتجنب ضغط الأسطوانات المفرط يضمنان بنية خفيفة ومثالية."
+        ],
+        "tr": [
+          "İdeal fırın kabarması, mayanın ürettiği gazların ilk saniyelerde dengeli ısıyla genleşmesiyle oluşur.",
+          "24–28°C hamur odası sıcaklığı ve aşırı merdane baskısından kaçınmak hafif ve gözenekli doku sağlar."
+        ],
+        "ru": [
+          "Подъём в первые секунды выпечки происходит за счёт расширения газов брожения под действием тепла.",
+          "Поддержание 24–28 °C в тестомесильном цеху и щадящий зазор валков гарантируют воздушный мякиш."
+        ]
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "iso-9001",
+      "code": "ISO 9001",
+      "sort_order": 1,
+      "year": {
+        "fa": "بین‌المللی",
+        "en": "International",
+        "ar": "إدارة الجودة",
+        "tr": "Kalite Yönetimi",
+        "ru": "Менеджмент качества"
+      },
+      "title": {
+        "fa": "گواهینامه سیستم مدیریت کیفیت ISO 9001",
+        "en": "ISO 9001 Quality Management System",
+        "ar": "نظام إدارة الجودة ISO 9001",
+        "tr": "ISO 9001 Kalite Yönetim Sistemi",
+        "ru": "Сертификат качества ISO 9001"
+      },
+      "description": {
+        "fa": "استانداردسازی کامل فرآیندهای طراحی، کنترل کیفیت تولید و پاسخگویی به مشتریان در کارخانه پاک‌اندیشان.",
+        "en": "End-to-end quality governance across engineering design, factory QA, and customer fulfillment.",
+        "ar": "نظام موثق لضبط الجودة من الفحص الأولي للفولاذ الغذائي حتى التسليم وما بعد البيع.",
+        "tr": "Hammadde girişinden sevkiyat ve servise kadar belgelenmiş kalite güvence süreçleri.",
+        "ru": "Сквозной контроль качества от входной проверки стали до сервисного сопровождения."
+      }
+    },
+    {
+      "slug": "ce-mark",
+      "code": "CE",
+      "sort_order": 2,
+      "year": {
+        "fa": "اروپا",
+        "en": "European Union",
+        "ar": "مطابقة أوروبية",
+        "tr": "AB Uygunluğu",
+        "ru": "Стандарт ЕС"
+      },
+      "title": {
+        "fa": "گواهینامه انطباق و استاندارد اروپا (CE)",
+        "en": "European Conformity Certification (CE)",
+        "ar": "شهادة السلامة الأوروبية (CE)",
+        "tr": "Avrupa Güvenlik Sertifikası (CE)",
+        "ru": "Европейский сертификат соответствия (CE)"
+      },
+      "description": {
+        "fa": "انطباق ایمنی، بهداشت و مهندسی ماشین‌آلات پاک‌اندیشان با الزامات صادرات به بازارهای اروپایی.",
+        "en": "Verified mechanical, electrical, and sanitary compliance enabling exports across European markets.",
+        "ar": "معتمدة لتصدير آلات الخبز إلى الاتحاد الأوروبي والمملكة المتحدة والأسواق الدولية.",
+        "tr": "AB, Birleşik Krallık ve uluslararası ihracat için güvenlik ve uyumluluk onayı.",
+        "ru": "Подтверждение безопасности оборудования для поставок в ЕС и другие страны мира."
+      }
+    },
+    {
+      "slug": "national-std",
+      "code": "ISIRI",
+      "sort_order": 3,
+      "year": {
+        "fa": "نخستین در ایران — ۱۳۹۰",
+        "en": "First in Iran — 2011",
+        "ar": "منذ ٢٠١١",
+        "tr": "2011’den Beri",
+        "ru": "С 2011 года"
+      },
+      "title": {
+        "fa": "نشان ملی استاندارد ایران و ثبت اختراع پهن‌کن",
+        "en": "Iran National Standard Mark & Patented Sheeter",
+        "ar": "علامة المواصفات الوطنية الإيرانية وبراءة اختراع الفرادة",
+        "tr": "İran Ulusal Standart Belgesi & Patent",
+        "ru": "Национальный стандарт Ирана и патент"
+      },
+      "description": {
+        "fa": "اولین واحد تولیدی دارای پروانه کاربرد علامت استاندارد ملی برای دستگاه پهن‌کن اتوماتیک خمیر نان.",
+        "en": "First manufacturer licensed with the National Standard mark for automatic dough sheeting machinery.",
+        "ar": "أول شركة مصنّعة تحصل على ترخيص المواصفات الوطنية وبراءة اختراع لفرادة العجين الأوتوماتيكية.",
+        "tr": "Otomatik hamur açma makinesinde Ulusal Standart lisansı ve patent alan ilk üretici.",
+        "ru": "Первый производитель, получивший национальный стандарт и патент на автоматическую тестораскатку."
+      }
+    },
+    {
+      "slug": "top-industry",
+      "code": "R&D",
+      "sort_order": 4,
+      "year": {
+        "fa": "۱۳۹۰ تا ۱۳۹۵",
+        "en": "2011 – 2016+",
+        "ar": "٢٠١١ – ٢٠١٧",
+        "tr": "2011 – 2017",
+        "ru": "2011 – 2017"
+      },
+      "title": {
+        "fa": "واحد نمونه صنعتی کشور، کیفی و HSEE",
+        "en": "National Model Industrial, Quality & HSEE Unit",
+        "ar": "الوحدة الصناعية النموذجية الوطنية و HSEE",
+        "tr": "Ulusal Örnek Sanayi Kuruluşu ve HSEE Ödülleri",
+        "ru": "Образцовое промышленное предприятие и HSEE"
+      },
+      "description": {
+        "fa": "واحد نمونه صنعتی کشور (۱۳۹۵)، تندیس کنگره ملی رضایتمندی مشتری (۱۳۹۱)، کارآفرین نمونه و فعال برتر اقتصادی استان.",
+        "en": "Recognized as National Model Industrial Unit, Customer Satisfaction Laureate, HSEE Leader, and Model Entrepreneur.",
+        "ar": "حاصلة على تكريم الوحدة الصناعية النموذجية وأداء HSEE الإيجابي والريادة الصناعية.",
+        "tr": "Ulusal Örnek Sanayi Birimi, HSEE başarısı ve Yılın Girişimcisi ödülleri.",
+        "ru": "Награды за промышленное лидерство, культуру безопасности HSEE и качество продукции."
+      }
+    }
+  ],
+  "offices": [
+    {
+      "slug": "urmia-hq",
+      "sort_order": 1,
+      "phone": "09960786617",
+      "landline": "04433746097",
+      "postal_code": "5755143336",
+      "working_hours": {
+        "fa": "شنبه تا چهارشنبه ۰۹:۰۰ تا ۱۷:۰۰",
+        "en": "Saturday – Wednesday, 09:00 – 17:00",
+        "ar": "السبت إلى الأربعاء ٠٩:٠٠ – ١٧:٠٠",
+        "tr": "Cumartesi – Çarşamba, 09:00 – 17:00",
+        "ru": "Суббота – среда, 09:00 – 17:00"
+      },
+      "city": {
+        "fa": "کارخانه و دفتر مرکزی ارومیه",
+        "en": "Urmia Factory & Headquarters",
+        "ar": "أرومية — المصنع المركزي",
+        "tr": "Urmiye — Merkez Fabrika",
+        "ru": "Урмия — Центральный завод"
+      },
+      "role": {
+        "fa": "واحد تولیدی ۱۳,۰۰۰ متری و مرکز R&D",
+        "en": "13,000 m² Manufacturing Plant & R&D Center",
+        "ar": "المقر الرئيسي وخطوط الإنتاج (١٣٬٠٠٠ م²)",
+        "tr": "Genel Merkez ve Üretim Tesisi (13.000 m²)",
+        "ru": "Штаб-квартира и производство (13 000 м²)"
+      },
+      "address": {
+        "fa": "آذربایجان غربی، ارومیه، ۳۵ کیلومتری جاده ارومیه به سلماس، شهرک صنعتی شماره ۳، بلوار تلاشگران شمالی، شرکت ماشین‌سازی پاک‌اندیشان",
+        "en": "Km 35 Urmia–Salmas Road, Industrial Park No. 3, North Talashgaran Blvd., Pakandishan Machinery Co., Urmia, Iran",
+        "ar": "أذربيجان الغربية، أرومية، كم ٣٥ طريق سلماس، المدينة الصناعية رقم ٣، بوليفار تلاشغران الشمالي",
+        "tr": "Batı Azerbaycan, Urmiye, Salmas Yolu 35. km, 3. Organize Sanayi Bölgesi, Kuzey Talaşgaran Bulvarı",
+        "ru": "Западный Азербайджан, Урмия, 35-й км трассы Салмас, Промзона №3, бульвар Северный Талашгаран"
+      },
+      "extension": {
+        "fa": "مرکز فروش و پشتیبانی مستقیم",
+        "en": "Direct Factory Sales & Support",
+        "ar": "مبيعات المصنع والاستشارات",
+        "tr": "Fabrika Satış ve Danışmanlık",
+        "ru": "Отдел продаж завода"
+      }
+    },
+    {
+      "slug": "tehran",
+      "sort_order": 2,
+      "phone": "09960786617",
+      "landline": "",
+      "postal_code": "",
+      "working_hours": {
+        "fa": "شنبه تا چهارشنبه ۰۹:۰۰ تا ۱۷:۰۰",
+        "en": "Saturday – Wednesday, 09:00 – 17:00",
+        "ar": "السبت إلى الأربعاء ٠٩:٠٠ – ١٧:٠٠",
+        "tr": "Cumartesi – Çarşamba, 09:00 – 17:00",
+        "ru": "Суббота – среда, 09:00 – 17:00"
+      },
+      "city": {
+        "fa": "دفتر فروش تهران",
+        "en": "Tehran Sales Office",
+        "ar": "طهران — مكتب المبيعات",
+        "tr": "Tahran — Satış Ofisi",
+        "ru": "Тегеран — Офис продаж"
+      },
+      "role": {
+        "fa": "مشاوره خرید، قراردادها و مشتریان پایتخت",
+        "en": "Capital Sales, Consultation & Contracts",
+        "ar": "مكتب مبيعات العاصمة والتنسيق",
+        "tr": "Başkent Satış ve Koordinasyon Ofisi",
+        "ru": "Столичный офис продаж и координации"
+      },
+      "address": {
+        "fa": "تهران، سهروردی، سه‌راه ملک، روبه‌روی خیابان ترکمنستان، پلاک ۱۸، طبقه ۲، واحد ۴",
+        "en": "Unit 4, 2nd Floor, No. 18, Opposite Torkamanestan St., Malek Intersection, Sohrevardi, Tehran",
+        "ar": "طهران، سهروردي، تقاطع ملك، مقابل تركمانستان، مبنى ١٨، الطابق ٢، الوحدة ٤",
+        "tr": "Tahran, Sohrevardi, Se-Rah Malek, Türkmenistan karşısı, No: 18, Kat: 2, Daire: 4",
+        "ru": "Тегеран, Сохраварди, перекрёсток Малек, напротив Туркменистана, д. 18, 2 этаж, офис 4"
+      },
+      "extension": {
+        "fa": "داخلی: ۳۰۰",
+        "en": "Ext: 300",
+        "ar": "تحويلة ٣٠٠",
+        "tr": "Dahili 300",
+        "ru": "Доб. 300"
+      }
+    },
+    {
+      "slug": "tabriz",
+      "sort_order": 3,
+      "phone": "09960786617",
+      "landline": "",
+      "postal_code": "",
+      "working_hours": {
+        "fa": "شنبه تا چهارشنبه ۰۹:۰۰ تا ۱۷:۰۰",
+        "en": "Saturday – Wednesday, 09:00 – 17:00",
+        "ar": "السبت إلى الأربعاء ٠٩:٠٠ – ١٧:٠٠",
+        "tr": "Cumartesi – Çarşamba, 09:00 – 17:00",
+        "ru": "Суббота – среда, 09:00 – 17:00"
+      },
+      "city": {
+        "fa": "دفتر فروش تبریز",
+        "en": "Tabriz Regional Office",
+        "ar": "تبريز — مكتب المبيعات",
+        "tr": "Tebriz — Satış Ofisi",
+        "ru": "Тебриз — Офис продаж"
+      },
+      "role": {
+        "fa": "پشتیبانی منطقه شمال‌غرب و بازرگانی",
+        "en": "Northwest Regional Sales & Support",
+        "ar": "المكتب الإقليمي لشمال غرب البلاد",
+        "tr": "Kuzeybatı Bölge Satış Ofisi",
+        "ru": "Региональный офис северо-запада"
+      },
+      "address": {
+        "fa": "تبریز، چهارراه آبرسان، جنب پل روگذر، کوی مهرگان ۳، ساختمان دیبا، طبقه ۲",
+        "en": "2nd Floor, Diba Bldg., Mehregan 3 Alley, Next to Overpass, Abresan Sq., Tabriz",
+        "ar": "تبريز، تقاطع آبرسان، بجانب الجسر العلوي، كوي مهرغان ٣، مبنى ديبا، الطابق ٢",
+        "tr": "Tebriz, Abresan Kavşağı, Üst Geçit yanı, Mehregan 3, Diba Binası, Kat: 2",
+        "ru": "Тебриз, перекрёсток Абресан, у путепровода, Мехреган 3, здание Диба, 2 этаж"
+      },
+      "extension": {
+        "fa": "داخلی: ۲۰۰ و ۲۰۱",
+        "en": "Ext: 200, 201",
+        "ar": "تحويلة ٢٠٠ و ٢٠١",
+        "tr": "Dahili 200 & 201",
+        "ru": "Доб. 200 и 201"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "category": "general",
+      "sort_order": 1,
+      "question": {
+        "fa": "شرکت پاک‌اندیشان چه نوع ماشین‌آلاتی تولید می‌کند؟",
+        "en": "What machinery does Pakandishan manufacture?",
+        "ar": "ما هي المعدات التي تصنعها شركة باك أنديشان؟",
+        "tr": "Pakandishan hangi makineleri üretiyor?",
+        "ru": "Какое оборудование производит Pakandishan?"
+      },
+      "answer": {
+        "fa": "خطوط تمام‌اتوماتیک و نیمه‌اتوماتیک پخت نان لواش، تافتون، بربری و سنگک، تنور دوار ۲۲۰، فرهای تونلی خطی و گردان، پهن‌کن‌های سه‌کاره شاطریار و معمولی، ربات ضربه‌زن (شاطر اتوماتیک)، تزریق‌کن خمیر، کنجدپاش، میز گردان و سیستم برش و دسته‌بندی نان.",
+        "en": "Automated Lavash, Taftoon, Barbari, and Sangak production lines, 220 rotary ovens, linear and rotary tunnel ovens, Shateryar 3-in-1 and standard dough sheeters, robotic shater strikers, dough injectors, sesame sprinklers, turntables, and bread stackers.",
+        "ar": "خطوط إنتاج اللافاش والتافتون والبربري والسنغك الأوتوماتيكية، الأفران الدوارة والنفقية، فرادات العجين شاطريار، روبوت الشاطر، حاقنات العجين ورشاشات السمسم.",
+        "tr": "Otomatik Lavaş, Tafton, Barbari, Sangak hatları, döner ve tünel fırınlar, Şateryar hamur açıcılar ve robotik şater sistemleri.",
+        "ru": "Автоматические линии для лаваша, тафтуна, барбари и сангака, ротационные и туннельные печи, тестораскатки Shateryar и роботы-пекари."
+      }
+    },
+    {
+      "category": "general",
+      "sort_order": 2,
+      "question": {
+        "fa": "دستگاه‌های پاک‌اندیشان دارای چه استانداردهایی هستند؟",
+        "en": "Which quality and safety certifications do the machines hold?",
+        "ar": "ما هي الشهادات المعتمدة للمعدات؟",
+        "tr": "Hangi kalite belgelerine sahipsiniz?",
+        "ru": "Какие сертификаты имеет оборудование?"
+      },
+      "answer": {
+        "fa": "ماشین‌آلات پاک‌اندیشان دارای پروانه نشان ملی استاندارد ایران، گواهینامه استاندارد ایمنی اروپا (CE) و گواهینامه سیستم مدیریت کیفیت ISO 9001 هستند.",
+        "en": "Pakandishan holds the Iran National Standard license, European CE conformity, and ISO 9001 quality management certification.",
+        "ar": "تمتلك المعدات علامة المواصفات الوطنية الإيرانية، شهادة المطابقة الأوروبية CE، وشهادة إدارة الجودة ISO 9001.",
+        "tr": "İran Ulusal Standart belgesi, Avrupa CE uygunluk belgesi ve ISO 9001 kalite yönetim sertifikası.",
+        "ru": "Национальный стандарт Ирана, европейский сертификат CE и ISO 9001."
+      }
+    },
+    {
+      "category": "general",
+      "sort_order": 3,
+      "question": {
+        "fa": "شرایط مراجعه حضوری و بازدید از کارخانه چگونه است؟",
+        "en": "Can customers visit the Urmia manufacturing plant in person?",
+        "ar": "هل يمكن زيارة مصنع أرومية شخصياً؟",
+        "tr": "Urmiye fabrikasını ziyaret edebilir miyiz?",
+        "ru": "Можно ли посетить завод в Урмии?"
+      },
+      "answer": {
+        "fa": "میزبان نانوایان عزیز بودن افتخار ماست. برای هماهنگی بازدید از کارخانه مرکزی در ارومیه، لطفاً پیش از مراجعه با واحد فروش به شماره ۰۹۹۶۰۷۸۶۶۱۷ تماس بگیرید.",
+        "en": "Yes. We welcome bakers and investors to inspect our production lines. Please contact our sales desk at +98 996 078 6617 beforehand to schedule a guided visit.",
+        "ar": "نعم، نرحب بزيارتكم بعد التنسيق المسبق مع قسم المبيعات على الرقم 989960786617+.",
+        "tr": "Evet, ziyaret öncesi +98 996 078 6617 numaralı satış hattımızdan randevu alabilirsiniz.",
+        "ru": "Да, для согласования визита свяжитесь с отделом продаж по номеру +98 996 078 6617."
+      }
+    },
+    {
+      "category": "general",
+      "sort_order": 4,
+      "question": {
+        "fa": "شرایط نصب، راه‌اندازی و آموزش اپراتورها چیست؟",
+        "en": "How are installation and operator training handled?",
+        "ar": "كيف يتم التركيب وتدريب المشغلين؟",
+        "tr": "Kurulum ve eğitim nasıl sağlanıyor?",
+        "ru": "Как организованы монтаж и обучение?"
+      },
+      "answer": {
+        "fa": "نصب و راه‌اندازی ماشین‌آلات پاک‌اندیشان در سراسر کشور توسط کارشناسان فنی آموزش‌دیده شرکت انجام می‌شود و آموزش کامل کار با دستگاه به اپراتورها ارائه می‌گردد.",
+        "en": "Trained technicians from the Pakandishan Training Center commission every line on site and provide complete operator training.",
+        "ar": "يتولى فنيو مركز تدريب باك أنديشان تركيب الخط وتشغيله وتدريب الطاقم في موقع المخبز.",
+        "tr": "Eğitim merkezimizden teknisyenler kurulumu yapar ve operatörlere kapsamlı eğitim verir.",
+        "ru": "Специалисты учебного центра проводят пусконаладку на месте и обучают операторов."
+      }
+    },
+    {
+      "category": "general",
+      "sort_order": 5,
+      "question": {
+        "fa": "تأمین قطعات یدکی پس از خرید چگونه انجام می‌شود؟",
+        "en": "How is spare parts availability guaranteed?",
+        "ar": "كيف يتم توفير قطع الغيار؟",
+        "tr": "Yedek parça temini nasıl yapılıyor?",
+        "ru": "Как обеспечивается поставка запчастей?"
+      },
+      "answer": {
+        "fa": "انبار قطعات مرکز خدمات مشتریان پیش از تولید هر مدل جدید، نسبت به تأمین و ذخیره‌سازی قطعات یدکی آن اقدام می‌کند تا در کمترین زمان به سراسر کشور ارسال شود.",
+        "en": "Our dedicated spare parts warehouse stocks genuine components for every machine model before it enters series production.",
+        "ar": "يوفر مستودع قطع الغيار المركزي جميع القطع الأصلية قبل إنتاج أي موديل جديد.",
+        "tr": "Her yeni model üretimden önce yedek parça stoğu depomuzda hazırlanır.",
+        "ru": "Оригинальные запчасти хранятся на складе до начала серийного выпуска каждой модели."
+      }
+    }
+  ],
+  "events": [
+    {
+      "slug": "event-1",
+      "event_year": "۱۴۰۳",
+      "sort_order": 1,
+      "title": {
+        "fa": "نمایشگاه تخصصی آرد، نان و شیرینی رشت ۱۴۰۳",
+        "en": "Rasht Specialized Flour, Bread & Pastry Exhibition (1403)",
+        "ar": "معرض رشت التخصصي للدقيق والخبز والحلويات",
+        "tr": "Reşt Un, Ekmek ve Pastacılık Fuarı (1403)",
+        "ru": "Выставка муки и хлебопечения в Реште (1403)"
+      },
+      "summary": {
+        "fa": "معرفی جدیدترین نسل خطوط تمام‌اتوماتیک لواش، تافتون و پهن‌کن‌های شاطریار به فعالان صنعت نان شمال کشور.",
+        "en": "Showcased next-generation automated Lavash, Taftoon, and Shateryar lines for northern Iran bakeries.",
+        "ar": "عرض أحدث خطوط اللافاش والتافتون وفرادات شاطريار.",
+        "tr": "Yeni nesil otomatik Lavaş, Tafton ve Şateryar hatlarının tanıtımı.",
+        "ru": "Презентация нового поколения автоматических линий лаваша и тафтуна."
+      }
+    },
+    {
+      "slug": "event-2",
+      "event_year": "۱۴۰۳",
+      "sort_order": 2,
+      "title": {
+        "fa": "بیست و یکمین نمایشگاه تخصصی صنایع غذایی، نان و شیرینی اصفهان ۱۴۰۳",
+        "en": "21st Isfahan Food, Bread & Machinery Exhibition (1403)",
+        "ar": "معرض أصفهان الحادي والعشرون للصناعات الغذائية",
+        "tr": "21. İsfahan Gıda ve Fırın Makineleri Fuarı (1403)",
+        "ru": "21-я продовольственная выставка в Исфахане (1403)"
+      },
+      "summary": {
+        "fa": "ارائه خطوط مکانیزه پخت نان سنتی با مصرف انرژی بهینه و مشاوره تخصصی راه‌اندازی نانوایی.",
+        "en": "Presented energy-efficient indirect-heat flatbread lines and turnkey consultation.",
+        "ar": "تقديم خطوط الخبز الموفرة للطاقة والاستشارات الهندسية.",
+        "tr": "Enerji tasarruflu hatlar ve anahtar teslim danışmanlık.",
+        "ru": "Демонстрация энергоэффективных печей и консультации."
+      }
+    },
+    {
+      "slug": "event-3",
+      "event_year": "۱۴۰۳",
+      "sort_order": 3,
+      "title": {
+        "fa": "همایش آموزش، آشنایی و تقدیر از نمایندگان پاک‌اندیشان (اردیبهشت ۱۴۰۳)",
+        "en": "Pakandishan Authorized Agents Training & Recognition Summit",
+        "ar": "ملتقى تدريب وتكريم وكلاء باك أنديشان",
+        "tr": "Yetkili Bayiler Eğitim ve Takdir Zirvesi",
+        "ru": "Съезд официальных дилеров Pakandishan"
+      },
+      "summary": {
+        "fa": "برگزاری کارگاه‌های تخصصی استانداردهای نصب و هماهنگی شبکه نمایندگان فروش و خدمات سراسر کشور.",
+        "en": "Standardized commissioning protocols and after-sales service coordination across provinces.",
+        "ar": "توحيد معايير التركيب وخدمة العملاء في المحافظات.",
+        "tr": "Kurulum standartları ve servis koordinasyonu toplantısı.",
+        "ru": "Стандартизация монтажа и сервисного сопровождения."
+      }
+    },
+    {
+      "slug": "event-4",
+      "event_year": "۱۴۰۱",
+      "sort_order": 4,
+      "title": {
+        "fa": "نمایشگاه‌های تخصصی نان و صنایع غذایی اصفهان و آیفود شیراز ۱۴۰۱",
+        "en": "Isfahan & Shiraz iFood Exhibitions (1401)",
+        "ar": "معارض شيراز وأصفهان وأول عجانة لولبية",
+        "tr": "Ulusal Sanayi Ödülleri ve Bölgesel Fuarlar",
+        "ru": "Промышленные премии и региональные выставки"
+      },
+      "summary": {
+        "fa": "نمایش زنده عملکرد ربات ضربه‌زن شاطر و تنورهای دوار و تونلی پاک‌اندیشان.",
+        "en": "Live demonstrations of the automatic robotic shater and rotary tunnel ovens.",
+        "ar": "توسيع خطوط تحضير العجين وحصد جوائز التصدير النموذجي.",
+        "tr": "HSEE, kalite ve ihracat başarı belgeleri.",
+        "ru": "Награды HSEE, качества и образцового экспортёра."
+      }
+    },
+    {
+      "slug": "event-5",
+      "event_year": "۱۳۹۶–۱۳۹۸",
+      "sort_order": 5,
+      "title": {
+        "fa": "ساخت اولین خمیرگیر اسپیرال شمال‌غرب و تجلیل از صادرکنندگان نمونه",
+        "en": "First Spiral Dough Mixer in NW Iran & Exemplary Exporter Honor",
+        "ar": "First Spiral Dough Mixer in NW Iran & Exemplary Exporter Honor",
+        "tr": "First Spiral Dough Mixer in NW Iran & Exemplary Exporter Honor",
+        "ru": "First Spiral Dough Mixer in NW Iran & Exemplary Exporter Honor"
+      },
+      "summary": {
+        "fa": "توسعه سبد تجهیزات آماده‌سازی خمیر، رکورد افزایش ظرفیت تولید ۱۳۹۸ و گرامیداشت صادرکنندگان نمونه آذربایجان غربی.",
+        "en": "Expanded dough preparation machinery and achieved provincial export recognition.",
+        "ar": "Expanded dough preparation machinery and achieved provincial export recognition.",
+        "tr": "Expanded dough preparation machinery and achieved provincial export recognition.",
+        "ru": "Expanded dough preparation machinery and achieved provincial export recognition."
+      }
+    },
+    {
+      "slug": "event-6",
+      "event_year": "۱۳۹۰–۱۳۹۵",
+      "sort_order": 6,
+      "title": {
+        "fa": "واحد نمونه صنعتی کشور، HSEE و نخستین نشان استاندارد ملی پهن‌کن",
+        "en": "National Exemplary Industrial Unit, HSEE & Quality Awards",
+        "ar": "National Exemplary Industrial Unit, HSEE & Quality Awards",
+        "tr": "National Exemplary Industrial Unit, HSEE & Quality Awards",
+        "ru": "National Exemplary Industrial Unit, HSEE & Quality Awards"
+      },
+      "summary": {
+        "fa": "دریافت لوح واحد نمونه صنعتی و کیفی، برگزیده عملکرد مثبت HSEE و تندیس پاسخگویی به مشتری.",
+        "en": "Honored for HSEE performance, customer responsiveness, and first National Standard sheeter license.",
+        "ar": "Honored for HSEE performance, customer responsiveness, and first National Standard sheeter license.",
+        "tr": "Honored for HSEE performance, customer responsiveness, and first National Standard sheeter license.",
+        "ru": "Honored for HSEE performance, customer responsiveness, and first National Standard sheeter license."
+      }
+    }
+  ]
+}

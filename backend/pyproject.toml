@@ -1,0 +1,10 @@
+[project]
+name = "pakandishan-backend"
+version = "1.0.0"
+description = "Enterprise Django 5 + Django Ninja backend for Pak Andishan Machinery Co."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "-v"

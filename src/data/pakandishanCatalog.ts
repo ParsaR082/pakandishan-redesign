@@ -15,6 +15,7 @@ export interface LocalizedText {
   ar?: string;
   tr?: string;
   ru?: string;
+  ku?: string;
 }
 
 export interface ProductSpecRow {
@@ -74,19 +75,34 @@ export interface ExportRegion {
 
 export function pickLocale(text: LocalizedText, lang: Language): string {
   if (lang === 'fa') return text.fa;
-  if (lang === 'ar') return text.ar || text.fa;
+  if (lang === 'ku') return text.ku || text.fa;
+  if (lang === 'ar') return text.ar || text.en;
   if (lang === 'tr') return text.tr || text.en;
   if (lang === 'ru') return text.ru || text.en;
   return text.en;
 }
 
-export function pickList(list: { fa: string[]; en: string[] }, lang: Language): string[] {
-  return lang === 'fa' || lang === 'ar' ? list.fa : list.en;
+export function pickList(
+  list: { fa: string[]; en: string[]; ar?: string[]; tr?: string[]; ru?: string[]; ku?: string[] },
+  lang: Language
+): string[] {
+  if (lang === 'fa') return list.fa;
+  if (lang === 'ku') return list.ku || list.fa;
+  if (lang === 'ar') return list.ar || list.en;
+  if (lang === 'tr') return list.tr || list.en;
+  if (lang === 'ru') return list.ru || list.en;
+  return list.en;
 }
 
 export const OFFICIAL_CONTACT = {
   consultationPhone: '09960786617',
   consultationPhoneIntl: '+98 996 078 6617',
+  afterSalesPhone: '09146259904',
+  afterSalesPhoneIntl: '+98 914 625 9904',
+  factoryLandline: '04433746097',
+  factoryLandlineIntl: '+98 44 3374 6097',
+  postalCode: '5755143336',
+  poBox: '57157686',
   email: 'info@pakandishan.com',
   website: 'pakandishan.com',
   foundedYearFa: '۱۳۸۲',
@@ -1521,4 +1537,107 @@ export function getProductBySlug(slug: string): CatalogProduct | undefined {
 
 export function getBlogBySlug(slug: string): BlogArticle | undefined {
   return BLOG_ARTICLES.find((a) => a.slug === slug);
+}
+
+import {
+  AFTER_SALES_LOCALES,
+  ARTICLE_LOCALES,
+  CERT_LOCALES,
+  EXPORT_REGION_LOCALES,
+  NonCoreLang,
+  OFFICE_LOCALES,
+  PRODUCT_LOCALES,
+  SPEC_LABEL_LOCALES,
+} from './catalogTranslations';
+
+function isNonCore(lang: Language): lang is NonCoreLang {
+  return lang === 'ar' || lang === 'tr' || lang === 'ru';
+}
+
+export function resolveProductCopy(product: CatalogProduct, lang: Language) {
+  if (isNonCore(lang)) {
+    const ov = PRODUCT_LOCALES[product.slug]?.[lang];
+    if (ov) return ov;
+  }
+  return {
+    name: pickLocale(product.name, lang),
+    tagline: pickLocale(product.tagline, lang),
+    shortDescription: pickLocale(product.shortDescription, lang),
+    fullDescription: pickLocale(product.fullDescription, lang),
+    highlights: pickList(product.highlights, lang),
+  };
+}
+
+export function resolveSpecLabel(label: LocalizedText, lang: Language): string {
+  if (isNonCore(lang)) {
+    const ov = SPEC_LABEL_LOCALES[label.en]?.[lang];
+    if (ov) return ov;
+  }
+  return pickLocale(label, lang);
+}
+
+export function resolveArticleCopy(article: BlogArticle, lang: Language) {
+  if (isNonCore(lang)) {
+    const ov = ARTICLE_LOCALES[article.slug]?.[lang];
+    if (ov) return ov;
+  }
+  return {
+    category: pickLocale(article.category, lang),
+    title: pickLocale(article.title, lang),
+    excerpt: pickLocale(article.excerpt, lang),
+    paragraphs: pickList(article.paragraphs, lang),
+  };
+}
+
+export function resolveCertCopy(
+  cert: (typeof CERTIFICATES_AND_AWARDS)[number],
+  lang: Language
+) {
+  if (isNonCore(lang)) {
+    const ov = CERT_LOCALES[cert.id]?.[lang];
+    if (ov) return ov;
+  }
+  return {
+    year: pickLocale(cert.year, lang),
+    title: pickLocale(cert.title, lang),
+    description: pickLocale(cert.description, lang),
+  };
+}
+
+export function resolvePillarCopy(
+  pillar: (typeof AFTER_SALES_PILLARS)[number],
+  lang: Language
+) {
+  if (isNonCore(lang)) {
+    const ov = AFTER_SALES_LOCALES[pillar.id]?.[lang];
+    if (ov) return ov;
+  }
+  return {
+    title: pickLocale(pillar.title, lang),
+    description: pickLocale(pillar.description, lang),
+  };
+}
+
+export function resolveOfficeCopy(office: CompanyOffice, lang: Language) {
+  if (isNonCore(lang)) {
+    const ov = OFFICE_LOCALES[office.id]?.[lang];
+    if (ov) return ov;
+  }
+  return {
+    city: pickLocale(office.city, lang),
+    role: pickLocale(office.role, lang),
+    address: pickLocale(office.address, lang),
+    extension: pickLocale(office.extension, lang),
+  };
+}
+
+export function resolveExportRegionCopy(region: ExportRegion, lang: Language) {
+  if (isNonCore(lang)) {
+    const ov = EXPORT_REGION_LOCALES[region.id]?.[lang];
+    if (ov) return ov;
+  }
+  return {
+    regionName: pickLocale(region.regionName, lang),
+    countries: pickList(region.countries, lang),
+  };
 }

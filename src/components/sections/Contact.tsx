@@ -9,6 +9,11 @@ import {
 } from '../../lib/validation';
 import { useLanguage } from '../../context/LanguageContext';
 import { KineticButton } from '../ui/KineticButton';
+import {
+  ApiSubmissionError,
+  isBackendApiEnabled,
+  submitConsultation,
+} from '../../services/api';
 
 interface ContactSectionProps {
   preselectedMachine?: string;
@@ -40,15 +45,32 @@ export function ContactSection({
     return list;
   }, [language, preselectedMachine]);
 
+  const departmentOptions = useMemo(
+    () =>
+      language === 'fa'
+        ? ['دپارتمان فروش', 'دپارتمان خدمات پس از فروش', 'دپارتمان اداری', 'سایر']
+        : language === 'ar'
+        ? ['قسم المبيعات', 'قسم خدمات ما بعد البيع', 'القسم الإداري', 'أخرى']
+        : language === 'tr'
+        ? ['Satış Departmanı', 'Satış Sonrası Hizmetler', 'İdari İşler', 'Diğer']
+        : language === 'ru'
+        ? ['Отдел продаж', 'Сервисная служба', 'Администрация', 'Другое']
+        : ['Sales Department', 'After-Sales Service', 'Administrative', 'Other'],
+    [language]
+  );
+
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: '',
     phone: '',
+    department: '',
     machineType: preselectedMachine || '',
     description: '',
   });
   const [errors, setErrors] = useState<ContactValidationErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState('');
   const [submittedPayload, setSubmittedPayload] = useState<
-    (ContactFormData & { normalizedPhone: string }) | null
+    (ContactFormData & { normalizedPhone: string; referenceCode?: string }) | null
   >(null);
 
   useEffect(() => {
@@ -59,8 +81,9 @@ export function ContactSection({
     }
   }, [preselectedMachine]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setApiError('');
     const validation = validateContactForm(formData, language);
     if (!validation.isValid) {
       setErrors(validation.errors);
@@ -69,12 +92,45 @@ export function ContactSection({
     }
 
     setErrors({});
-    setSubmittedPayload({
-      ...formData,
-      fullName: formData.fullName.trim(),
-      description: formData.description.trim(),
-      normalizedPhone: validation.normalizedPhone,
-    });
+    if (!isBackendApiEnabled()) {
+      setSubmittedPayload({
+        ...formData,
+        fullName: formData.fullName.trim(),
+        description: formData.description.trim(),
+        normalizedPhone: validation.normalizedPhone,
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await submitConsultation({
+        full_name: formData.fullName.trim(),
+        phone: formData.phone.trim(),
+        machine_type: formData.machineType.trim(),
+        description: formData.description.trim(),
+        locale: language,
+        source_url: typeof window !== 'undefined' ? window.location.href : '',
+      });
+      setSubmittedPayload({
+        ...formData,
+        fullName: formData.fullName.trim(),
+        description: formData.description.trim(),
+        normalizedPhone: validation.normalizedPhone,
+        referenceCode: res.reference_code,
+      });
+    } catch (err) {
+      if (err instanceof ApiSubmissionError) {
+        setApiError(err.message);
+        if (Object.keys(err.fieldErrors).length > 0) {
+          setErrors(err.fieldErrors as ContactValidationErrors);
+        }
+      } else {
+        setApiError('Network error while submitting request.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -82,6 +138,7 @@ export function ContactSection({
     setFormData({
       fullName: '',
       phone: '',
+      department: '',
       machineType: '',
       description: '',
     });
@@ -126,7 +183,7 @@ export function ContactSection({
                   variant="ghost"
                   size="md"
                   showArrow
-                  onClick={() => onNavigate('/contact')}
+                  onClick={() => onNavigate('/representatives')}
                 >
                   {t.contact.visitPortal}
                 </KineticButton>
@@ -136,7 +193,7 @@ export function ContactSection({
             {/* Official Factory & Office Details */}
             <dl className="pt-8 border-t border-white/10 space-y-5">
               <div>
-                <dt className="text-sm font-medium text-[#f2545b] mb-1">
+                <dt className="text-sm font-medium text-[#ff7a80] mb-1">
                   {t.contact.plantAddressTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb] leading-relaxed">
@@ -144,21 +201,21 @@ export function ContactSection({
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-medium text-[#f2545b] mb-1">
+                <dt className="text-sm font-medium text-[#ff7a80] mb-1">
                   {t.contact.salesDeskTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb] tabular-nums">
                   <a
                     href={brandInfo.phoneHref}
                     dir="ltr"
-                    className="inline-block hover:text-[#ff6b70] transition-colors"
+                    className="inline-flex items-center min-h-[44px] hover:text-[#ff6b70] transition-colors"
                   >
                     {brandInfo.phonePlaceholder}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-medium text-[#f2545b] mb-1">
+                <dt className="text-sm font-medium text-[#ff7a80] mb-1">
                   {t.contact.corporateEmailTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb]">
@@ -166,7 +223,7 @@ export function ContactSection({
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-medium text-[#f2545b] mb-1">
+                <dt className="text-sm font-medium text-[#ff7a80] mb-1">
                   {t.contact.workingHoursTitle}
                 </dt>
                 <dd className="text-[15px] text-[#f5f2eb] leading-relaxed">
@@ -197,7 +254,7 @@ export function ContactSection({
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="w-6 h-6 text-[#f2545b] shrink-0 mt-0.5"
+                      className="w-6 h-6 text-[#ff7a80] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
@@ -317,6 +374,41 @@ export function ContactSection({
 
                   <div>
                     <label
+                      htmlFor="contact-department"
+                      className="block text-sm font-medium text-[#f5f2eb] mb-2"
+                    >
+                      {language === 'fa'
+                        ? 'دپارتمان مربوطه'
+                        : language === 'ar'
+                        ? 'القسم المختص'
+                        : language === 'tr'
+                        ? 'İlgili Departman'
+                        : language === 'ru'
+                        ? 'Отдел'
+                        : 'Department'}
+                    </label>
+                    <select
+                      id="contact-department"
+                      name="department"
+                      value={formData.department || ''}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, department: e.target.value }))
+                      }
+                      className="w-full h-12 px-4 rounded-md bg-[#0b0a09] border border-white/15 text-sm text-[#f5f2eb] hover:border-white/30 focus:border-[#e01b22]"
+                    >
+                      <option value="" className="bg-[#0b0a09]">
+                        {departmentOptions[0]}
+                      </option>
+                      {departmentOptions.map((dept) => (
+                        <option key={dept} value={dept} className="bg-[#0b0a09]">
+                          {dept}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
                       htmlFor="contact-machineType"
                       className="block text-sm font-medium text-[#f5f2eb] mb-2"
                     >
@@ -382,16 +474,26 @@ export function ContactSection({
                     )}
                   </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  {apiError && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-md bg-[#141311] border border-[#e01b22] text-sm text-[#f0a58a]"
+                    >
+                      {apiError}
+                    </div>
+                  )}
+
+                  <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
                     <KineticButton
                       type="submit"
                       variant="primary"
                       size="lg"
                       showArrow
+                      className="shrink-0"
                     >
-                      {t.contact.submitButton}
+                      {submitting ? '...' : t.contact.submitButton}
                     </KineticButton>
-                    <span className="text-sm text-[#c2bbb0]">
+                    <span className="text-sm text-[#c2bbb0] min-w-0">
                       {t.contact.privacyNote}
                     </span>
                   </div>

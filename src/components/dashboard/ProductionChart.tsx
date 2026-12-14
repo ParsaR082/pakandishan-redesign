@@ -232,9 +232,9 @@ export function ProductionChart({ data }: ProductionChartProps) {
 
         {activePoint && activeCoord && (
           <div
-            className="pointer-events-none absolute top-2 z-20 rounded-md bg-[#1b1916] border border-[#e01b22]/45 px-3.5 py-2.5 text-sm"
+            className="pointer-events-none absolute top-2 z-20 max-w-[160px] sm:max-w-none rounded-md bg-[#1b1916] border border-[#e01b22]/45 px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm"
             style={{
-              left: `${Math.min(68, Math.max(8, (activeCoord.x / CHART_WIDTH) * 100 - 12))}%`,
+              left: `${Math.min(54, Math.max(6, (activeCoord.x / CHART_WIDTH) * 100 - 12))}%`,
               direction: isRTL ? 'rtl' : 'ltr',
               textAlign: isRTL ? 'right' : 'left',
             }}

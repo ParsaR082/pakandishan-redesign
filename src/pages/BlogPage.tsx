@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { BLOG_ARTICLES, pickLocale } from '../data/pakandishanCatalog';
 import { SafeImage } from '../components/ui/SafeImage';
+import { buildLocalizedPath } from '../lib/routes';
 
 interface BlogPageProps {
   onNavigate: (href: string) => void;
@@ -43,8 +44,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               return (
                 <article
                   key={article.slug}
-                  onClick={() => onNavigate(href)}
-                  className="group rounded-lg surface-panel panel-kinetic overflow-hidden flex flex-col justify-between cursor-pointer text-start"
+                  className="group relative rounded-lg surface-panel panel-kinetic overflow-hidden flex flex-col justify-between text-start"
                 >
                   <div className="aspect-[16/9] w-full overflow-hidden bg-[#0c0b0a]">
                     <SafeImage
@@ -60,7 +60,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                   <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                     <div>
                       <div className="flex items-center justify-between gap-3 text-sm mb-2.5">
-                        <span className="font-medium text-[#f2545b]">{cat}</span>
+                        <span className="font-medium text-[#ff7a80]">{cat}</span>
                         <span className="text-[#c2bbb0] tabular-nums">
                           {language === 'fa'
                             ? `${formatNumber(article.readTimeMin)} دقیقه`
@@ -77,13 +77,12 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
 
                     <div className="pt-4 border-t border-white/8 flex items-center justify-between text-sm">
                       <a
-                        href={href}
+                        href={buildLocalizedPath(href, language)}
                         onClick={(e) => {
                           e.preventDefault();
-                          e.stopPropagation();
                           onNavigate(href);
                         }}
-                        className="link-kinetic font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors py-1"
+                        className="link-kinetic inline-flex items-center min-h-[44px] font-semibold text-[#ff7a80] group-hover:text-[#f5f2eb] transition-colors py-1 after:absolute after:inset-0"
                       >
                         <span>
                           {language === 'fa' ? 'مطالعه کامل مقاله' : 'Read Article'}

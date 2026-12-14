@@ -1,5 +1,10 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { EXPORT_REGIONS, pickList, pickLocale } from '../../data/pakandishanCatalog';
+import {
+  CERTIFICATES_AND_AWARDS,
+  EXPORT_REGIONS,
+  pickList,
+  pickLocale,
+} from '../../data/pakandishanCatalog';
 import { KineticButton } from '../ui/KineticButton';
 import { SafeImage } from '../ui/SafeImage';
 
@@ -71,6 +76,44 @@ export function ShowcaseSection({ onNavigate }: ShowcaseSectionProps) {
                 className="floating-machine-img w-full h-full object-contain"
               />
             </div>
+          </div>
+        </div>
+
+        {/* Verified Certificates & National Awards Strip */}
+        <div className="mt-16 pt-12 border-t border-white/10 reveal-section text-start">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <h3 className="text-lg sm:text-xl font-bold text-[#f5f2eb]">
+              {language === 'fa'
+                ? 'گواهی‌نامه‌های استاندارد و تندیس‌های ملی'
+                : 'Standard Certifications & National Awards'}
+            </h3>
+            <KineticButton
+              variant="ghost"
+              size="sm"
+              showArrow
+              onClick={() => onNavigate('/certificates')}
+              className="min-h-[44px]"
+            >
+              {language === 'fa' ? 'مشاهده همه گواهی‌ها' : 'All Certificates'}
+            </KineticButton>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CERTIFICATES_AND_AWARDS.slice(0, 4).map((cert) => (
+              <div
+                key={cert.id}
+                className="surface-panel rounded-lg p-4 flex flex-col justify-between gap-2"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[#ff7a80]">{cert.code}</span>
+                  <span className="text-[#c2bbb0] tabular-nums">
+                    {pickLocale(cert.year, language)}
+                  </span>
+                </div>
+                <p className="text-sm font-medium text-[#f5f2eb] leading-snug">
+                  {pickLocale(cert.title, language)}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

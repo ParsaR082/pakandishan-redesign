@@ -3,6 +3,7 @@ import { Language, TRANSLATIONS } from '../i18n/translations';
 export interface ContactFormData {
   fullName: string;
   phone: string;
+  department?: string;
   machineType: string;
   description: string;
 }

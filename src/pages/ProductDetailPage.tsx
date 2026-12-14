@@ -10,6 +10,7 @@ import {
 } from '../data/pakandishanCatalog';
 import { KineticButton } from '../components/ui/KineticButton';
 import { SafeImage } from '../components/ui/SafeImage';
+import { buildLocalizedPath } from '../lib/routes';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -82,7 +83,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 e.preventDefault();
                 onNavigate('/products');
               }}
-              className="inline-flex items-center gap-1.5 text-[#f2545b] hover:text-[#ff6b70] transition-colors"
+              className="inline-flex items-center min-h-[44px] gap-1.5 text-[#ff7a80] hover:text-[#ff6b70] transition-colors"
             >
               <ArrowRight
                 className="w-4 h-4 rtl:rotate-0 ltr:rotate-180"
@@ -99,7 +100,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   `/products?category=${product.category === 'accessories' ? 'robotics' : product.category}`
                 );
               }}
-              className="hover:text-[#f5f2eb] transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-[#f5f2eb] transition-colors"
             >
               {categoryTitle}
             </a>
@@ -123,10 +124,10 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             {/* Product Summary & Inquiry CTAs */}
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <p className="text-sm font-medium text-[#f2545b] mb-2">
+                <p className="text-sm font-medium text-[#ff7a80] mb-2">
                   {categoryTitle}
                 </p>
-                <h1 className="heading-enter text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#f5f2eb] leading-[1.25] mb-3">
+                <h1 className="heading-enter text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#f5f2eb] leading-[1.35] mb-3">
                   {name}
                 </h1>
                 <p className="subtitle-enter text-base sm:text-lg font-medium text-[#ff6b70]">
@@ -181,7 +182,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                     className="flex items-start gap-3 text-[15px] text-[#c2bbb0] leading-[1.8]"
                   >
                     <Check
-                      className="w-4 h-4 text-[#f2545b] shrink-0 mt-1.5"
+                      className="w-4 h-4 text-[#ff7a80] shrink-0 mt-1.5"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -201,7 +202,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                     key={spec.label.en}
                     className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
                   >
-                    <dt className="text-sm font-medium text-[#f2545b]">
+                    <dt className="text-sm font-medium text-[#ff7a80]">
                       {pickLocale(spec.label, language)}
                     </dt>
                     <dd className="text-sm sm:text-[15px] font-medium text-[#f5f2eb]">
@@ -229,8 +230,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
               return (
                 <article
                   key={rel.slug}
-                  onClick={() => onNavigate(relHref)}
-                  className="group rounded-lg bg-transparent flex flex-col justify-between transition-colors duration-200 hover:bg-white/[0.035] cursor-pointer p-4 -m-4"
+                  className="group relative rounded-lg bg-transparent flex flex-col justify-between transition-colors duration-200 hover:bg-white/[0.035] p-4 -m-4"
                 >
                   <div className="floating-stage aspect-[4/3] w-full bg-transparent mb-5">
                     <SafeImage
@@ -251,13 +251,20 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                         {relDesc}
                       </p>
                     </div>
-                    <span className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors self-start py-1">
+                    <a
+                      href={buildLocalizedPath(relHref, language)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(relHref);
+                      }}
+                      className="link-kinetic inline-flex items-center min-h-[44px] text-sm font-semibold text-[#ff7a80] group-hover:text-[#f5f2eb] transition-colors self-start py-1 after:absolute after:inset-0"
+                    >
                       <span>{language === 'fa' ? 'مشاهده جزئیات' : 'View Machine'}</span>
                       <span className="kinetic-arrow-box" aria-hidden="true">
                         <ArrowLeft className="kinetic-arrow kinetic-arrow--main rtl:rotate-0 ltr:rotate-180" />
                         <ArrowLeft className="kinetic-arrow kinetic-arrow--trail rtl:rotate-0 ltr:rotate-180" />
                       </span>
-                    </span>
+                    </a>
                   </div>
                 </article>
               );

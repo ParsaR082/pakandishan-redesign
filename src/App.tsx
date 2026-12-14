@@ -25,9 +25,12 @@ import {
 } from './components/intro/LogoIntro';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
 import { NeonCursorTrail } from './components/ui/NeonCursorTrail';
+import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
+import { QuickSearchModal } from './components/ui/QuickSearchModal';
 import { useLanguage } from './context/LanguageContext';
 import { useRouter } from './context/RouterContext';
 import { getBlogBySlug, getProductBySlug, pickLocale } from './data/pakandishanCatalog';
+import { PAGES_COPY } from './i18n/pagesCopy';
 
 // Lazy-load below-the-fold home sections & mobile menu
 const MobileMenu = lazy(() =>
@@ -104,6 +107,39 @@ const BlogPostPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
+);
+const RepresentativesPage = lazy(() =>
+  import('./pages/RepresentativesPage').then((m) => ({
+    default: m.RepresentativesPage,
+  }))
+);
+const EventsPage = lazy(() =>
+  import('./pages/EventsPage').then((m) => ({ default: m.EventsPage }))
+);
+const UnitsPage = lazy(() =>
+  import('./pages/UnitsPage').then((m) => ({ default: m.UnitsPage }))
+);
+const FounderPage = lazy(() =>
+  import('./pages/FounderPage').then((m) => ({ default: m.FounderPage }))
+);
+const UsedMachineryPage = lazy(() =>
+  import('./pages/UsedMachineryPage').then((m) => ({
+    default: m.UsedMachineryPage,
+  }))
+);
+const CareersPage = lazy(() =>
+  import('./pages/CareersPage').then((m) => ({ default: m.CareersPage }))
+);
+const CertificatesPage = lazy(() =>
+  import('./pages/CertificatesPage').then((m) => ({
+    default: m.CertificatesPage,
+  }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -127,7 +163,7 @@ function HomeBelowFoldContent({
       <ScrollSectionBackground
         imageSrc="/assets/pakandishan/section-bg-1.webp"
         mobileImageSrc="/assets/pakandishan/section-bg-1-mobile.webp"
-        overlayOpacity={0.34}
+        overlayOpacity={0.74}
       >
         <DashboardSection />
         <TechnologySection onNavigate={onNavigate} />
@@ -138,7 +174,7 @@ function HomeBelowFoldContent({
       <ScrollSectionBackground
         imageSrc="/assets/pakandishan/section-bg-2.webp"
         mobileImageSrc="/assets/pakandishan/section-bg-2-mobile.webp"
-        overlayOpacity={0.34}
+        overlayOpacity={0.74}
       >
         <AdvantagesSection onNavigate={onNavigate} />
         <ShowcaseSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
@@ -152,13 +188,14 @@ function HomeBelowFoldContent({
 
 export default function App() {
   const { direction, isRTL, language, t } = useLanguage();
-  const { pathname, navigate } = useRouter();
+  const { basePath: pathname, navigate } = useRouter();
   const reducedMotion = useReducedMotion();
   const lenisRef = useRef<Lenis | null>(null);
   const appRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<PersistentVideoHandle | null>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [belowFoldReady, setBelowFoldReady] = useState(false);
   const [showIntro, setShowIntro] = useState(() => {
     if (!INTRO_ENABLED || typeof window === 'undefined') return false;
@@ -181,7 +218,7 @@ export default function App() {
     if (pathname.startsWith('/services')) return 'services';
     if (pathname.startsWith('/blog')) return 'blog';
     if (pathname.startsWith('/contact')) return 'contact';
-    return 'home';
+    return '';
   }, [pathname]);
 
   // Keep document title synchronized with active route & language
@@ -215,6 +252,21 @@ export default function App() {
     } else if (pathname === '/contact') {
       document.title =
         language === 'fa' ? `دفاتر فروش و تماس با ما | ${brand}` : `Contact & Offices | ${brand}`;
+    } else {
+      const extra = (PAGES_COPY[language] ?? PAGES_COPY.fa).navExtra;
+      if (pathname === '/faq') document.title = `${extra.faq} | ${brand}`;
+      else if (pathname === '/representatives') document.title = `${extra.representatives} | ${brand}`;
+      else if (pathname === '/events') document.title = `${extra.events} | ${brand}`;
+      else if (pathname === '/units') document.title = `${extra.units} | ${brand}`;
+      else if (pathname === '/founder') document.title = `${extra.founder} | ${brand}`;
+      else if (pathname === '/used-machinery') document.title = `${extra.usedMachinery} | ${brand}`;
+      else if (pathname === '/careers') document.title = `${extra.careers} | ${brand}`;
+      else if (pathname === '/certificates')
+        document.title =
+          language === 'fa'
+            ? `گواهی‌ها و افتخارات | ${brand}`
+            : `Certificates & Awards | ${brand}`;
+      else document.title = `404 | ${brand}`;
     }
   }, [pathname, language, t]);
 
@@ -408,6 +460,10 @@ export default function App() {
     setBelowFoldReady(true);
   }, []);
 
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   const handleNavigate = useCallback(
     (href: string) => {
       // Route path navigation (starts with '/')
@@ -491,23 +547,51 @@ export default function App() {
     if (pathname === '/contact') {
       return <ContactPage />;
     }
+    if (pathname === '/faq') {
+      return <FaqPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/representatives') {
+      return <RepresentativesPage />;
+    }
+    if (pathname === '/events') {
+      return <EventsPage />;
+    }
+    if (pathname === '/units') {
+      return <UnitsPage />;
+    }
+    if (pathname === '/founder') {
+      return <FounderPage />;
+    }
+    if (pathname === '/used-machinery') {
+      return <UsedMachineryPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/careers') {
+      return <CareersPage />;
+    }
+    if (pathname === '/certificates') {
+      return <CertificatesPage onNavigate={handleNavigate} />;
+    }
 
-    // Default: Home page with live factory tour background + authentic Pakandishan sections
-    return (
-      <>
-        <VideoHeroSection
-          onNavigate={handleNavigate}
-          reducedMotion={reducedMotion}
-        />
-        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-          <HomeBelowFoldContent
+    if (pathname === '/') {
+      // Home page with live factory tour background + authentic Pakandishan sections
+      return (
+        <>
+          <VideoHeroSection
             onNavigate={handleNavigate}
             reducedMotion={reducedMotion}
-            onReady={handleBelowFoldReady}
           />
-        </Suspense>
-      </>
-    );
+          <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+            <HomeBelowFoldContent
+              onNavigate={handleNavigate}
+              reducedMotion={reducedMotion}
+              onReady={handleBelowFoldReady}
+            />
+          </Suspense>
+        </>
+      );
+    }
+
+    return <NotFoundPage onNavigate={handleNavigate} />;
   };
 
   return (
@@ -515,7 +599,7 @@ export default function App() {
       {showIntro && isHome && (
         <LogoIntro
           reducedMotion={reducedMotion}
-          onComplete={() => setShowIntro(false)}
+          onComplete={handleIntroComplete}
         />
       )}
       <ScrollProgressBar />
@@ -543,9 +627,18 @@ export default function App() {
           activeSection={activeNavId}
           onNavigate={handleNavigate}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onOpenSearch={() => setSearchOpen(true)}
           mobileMenuOpen={mobileMenuOpen}
           forceVisible={!isHome}
         />
+
+        <QuickSearchModal
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onNavigate={handleNavigate}
+        />
+
+        <FloatingWhatsApp />
 
         {mobileMenuOpen && (
           <Suspense fallback={null}>

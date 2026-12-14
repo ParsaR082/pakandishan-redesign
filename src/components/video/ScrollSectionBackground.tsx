@@ -15,7 +15,7 @@ interface ScrollSectionBackgroundProps {
 export function ScrollSectionBackground({
   imageSrc,
   mobileImageSrc,
-  overlayOpacity = 0.34,
+  overlayOpacity = 0.5,
   children,
 }: ScrollSectionBackgroundProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -134,8 +134,8 @@ export function ScrollSectionBackground({
             style={{ opacity: overlayOpacity }}
           />
           {/* Soft top/bottom seam blend */}
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#060606]/45 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060606]/45 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#090908] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#090908] to-transparent" />
         </div>
       </div>
 

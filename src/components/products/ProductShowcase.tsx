@@ -83,7 +83,7 @@ export function ProductShowcase({ onNavigate }: ProductShowcaseProps) {
                 <div className="flex-1 flex flex-col justify-between gap-5 px-1">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-2.5">
-                      <p className="text-sm font-medium text-[#f2545b]">
+                      <p className="text-sm font-medium text-[#ff7a80]">
                         {catTitle}
                       </p>
                       <span className="text-sm font-medium text-[#c2bbb0] tabular-nums">
@@ -106,7 +106,7 @@ export function ProductShowcase({ onNavigate }: ProductShowcaseProps) {
                         e.stopPropagation();
                         onNavigate(`/products/${product.slug}`);
                       }}
-                      className="link-kinetic text-sm font-semibold text-[#f2545b] group-hover:text-[#f5f2eb] transition-colors py-1"
+                      className="link-kinetic text-sm font-semibold text-[#ff7a80] group-hover:text-[#f5f2eb] transition-colors py-1"
                     >
                       <span>{t.products.viewSpecs}</span>
                       <span className="kinetic-arrow-box" aria-hidden="true">

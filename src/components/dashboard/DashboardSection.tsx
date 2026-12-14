@@ -43,11 +43,13 @@ export function DashboardSection() {
     >
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
         {/* Authentic Pakandishan Scale & Trust Metrics Strip with Animated Counters */}
-        <div className="reveal-stagger-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 mb-20 lg:mb-24">
-          {COMPANY_STATS.map((stat) => (
+        <div className="reveal-stagger-grid grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-4 sm:gap-5 mb-20 lg:mb-24">
+          {COMPANY_STATS.map((stat, idx) => (
             <div
               key={stat.id}
-              className="reveal-card surface-panel panel-kinetic rounded-lg px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-2 text-start"
+              className={`reveal-card surface-panel panel-kinetic rounded-lg px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-2 text-start ${
+                idx < 3 ? 'sm:col-span-2 lg:col-span-1' : 'sm:col-span-3 lg:col-span-1'
+              } ${idx === COMPANY_STATS.length - 1 ? 'col-span-2 sm:col-span-3 lg:col-span-1' : ''}`}
             >
               <AnimatedStatValue
                 rawValue={
@@ -93,7 +95,7 @@ export function DashboardSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedId(item.id)}
-                  className={`h-10 px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-4 rounded-md text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-[#e01b22] text-white font-semibold'
                       : 'text-[#c2bbb0] hover:bg-white/8 hover:text-[#f5f2eb]'
@@ -114,7 +116,7 @@ export function DashboardSection() {
               <span className="text-base font-semibold text-[#f5f2eb]">
                 {profile.machineLabel}
               </span>
-              <span className="text-sm text-[#f2545b] shrink-0">
+              <span className="text-sm text-[#ff7a80] shrink-0">
                 {t.dashboard.cadRenderLabel}
               </span>
             </div>
@@ -157,9 +159,21 @@ export function DashboardSection() {
                 maxValue={profile.maxTemperature}
                 unit="°C"
                 statusLabel={
-                  language === 'fa'
-                    ? `هدف ${formatNumber(profile.targetTemperature)}°C`
-                    : `Target ${formatNumber(profile.targetTemperature)}°C`
+                  language === 'fa' ? (
+                    <>
+                      هدف{' '}
+                      <span dir="ltr" className="inline-block tabular-nums">
+                        {formatNumber(profile.targetTemperature)}°C
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Target{' '}
+                      <span dir="ltr" className="inline-block tabular-nums">
+                        {formatNumber(profile.targetTemperature)}°C
+                      </span>
+                    </>
+                  )
                 }
                 subtitle={getTemperatureDeltaLabel(
                   profile.temperature,
@@ -190,7 +204,7 @@ export function DashboardSection() {
                     </p>
                     <p className="text-3xl font-bold text-[#f5f2eb] tabular-nums">
                       {formatNumber(profile.dailyEnergyKwh)}{' '}
-                      <span className="text-sm font-medium text-[#f2545b]">kWh</span>
+                      <span className="text-sm font-medium text-[#ff7a80]">kWh</span>
                     </p>
                   </div>
 
@@ -199,7 +213,7 @@ export function DashboardSection() {
                       <span className="text-[#c2bbb0]">
                         {language === 'fa' ? 'صرفه‌جویی سوخت' : 'Fuel Saving'}
                       </span>
-                      <span className="text-[#ff6b70] font-semibold tabular-nums">
+                      <span dir="ltr" className="inline-block text-[#ff7a80] font-semibold tabular-nums">
                         +{formatNumber(profile.energySavedPercent)}{t.common.percentLabel}
                       </span>
                     </div>

@@ -17,7 +17,7 @@ export function VideoHeroSection({
   onNavigate,
   reducedMotion,
 }: VideoHeroSectionProps) {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [heroState, setHeroState] = useState<HeroStageState>(
     reducedMotion ? 'entered' : 'pre'
@@ -83,10 +83,14 @@ export function VideoHeroSection({
         />
       </picture>
 
-      {/* Light black dimming & reading scrim over Hero background */}
+      {/* Directional reading scrim so Hero copy never collides with bright factory wall signage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,6,6,0.42)_0%,rgba(6,6,6,0.30)_52%,rgba(6,6,6,0.72)_100%)]"
+        className={`pointer-events-none absolute inset-0 ${
+          isRTL
+            ? 'bg-[linear-gradient(180deg,rgba(6,6,6,0.88)_0%,rgba(6,6,6,0.82)_55%,rgba(6,6,6,0.92)_100%)] lg:bg-[linear-gradient(270deg,rgba(6,6,6,0.96)_0%,rgba(6,6,6,0.88)_38%,rgba(6,6,6,0.58)_62%,rgba(6,6,6,0.28)_100%)]'
+            : 'bg-[linear-gradient(180deg,rgba(6,6,6,0.88)_0%,rgba(6,6,6,0.82)_55%,rgba(6,6,6,0.92)_100%)] lg:bg-[linear-gradient(90deg,rgba(6,6,6,0.96)_0%,rgba(6,6,6,0.88)_38%,rgba(6,6,6,0.58)_62%,rgba(6,6,6,0.28)_100%)]'
+        }`}
       />
 
       {/* Main Hero Content — Space-between desktop stage: copy pinned to start, transparent machine pinned to far end */}
@@ -95,7 +99,7 @@ export function VideoHeroSection({
           <div className="w-full lg:max-w-[520px] xl:max-w-[560px] shrink-0 bg-transparent border-0 p-0 text-start">
             <p
               style={heroDelay(0)}
-              className="hero-item text-xs sm:text-[13px] font-medium text-[#f2545b] tracking-wide mb-2.5 sm:mb-3 hero-text-shadow-sm"
+              className="hero-item text-xs sm:text-[13px] font-semibold text-[#ff7a80] tracking-wide mb-2.5 sm:mb-3 hero-text-shadow-sm"
             >
               {t.hero.kicker}
             </p>
@@ -154,14 +158,14 @@ export function VideoHeroSection({
                   <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#e01b22] shrink-0 sm:hidden" />
                   <span>{t.hero.featureTag1}</span>
                 </div>
-                <span aria-hidden="true" className="hidden sm:inline text-[#f2545b]/50">
+                <span aria-hidden="true" className="hidden sm:inline text-[#ff7a80]/50">
                   ·
                 </span>
                 <div className="inline-flex items-center gap-2">
                   <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#e01b22] shrink-0 sm:hidden" />
                   <span>{t.hero.featureTag2}</span>
                 </div>
-                <span aria-hidden="true" className="hidden sm:inline text-[#f2545b]/50">
+                <span aria-hidden="true" className="hidden sm:inline text-[#ff7a80]/50">
                   ·
                 </span>
                 <div className="inline-flex items-center gap-2">

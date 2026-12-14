@@ -12,8 +12,12 @@ import {
   Language,
   TRANSLATIONS,
   Translations,
+  isLocaleLoaded,
+  loadLocale,
 } from '../i18n/translations';
 import { toPersianDigits } from '../lib/dashboardLogic';
+import { useRouter } from './RouterContext';
+import { buildLocalizedPath } from '../lib/routes';
 
 export interface LanguageOption {
   code: Language;
@@ -29,6 +33,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   { code: 'ar', label: 'Arabic', nativeLabel: 'العربية', shortLabel: 'AR', dir: 'rtl' },
   { code: 'tr', label: 'Turkish', nativeLabel: 'Türkçe', shortLabel: 'TR', dir: 'ltr' },
   { code: 'ru', label: 'Russian', nativeLabel: 'Русский', shortLabel: 'RU', dir: 'ltr' },
+  { code: 'ku', label: 'Kurdish', nativeLabel: 'کوردی', shortLabel: 'KU', dir: 'rtl' },
 ];
 
 interface LanguageContextValue {
@@ -46,36 +51,68 @@ const STORAGE_KEY = 'pakandishan_language';
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'fa';
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-    if (
-      saved &&
-      (saved === 'fa' || saved === 'en' || saved === 'ar' || saved === 'tr' || saved === 'ru')
-    ) {
-      return saved;
-    }
-  } catch {
-    // Ignore storage errors in restricted contexts
-  }
-  return 'fa';
+function isValidLang(val: string | null | undefined): val is Language {
+  return val === 'fa' || val === 'en' || val === 'ar' || val === 'tr' || val === 'ru' || val === 'ku';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  const { urlLanguage, basePath, search, hash, navigate } = useRouter();
+  const [language, setLanguageState] = useState<Language>(() => {
+    if (urlLanguage) return urlLanguage;
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (isValidLang(saved)) return saved;
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    return 'fa';
+  });
 
-  const direction: Direction = language === 'fa' || language === 'ar' ? 'rtl' : 'ltr';
+  // Keep state synced with URL language prefix on direct navigation / popstate
+  useEffect(() => {
+    const resolved: Language = urlLanguage ?? 'fa';
+    if (urlLanguage && urlLanguage !== language) {
+      setLanguageState(resolved);
+    } else if (!urlLanguage && language !== 'fa') {
+      // Root URL without prefix represents Persian ('fa')
+      setLanguageState('fa');
+    }
+  }, [urlLanguage]);
+
+  const [localeVersion, setLocaleVersion] = useState(0);
+
+  useEffect(() => {
+    if (isLocaleLoaded(language)) return;
+    let cancelled = false;
+    loadLocale(language).then(() => {
+      if (!cancelled) {
+        setLocaleVersion((v) => v + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
+
+  const direction: Direction =
+    language === 'fa' || language === 'ar' || language === 'ku' ? 'rtl' : 'ltr';
   const isRTL = direction === 'rtl';
 
-  const setLanguage = useCallback((newLang: Language) => {
-    setLanguageState(newLang);
-    try {
-      localStorage.setItem(STORAGE_KEY, newLang);
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
+  const setLanguage = useCallback(
+    (newLang: Language) => {
+      setLanguageState(newLang);
+      try {
+        localStorage.setItem(STORAGE_KEY, newLang);
+      } catch {
+        // Ignore storage errors
+      }
+      const nextHref = buildLocalizedPath(`${basePath}${search}${hash}`, newLang);
+      navigate(nextHref, { preserveLanguage: false });
+    },
+    [basePath, search, hash, navigate]
+  );
 
   const toggleLanguage = useCallback(() => {
     const idx = SUPPORTED_LANGUAGES.findIndex((l) => l.code === language);
@@ -98,7 +135,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [language, direction]);
 
-  const t = useMemo(() => TRANSLATIONS[language] ?? TRANSLATIONS.fa, [language]);
+  const t = useMemo(() => TRANSLATIONS[language] ?? TRANSLATIONS.fa, [language, localeVersion]);
 
   const formatNumber = useCallback(
     (value: number | string): string => {
@@ -125,16 +162,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
   );
 }
 
 export function useLanguage(): LanguageContextValue {
-  const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
+  const ctx = useContext(LanguageContext);
+  if (!ctx) {
+    throw new Error('useLanguage must be used inside LanguageProvider');
   }
-  return context;
+  return ctx;
 }

@@ -1,3 +1,4 @@
+import { PlayCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import {
   CERTIFICATES_AND_AWARDS,
@@ -38,12 +39,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   ? 'واحد تحقیق و توسعه (R&D) پاک‌اندیشان به‌عنوان نخستین واحد تولیدی دارنده پروانه علامت استاندارد ملی و ثبت اختراع پهن‌کن اتوماتیک خمیر در سال ۱۳۹۰، توانسته است خطوط کامل نان لواش، تافتون، بربری، سنگک و ربات شاطر هوشمند را به بیش از ۵٬۰۰۰ نانوایی در داخل و بیش از ۳۰ کشور جهان عرضه کند.'
                   : 'Backed by a dedicated R&D division — the first in Iran to patent and certify an automatic dough sheeter under the National Standard mark (2011) — Pakandishan has delivered Lavash, Taftoon, Barbari, Sangak, and Robotic Shater systems to 5,000+ bakeries across Iran and 30+ countries worldwide.'}
               </p>
-              <div className="cta-enter flex flex-wrap gap-3 pt-2">
+              <div className="cta-enter flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
                 <KineticButton
                   variant="primary"
                   size="md"
                   showArrow
                   onClick={() => onNavigate('/products')}
+                  className="w-full sm:w-auto"
                 >
                   {language === 'fa' ? 'مشاهده محصولات کارخانه' : 'Explore Machinery'}
                 </KineticButton>
@@ -51,6 +53,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   variant="ghost"
                   size="md"
                   onClick={() => onNavigate('/export')}
+                  className="w-full sm:w-auto"
                 >
                   {language === 'fa' ? 'صادرات به +۳۰ کشور' : '30+ Export Markets'}
                 </KineticButton>
@@ -143,6 +146,53 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Official Factory Video & CEO Media Links */}
+          <div className="mt-14 pt-12 border-t border-white/10">
+            <h3 className="text-xl font-bold text-[#f5f2eb] mb-6">
+              {language === 'fa'
+                ? 'ویدیوها و مستندات خط تولید کارخانه'
+                : 'Factory Tour & Engineering Videos'}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <a
+                href="https://pakandishan.com/%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87-%D9%85%D8%A7/"
+                target="_blank"
+                rel="noreferrer"
+                className="surface-panel panel-kinetic rounded-lg p-6 flex items-center justify-between gap-4 group"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#ff7a80] mb-1">
+                    {language === 'fa' ? 'ویدیوی معرفی کارخانه' : 'Factory Tour Media'}
+                  </p>
+                  <p className="text-base font-semibold text-[#f5f2eb] group-hover:text-[#ff7a80] transition-colors">
+                    {language === 'fa'
+                      ? 'مشاهده ویدیوهای خطوط تولید در شهرک صنعتی شماره ۳'
+                      : 'Watch Production Line Videos (Industrial Park No. 3)'}
+                  </p>
+                </div>
+                <PlayCircle className="w-8 h-8 text-[#ff7a80] shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href="https://pakandishan.com/%D8%AD%D9%85%DB%8C%D8%AF-%D9%BE%D8%A7%D8%B4%D8%A7%DB%8C%DB%8C/"
+                target="_blank"
+                rel="noreferrer"
+                className="surface-panel panel-kinetic rounded-lg p-6 flex items-center justify-between gap-4 group"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#ff7a80] mb-1">
+                    {language === 'fa' ? 'گفتگو و مستند مدیریت' : 'Founder & Engineering Archive'}
+                  </p>
+                  <p className="text-base font-semibold text-[#f5f2eb] group-hover:text-[#ff7a80] transition-colors">
+                    {language === 'fa'
+                      ? 'آرشیو ویدیوهای مهندس حمید پاشایی و ثبت اختراع ملی'
+                      : 'Watch Founder Interviews & National Patent Videos'}
+                  </p>
+                </div>
+                <PlayCircle className="w-8 h-8 text-[#ff7a80] shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -36,6 +36,24 @@ export default defineConfig(() => {
     build: {
       target: 'es2020',
       cssMinify: true,
+      rolldownOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/gsap')) {
+              return 'vendor-gsap';
+            }
+            if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-') || id.includes('node_modules/victory-vendor')) {
+              return 'vendor-recharts';
+            }
+            if (id.includes('src/data/catalogTranslations')) {
+              return 'catalog-translations';
+            }
+          },
+        },
+      },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

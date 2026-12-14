@@ -15,7 +15,7 @@ const MOBILE_BG_URL = "/assets/pakandishan/factory-bg-mobile.webp";
 
 // Hero has a light black veil so the factory facade shines through; below Hero & sub-pages use a normal darker veil for crisp typography.
 const HERO_VEIL_OPACITY = "0.42";
-const POST_HERO_VEIL_OPACITY = "0.88";
+const POST_HERO_VEIL_OPACITY = "0.86";
 
 export const PersistentVideoBackground = forwardRef<PersistentVideoHandle>(
   function PersistentVideoBackground(_, ref) {
@@ -61,7 +61,7 @@ export const PersistentVideoBackground = forwardRef<PersistentVideoHandle>(
         {/* Dynamic black dimming veil: subtle in Hero, normal dark below Hero and on sub-pages */}
         <div
           ref={veilRef}
-          className="pointer-events-none absolute inset-0 bg-[#060606]/78 transition-opacity duration-500"
+          className="pointer-events-none absolute inset-0 bg-[#060606] transition-opacity duration-500"
           style={{ opacity: HERO_VEIL_OPACITY }}
         />
       </div>

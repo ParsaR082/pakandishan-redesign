@@ -1,8 +1,10 @@
 import React from 'react';
-import { getBrandInfo, getNavItems } from '../../data/navigation';
+import { Instagram, Linkedin, MessageCircle } from 'lucide-react';
+import { getBrandInfo, getFooterCompanyLinks, getNavItems } from '../../data/navigation';
 import { CATALOG_CATEGORIES, pickLocale } from '../../data/pakandishanCatalog';
 import { BrandMark } from '../ui/BrandMark';
 import { useLanguage } from '../../context/LanguageContext';
+import { buildLocalizedPath } from '../../lib/routes';
 
 interface FooterProps {
   onNavigate: (href: string) => void;
@@ -12,6 +14,7 @@ export function Footer({ onNavigate }: FooterProps) {
   const { language, t } = useLanguage();
   const brandInfo = getBrandInfo(language);
   const navItems = getNavItems(language);
+  const companyLinks = getFooterCompanyLinks(language);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -24,11 +27,11 @@ export function Footer({ onNavigate }: FooterProps) {
       className="bg-[#090908]/52 border-t border-white/10 pt-20 pb-12"
     >
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16">
           {/* Brand Summary */}
-          <div className="lg:col-span-4 space-y-5 text-start">
+          <div className="lg:col-span-3 space-y-5 text-start">
             <a
-              href="/"
+              href={buildLocalizedPath('/', language)}
               onClick={(e) => handleLinkClick(e, '/')}
               aria-label={brandInfo.name}
               className="inline-flex items-center group"
@@ -41,6 +44,35 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="text-sm sm:text-[15px] text-[#c2bbb0] leading-[1.85] max-w-sm">
               {t.footer.tagline}
             </p>
+            <div className="flex items-center gap-2.5 pt-1">
+              <a
+                href="https://www.instagram.com/pakandishan.co?igsh=dnZtZm16MGFqam9h"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#ff7a80] hover:border-[#e01b22]/50 transition-colors"
+              >
+                <Instagram className="w-5 h-5" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/pakandishan/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#ff7a80] hover:border-[#e01b22]/50 transition-colors"
+              >
+                <Linkedin className="w-5 h-5" aria-hidden="true" />
+              </a>
+              <a
+                href="https://api.whatsapp.com/send?phone=989960786617"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-md border border-white/15 bg-[#141311] text-[#c2bbb0] hover:text-[#34d399] hover:border-[#128c4b]/60 transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* Navigation Links */}
@@ -48,13 +80,43 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="text-sm font-semibold text-[#f5f2eb] mb-5">
               {t.footer.quickLinks}
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {navItems.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={item.href}
+                    href={buildLocalizedPath(item.href, language)}
                     onClick={(e) => handleLinkClick(e, item.href)}
-                    className="link-kinetic text-[#c2bbb0] hover:text-[#ff6b70] transition-colors"
+                    className="link-kinetic inline-flex items-center min-h-[36px] text-[#c2bbb0] hover:text-[#ff7a80] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company & Extra Pages */}
+          <div className="lg:col-span-2 text-start">
+            <h3 className="text-sm font-semibold text-[#f5f2eb] mb-5">
+              {language === 'fa'
+                ? 'پورتال شرکت'
+                : language === 'ku'
+                ? 'پۆرتاڵی کۆمپانیا'
+                : language === 'ar'
+                ? 'بوابة الشركة'
+                : language === 'tr'
+                ? 'Kurumsal'
+                : language === 'ru'
+                ? 'О компании'
+                : 'Company Portal'}
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {companyLinks.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={buildLocalizedPath(item.href, language)}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                    className="link-kinetic inline-flex items-center min-h-[36px] text-[#c2bbb0] hover:text-[#ff7a80] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -68,13 +130,13 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="text-sm font-semibold text-[#f5f2eb] mb-5">
               {t.footer.categories}
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {CATALOG_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <a
-                    href={`/products?category=${cat.id}`}
+                    href={buildLocalizedPath(`/products?category=${cat.id}`, language)}
                     onClick={(e) => handleLinkClick(e, `/products?category=${cat.id}`)}
-                    className="link-kinetic text-[#c2bbb0] hover:text-[#ff6b70] transition-colors"
+                    className="link-kinetic inline-flex items-center min-h-[36px] text-[#c2bbb0] hover:text-[#ff7a80] transition-colors"
                   >
                     {pickLocale(cat.title, language)}
                   </a>
@@ -84,7 +146,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Official Contact Details */}
-          <div className="lg:col-span-3 text-start">
+          <div className="lg:col-span-2 text-start">
             <h3 className="text-sm font-semibold text-[#f5f2eb] mb-5">
               {t.nav.contact}
             </h3>
@@ -96,7 +158,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={brandInfo.phoneHref}
                   dir="ltr"
-                  className="inline-block text-[#ff6b70] hover:text-[#f5f2eb] font-medium transition-colors"
+                  className="inline-flex items-center min-h-[44px] text-[#ff7a80] hover:text-[#f5f2eb] font-medium transition-colors"
                 >
                   {brandInfo.phonePlaceholder}
                 </a>
@@ -107,7 +169,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={`https://${brandInfo.website}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#f2545b] hover:text-[#ff6b70] underline-offset-4 hover:underline transition-colors"
+                  className="text-[#ff7a80] hover:text-[#ff6b70] underline-offset-4 hover:underline transition-colors"
                 >
                   {brandInfo.website}
                 </a>

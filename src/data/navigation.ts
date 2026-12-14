@@ -1,5 +1,6 @@
 import { Language, TRANSLATIONS } from '../i18n/translations';
-import { OFFICIAL_CONTACT, pickLocale } from './pakandishanCatalog';
+import { PAGES_COPY } from '../i18n/pagesCopy';
+import { OFFICIAL_CONTACT } from './pakandishanCatalog';
 
 export interface NavItem {
   id: string;
@@ -7,40 +8,46 @@ export interface NavItem {
   href: string;
 }
 
-const ROUTE_LABELS = {
-  export: {
-    fa: 'صادرات',
-    en: 'Exports',
-    ar: 'التصدير',
-    tr: 'İhracat',
-    ru: 'Экспорт',
-  },
-  services: {
-    fa: 'خدمات پس از فروش',
-    en: 'After-Sales',
-    ar: 'خدمات ما بعد البيع',
-    tr: 'Satış Sonrası',
-    ru: 'Сервис',
-  },
-  blog: {
-    fa: 'بلاگ',
-    en: 'Blog',
-    ar: 'المدونة',
-    tr: 'Blog',
-    ru: 'Блог',
-  },
-} as const;
-
 export function getNavItems(lang: Language = 'fa'): NavItem[] {
   const t = (TRANSLATIONS[lang] ?? TRANSLATIONS.fa).nav;
+  const extra = (PAGES_COPY[lang] ?? PAGES_COPY.fa).navExtra;
   return [
     { id: 'home', label: t.home, href: '/' },
     { id: 'products', label: t.products, href: '/products' },
     { id: 'about', label: t.about, href: '/about' },
-    { id: 'export', label: pickLocale(ROUTE_LABELS.export, lang), href: '/export' },
-    { id: 'services', label: pickLocale(ROUTE_LABELS.services, lang), href: '/services' },
-    { id: 'blog', label: pickLocale(ROUTE_LABELS.blog, lang), href: '/blog' },
+    { id: 'export', label: extra.export, href: '/export' },
+    { id: 'services', label: extra.services, href: '/services' },
+    { id: 'blog', label: extra.blog, href: '/blog' },
     { id: 'contact', label: t.contact, href: '/contact' },
+  ];
+}
+
+export function getFooterCompanyLinks(lang: Language = 'fa'): NavItem[] {
+  const extra = (PAGES_COPY[lang] ?? PAGES_COPY.fa).navExtra;
+  return [
+    { id: 'faq', label: extra.faq, href: '/faq' },
+    { id: 'representatives', label: extra.representatives, href: '/representatives' },
+    { id: 'events', label: extra.events, href: '/events' },
+    { id: 'units', label: extra.units, href: '/units' },
+    { id: 'founder', label: extra.founder, href: '/founder' },
+    {
+      id: 'certificates',
+      label:
+        lang === 'fa'
+          ? 'گواهی‌ها و افتخارات'
+          : lang === 'ar'
+          ? 'الشهادات والجوائز'
+          : lang === 'ku'
+          ? 'بڕوانامەکان'
+          : lang === 'tr'
+          ? 'Sertifikalar'
+          : lang === 'ru'
+          ? 'Сертификаты'
+          : 'Certificates',
+      href: '/certificates',
+    },
+    { id: 'used-machinery', label: extra.usedMachinery, href: '/used-machinery' },
+    { id: 'careers', label: extra.careers, href: '/careers' },
   ];
 }
 

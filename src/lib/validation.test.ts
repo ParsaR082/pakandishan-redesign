@@ -1,10 +1,15 @@
-import test from 'node:test';
+import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
+import { loadLocale } from '../i18n/translations';
 import {
   normalizeDigits,
   isValidIranianPhone,
   validateContactForm,
 } from './validation';
+
+before(async () => {
+  await Promise.all(['fa', 'en', 'ar', 'tr', 'ru'].map((l) => loadLocale(l as 'fa' | 'en' | 'ar' | 'tr' | 'ru')));
+});
 
 test('normalizeDigits converts Persian and Arabic numerals to ASCII', () => {
   assert.equal(normalizeDigits('۰۹۱۲-۳۴۵-۶۷۸۹'), '0912-345-6789');

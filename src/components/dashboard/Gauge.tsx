@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { ReactNode, useId } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { computeGaugeArc } from '../../lib/dashboardLogic';
 
@@ -8,7 +8,7 @@ interface GaugeProps {
   maxValue: number;
   unit: string;
   subtitle: string;
-  statusLabel: string;
+  statusLabel: ReactNode;
 }
 
 export function Gauge({
@@ -37,7 +37,7 @@ export function Gauge({
     <div className="surface-panel rounded-lg p-6 flex flex-col justify-between gap-5 text-start">
       <div className="space-y-1">
         <h3 className="text-base font-semibold text-[#f5f2eb] leading-snug">{title}</h3>
-        <p className="text-sm text-[#f2545b] font-medium">
+        <p className="text-sm text-[#ff7a80] font-medium">
           {statusLabel}
         </p>
       </div>
@@ -86,11 +86,11 @@ export function Gauge({
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pt-1">
-          <div className="flex items-baseline gap-1 tabular-nums">
+          <div dir="ltr" className="flex items-baseline gap-1 tabular-nums">
             <span className="text-3xl font-bold text-[#f5f2eb]">
               {formatNumber(value)}
             </span>
-            <span className="text-sm font-medium text-[#f2545b]">{unit}</span>
+            <span className="text-sm font-medium text-[#ff7a80]">{unit}</span>
           </div>
           <span className="text-xs text-[#c2bbb0] mt-1">
             {t.dashboard.gaugeMaxPrefix} {formatNumber(maxValue)}

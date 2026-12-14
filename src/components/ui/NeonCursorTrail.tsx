@@ -86,23 +86,25 @@ export function NeonCursorTrail({ reducedMotion }: NeonCursorTrailProps) {
         const mx2 = (curr.x + next.x) * 0.5;
         const my2 = (curr.y + next.y) * 0.5;
 
-        // Outer neon crimson glow (#e01b22)
-        ctx.save();
+        // Outer neon crimson glow (#e01b22) without expensive per-segment shadowBlur
         ctx.beginPath();
         ctx.moveTo(mx1, my1);
         ctx.quadraticCurveTo(curr.x, curr.y, mx2, my2);
-        ctx.strokeStyle = `rgba(224, 27, 34, ${(strength * 0.68).toFixed(3)})`;
-        ctx.lineWidth = 1.4 + strength * 4.2;
-        ctx.shadowColor = 'rgba(224, 27, 34, 0.9)';
-        ctx.shadowBlur = 14;
+        ctx.strokeStyle = `rgba(224, 27, 34, ${(strength * 0.24).toFixed(3)})`;
+        ctx.lineWidth = 4.5 + strength * 6.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(mx1, my1);
+        ctx.quadraticCurveTo(curr.x, curr.y, mx2, my2);
+        ctx.strokeStyle = `rgba(224, 27, 34, ${(strength * 0.65).toFixed(3)})`;
+        ctx.lineWidth = 1.4 + strength * 3.8;
         ctx.stroke();
 
         // Inner bright filament (#ff5c62)
-        ctx.shadowBlur = 0;
         ctx.strokeStyle = `rgba(255, 92, 98, ${(strength * 0.92).toFixed(3)})`;
         ctx.lineWidth = 0.7 + strength * 1.6;
         ctx.stroke();
-        ctx.restore();
       }
 
       rafId = window.requestAnimationFrame(draw);

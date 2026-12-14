@@ -1,4 +1,4 @@
-export type Language = 'fa' | 'en' | 'ar' | 'tr' | 'ru';
+export type Language = 'fa' | 'en' | 'ar' | 'tr' | 'ru' | 'ku';
 export type Direction = 'rtl' | 'ltr';
 
 export interface Translations {
