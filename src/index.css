@@ -159,11 +159,11 @@
 
 /* Translucent tonal section bands so the persistent final hero video frame stays subtly visible underneath */
 .section-base {
-  background-color: rgba(9, 9, 8, 0.56);
+  background-color: rgba(9, 9, 8, 0.26);
 }
 
 .section-alt {
-  background-color: rgba(14, 13, 11, 0.68);
+  background-color: rgba(14, 13, 11, 0.38);
 }
 
 /* Crisp GPU-only route entrance choreography (opacity-only so above-the-fold H1 never clips on mobile) */

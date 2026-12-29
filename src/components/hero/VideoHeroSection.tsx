@@ -83,13 +83,13 @@ export function VideoHeroSection({
         />
       </picture>
 
-      {/* Directional reading scrim so Hero copy never collides with bright factory wall signage */}
+      {/* Directional reading scrim so Hero copy stays legible while factory background shines through */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${
           isRTL
-            ? 'bg-[linear-gradient(180deg,rgba(6,6,6,0.88)_0%,rgba(6,6,6,0.82)_55%,rgba(6,6,6,0.92)_100%)] lg:bg-[linear-gradient(270deg,rgba(6,6,6,0.96)_0%,rgba(6,6,6,0.88)_38%,rgba(6,6,6,0.58)_62%,rgba(6,6,6,0.28)_100%)]'
-            : 'bg-[linear-gradient(180deg,rgba(6,6,6,0.88)_0%,rgba(6,6,6,0.82)_55%,rgba(6,6,6,0.92)_100%)] lg:bg-[linear-gradient(90deg,rgba(6,6,6,0.96)_0%,rgba(6,6,6,0.88)_38%,rgba(6,6,6,0.58)_62%,rgba(6,6,6,0.28)_100%)]'
+            ? 'bg-[linear-gradient(180deg,rgba(6,6,6,0.62)_0%,rgba(6,6,6,0.50)_55%,rgba(6,6,6,0.76)_100%)] lg:bg-[linear-gradient(270deg,rgba(6,6,6,0.78)_0%,rgba(6,6,6,0.62)_38%,rgba(6,6,6,0.34)_62%,rgba(6,6,6,0.14)_100%)]'
+            : 'bg-[linear-gradient(180deg,rgba(6,6,6,0.62)_0%,rgba(6,6,6,0.50)_55%,rgba(6,6,6,0.76)_100%)] lg:bg-[linear-gradient(90deg,rgba(6,6,6,0.78)_0%,rgba(6,6,6,0.62)_38%,rgba(6,6,6,0.34)_62%,rgba(6,6,6,0.14)_100%)]'
         }`}
       />
 

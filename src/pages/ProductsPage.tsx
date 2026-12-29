@@ -1,14 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useRouter } from '../context/RouterContext';
 import {
   CATALOG_CATEGORIES,
-  CatalogCategoryId,
-  getProductsByCategory,
   PAKANDISHAN_PRODUCTS,
   pickLocale,
 } from '../data/pakandishanCatalog';
+import {
+  ApiCategory,
+  ApiProductSummary,
+  fetchCategories,
+  fetchProducts,
+  isBackendApiEnabled,
+} from '../services/api';
 import { SafeImage } from '../components/ui/SafeImage';
 import { buildLocalizedPath } from '../lib/routes';
 
@@ -20,57 +25,88 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
   const { language, formatNumber } = useLanguage();
   const { query } = useRouter();
   const [searchTerm, setSearchTerm] = useState('');
+  const apiEnabled = isBackendApiEnabled();
 
-  const activeCategory = useMemo<CatalogCategoryId | 'all'>(() => {
-    const raw = query.get('category');
-    if (
-      raw === 'lavash' ||
-      raw === 'tafton' ||
-      raw === 'barbari' ||
-      raw === 'sangak' ||
-      raw === 'sheeters' ||
-      raw === 'robotics'
-    ) {
-      return raw;
+  const [apiCategories, setApiCategories] = useState<ApiCategory[] | null>(null);
+  const [apiProducts, setApiProducts] = useState<ApiProductSummary[] | null>(null);
+  const [loading, setLoading] = useState(apiEnabled);
+  const [error, setError] = useState('');
+
+  const activeCategory = query.get('category') || 'all';
+
+  useEffect(() => {
+    if (!apiEnabled) return;
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+    Promise.all([fetchCategories(language), fetchProducts(language)])
+      .then(([cats, prods]) => {
+        if (cancelled) return;
+        setApiCategories(cats.filter((c) => c.product_count > 0));
+        setApiProducts(prods.items);
+      })
+      .catch(() => {
+        if (!cancelled) setError('API load error');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [apiEnabled, language]);
+
+  const categoriesList = useMemo(() => {
+    if (apiEnabled && apiCategories) {
+      return apiCategories.map((c) => ({
+        slug: c.slug,
+        title: c.title,
+        count: c.product_count,
+      }));
     }
-    return 'all';
-  }, [query]);
+    return CATALOG_CATEGORIES.map((c) => ({
+      slug: c.id,
+      title: pickLocale(c.title, language),
+      count: PAKANDISHAN_PRODUCTS.filter((p) =>
+        c.id === 'robotics'
+          ? p.category === 'robotics' || p.category === 'accessories'
+          : p.category === c.id
+      ).length,
+    }));
+  }, [apiEnabled, apiCategories, language]);
+
+  const allProducts = useMemo<ApiProductSummary[]>(() => {
+    if (apiEnabled && apiProducts) return apiProducts;
+    return PAKANDISHAN_PRODUCTS.map((p) => ({
+      slug: p.slug,
+      category: p.category,
+      featured: Boolean(p.featured),
+      is_used: false,
+      image_url: p.image,
+      name: pickLocale(p.name, language),
+      tagline: pickLocale(p.tagline, language),
+      short_description: pickLocale(p.shortDescription, language),
+    }));
+  }, [apiEnabled, apiProducts, language]);
 
   const filteredProducts = useMemo(() => {
-    const base = getProductsByCategory(activeCategory);
+    let base = allProducts;
+    if (activeCategory !== 'all') {
+      base = base.filter((p) => p.category === activeCategory);
+    }
     const q = searchTerm.trim().toLowerCase();
     if (!q) return base;
-    return base.filter((p) => {
-      const hay = [
-        p.name.fa,
-        p.name.en,
-        p.tagline.fa,
-        p.tagline.en,
-        p.shortDescription.fa,
-        p.shortDescription.en,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [activeCategory, searchTerm]);
+    return base.filter((p) =>
+      `${p.name} ${p.tagline} ${p.short_description}`.toLowerCase().includes(q)
+    );
+  }, [allProducts, activeCategory, searchTerm]);
 
-  const handleSelectCategory = (cat: CatalogCategoryId | 'all') => {
-    if (cat === 'all') {
-      onNavigate('/products');
-    } else {
-      onNavigate(`/products?category=${cat}`);
-    }
-  };
+  const getCategoryTitle = (catSlug: string) =>
+    categoriesList.find((c) => c.slug === catSlug)?.title || catSlug;
 
-  const getCategoryTitle = (catId: string) => {
-    const found = CATALOG_CATEGORIES.find((c) => c.id === catId);
-    if (found) return pickLocale(found.title, language);
-    if (catId === 'accessories') {
-      const robotics = CATALOG_CATEGORIES.find((c) => c.id === 'robotics');
-      return robotics ? pickLocale(robotics.title, language) : catId;
-    }
-    return catId;
+  const handleSelectCategory = (cat: string) => {
+    if (cat === 'all') onNavigate('/products');
+    else onNavigate(`/products?category=${encodeURIComponent(cat)}`);
   };
 
   return (
@@ -87,12 +123,11 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               </h1>
               <p className="subtitle-enter text-[15px] sm:text-base text-[#c2bbb0] leading-[1.85] max-w-[58ch]">
                 {language === 'fa'
-                  ? `مجموعه ${formatNumber(PAKANDISHAN_PRODUCTS.length)} دستگاه و خط کامل نان لواش، تافتون، بربری، سنگک، پهن‌کن‌های شاطریار و تجهیزات رباتیک ساخت کارخانه ارومیه.`
-                  : `Explore all ${PAKANDISHAN_PRODUCTS.length} Lavash, Taftoon, Barbari, and Sangak lines, patented Shateryar sheeters, and robotic bakery systems manufactured in Urmia.`}
+                  ? `مجموعه ${formatNumber(allProducts.length)} دستگاه و خط کامل نان لواش، تافتون، بربری، سنگک، پهن‌کن‌های شاطریار و تجهیزات رباتیک ساخت کارخانه ارومیه.`
+                  : `Explore all ${allProducts.length} real bakery lines, ovens, sheeters, and robotic systems from Pakandishan.`}
               </p>
             </div>
 
-            {/* Instant Search Box */}
             <div className="relative w-full lg:w-80 shrink-0">
               <Search
                 className="w-4 h-4 text-[#c2bbb0] absolute top-1/2 -translate-y-1/2 rtl:right-3.5 ltr:left-3.5 pointer-events-none"
@@ -104,8 +139,8 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={
                   language === 'fa'
-                    ? 'جستجوی دستگاه (مثلاً لواش، شاطریار...)'
-                    : 'Search machines (Lavash, Shateryar...)'
+                    ? 'جستجوی دستگاه (مثلاً لواش، تنور...)'
+                    : 'Search machines...'
                 }
                 aria-label={language === 'fa' ? 'جستجوی محصول' : 'Search products'}
                 className="w-full h-12 rtl:pr-10 rtl:pl-9 ltr:pl-10 ltr:pr-9 rounded-md bg-[#141311] border border-white/15 text-sm text-[#f5f2eb] placeholder:text-[#c2bbb0]/65 hover:border-white/30 focus:border-[#e01b22]"
@@ -123,7 +158,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             </div>
           </div>
 
-          {/* Category Filter Tabs — horizontally scrollable on mobile with hidden scrollbar */}
+          {/* Category Filter Tabs */}
           <div
             role="tablist"
             aria-label={language === 'fa' ? 'فیلتر دسته‌بندی محصولات' : 'Product categories'}
@@ -141,29 +176,28 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               }`}
             >
               {language === 'fa'
-                ? `همه محصولات (${formatNumber(PAKANDISHAN_PRODUCTS.length)})`
-                : `All Machines (${PAKANDISHAN_PRODUCTS.length})`}
+                ? `همه محصولات (${formatNumber(allProducts.length)})`
+                : `All Machines (${allProducts.length})`}
             </button>
 
-            {CATALOG_CATEGORIES.map((cat) => {
-              const isSelected = activeCategory === cat.id;
-              const count = getProductsByCategory(cat.id).length;
+            {categoriesList.map((cat) => {
+              const isSelected = activeCategory === cat.slug;
               return (
                 <button
-                  key={cat.id}
+                  key={cat.slug}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => handleSelectCategory(cat.id)}
+                  onClick={() => handleSelectCategory(cat.slug)}
                   className={`min-h-[44px] px-4 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                     isSelected
                       ? 'bg-[#e01b22] border-[#e01b22] text-white font-semibold'
                       : 'bg-[#141311] border-white/12 text-[#c2bbb0] hover:text-[#f5f2eb] hover:border-[#e01b22]/50'
                   }`}
                 >
-                  {pickLocale(cat.title, language)}{' '}
+                  {cat.title}{' '}
                   <span className="opacity-75 tabular-nums">
-                    ({language === 'fa' ? formatNumber(count) : count})
+                    ({language === 'fa' ? formatNumber(cat.count) : cat.count})
                   </span>
                 </button>
               );
@@ -172,20 +206,23 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
         </div>
       </section>
 
-      {/* Product Grid Band */}
+      {/* Catalog Grid */}
       <section className="section-alt py-16 sm:py-24">
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
-          {filteredProducts.length === 0 ? (
-            <div className="surface-panel rounded-lg p-12 text-start space-y-4">
-              <h2 className="text-xl font-semibold text-[#f5f2eb]">
-                {language === 'fa'
-                  ? 'محصولی با این عبارت پیدا نشد'
-                  : 'No matching machines found'}
-              </h2>
-              <p className="text-sm text-[#c2bbb0]">
-                {language === 'fa'
-                  ? 'عبارت جستجو را تغییر دهید یا فیلتر دسته‌بندی را روی «همه محصولات» قرار دهید.'
-                  : 'Try adjusting your search query or switching back to All Machines.'}
+          {loading ? (
+            <div className="surface-panel rounded-lg p-12 text-center text-[#c2bbb0]">
+              {language === 'fa' ? 'در حال دریافت اطلاعات واقعی از سرور محلی...' : 'Loading live catalog...'}
+            </div>
+          ) : error ? (
+            <div className="surface-panel rounded-lg p-12 text-center text-[#ff7a80]">
+              {language === 'fa'
+                ? 'اتصال به سرور لوکال بک‌اند برقرار نشد.'
+                : 'Could not connect to local backend API.'}
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            <div className="surface-panel rounded-lg p-12 text-center">
+              <p className="text-lg font-semibold text-[#f5f2eb] mb-2">
+                {language === 'fa' ? 'دستگاهی با این فیلتر یافت نشد' : 'No matching machines found'}
               </p>
               <button
                 type="button"
@@ -193,7 +230,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   setSearchTerm('');
                   handleSelectCategory('all');
                 }}
-                className="h-11 px-5 rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
+                className="min-h-[44px] px-6 rounded-md bg-[#e01b22] text-white text-sm font-semibold hover:bg-[#ef3b42] transition-colors cursor-pointer"
               >
                 {language === 'fa' ? 'نمایش همه محصولات' : 'Show All Machines'}
               </button>
@@ -201,11 +238,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-8 sm:gap-y-12">
               {filteredProducts.map((product) => {
-                const name = pickLocale(product.name, language);
-                const desc = pickLocale(product.shortDescription, language);
-                const catTitle = getCategoryTitle(product.category);
                 const href = `/products/${product.slug}`;
-
                 return (
                   <article
                     key={product.slug}
@@ -213,9 +246,9 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   >
                     <div className="floating-stage aspect-[4/3] w-full bg-transparent mb-4 sm:mb-5">
                       <SafeImage
-                        src={product.image}
-                        alt={name}
-                        fallbackTitle={name}
+                        src={product.image_url}
+                        alt={product.name}
+                        fallbackTitle={product.name}
                         width={800}
                         height={600}
                         className="floating-machine-img w-full h-full object-contain"
@@ -225,13 +258,13 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     <div className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 px-1">
                       <div>
                         <p className="text-xs sm:text-sm font-medium text-[#ff7a80] mb-1.5 sm:mb-2 truncate">
-                          {catTitle}
+                          {getCategoryTitle(product.category)}
                         </p>
                         <h2 className="text-sm sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ff6b70] transition-colors">
-                          {name}
+                          {product.name}
                         </h2>
                         <p className="text-sm text-[#c2bbb0] leading-[1.75] line-clamp-3">
-                          {desc}
+                          {product.short_description}
                         </p>
                       </div>
 

@@ -10,3 +10,8 @@ backend/.venv/
 backend/.pytest_cache/
 backend/db.sqlite3
 **/__pycache__/
+backups/
+*.sql
+*.sql.gz
+*.xml
+!public/sitemap.xml

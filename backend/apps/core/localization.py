@@ -1,7 +1,7 @@
 import re
 from typing import Any
 
-SUPPORTED_LOCALES = ("fa", "en", "ar", "tr", "ru")
+SUPPORTED_LOCALES = ("fa", "en", "ar", "tr", "ru", "ku")
 
 DIGIT_TRANSLATION = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
@@ -22,7 +22,13 @@ def pick_locale(data: dict[str, Any] | None, locale: str) -> str:
         return str(val)
     if lang in ("ar", "tr", "ru") and data.get("en"):
         return str(data["en"])
-    return str(data.get("fa") or data.get("en") or "")
+    if lang == "ku" and data.get("fa"):
+        return str(data["fa"])
+    return str(
+        data.get("fa")
+        or data.get("en")
+        or next((v for v in data.values() if v), "")
+    )
 
 
 def pick_list(data: dict[str, Any] | None, locale: str) -> list[str]:

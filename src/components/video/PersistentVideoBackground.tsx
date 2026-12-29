@@ -14,8 +14,8 @@ const DESKTOP_BG_URL = "/assets/pakandishan/factory-bg-desktop.webp";
 const MOBILE_BG_URL = "/assets/pakandishan/factory-bg-mobile.webp";
 
 // Hero has a light black veil so the factory facade shines through; below Hero & sub-pages use a normal darker veil for crisp typography.
-const HERO_VEIL_OPACITY = "0.42";
-const POST_HERO_VEIL_OPACITY = "0.86";
+const HERO_VEIL_OPACITY = "0.30";
+const POST_HERO_VEIL_OPACITY = "0.56";
 
 export const PersistentVideoBackground = forwardRef<PersistentVideoHandle>(
   function PersistentVideoBackground(_, ref) {

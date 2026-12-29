@@ -163,7 +163,7 @@ function HomeBelowFoldContent({
       <ScrollSectionBackground
         imageSrc="/assets/pakandishan/section-bg-1.webp"
         mobileImageSrc="/assets/pakandishan/section-bg-1-mobile.webp"
-        overlayOpacity={0.74}
+        overlayOpacity={0.48}
       >
         <DashboardSection />
         <TechnologySection onNavigate={onNavigate} />
@@ -174,7 +174,7 @@ function HomeBelowFoldContent({
       <ScrollSectionBackground
         imageSrc="/assets/pakandishan/section-bg-2.webp"
         mobileImageSrc="/assets/pakandishan/section-bg-2-mobile.webp"
-        overlayOpacity={0.74}
+        overlayOpacity={0.48}
       >
         <AdvantagesSection onNavigate={onNavigate} />
         <ShowcaseSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
