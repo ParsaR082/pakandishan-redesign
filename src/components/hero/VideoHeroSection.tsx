@@ -83,13 +83,13 @@ export function VideoHeroSection({
         />
       </picture>
 
-      {/* Directional reading scrim so Hero copy stays legible while factory background shines through */}
+      {/* Directional faded scrim: on mobile, soft dark band behind centered copy keeping top/bottom photo visible; on desktop, mirrored LTR/RTL fade */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${
           isRTL
-            ? 'bg-[linear-gradient(180deg,rgba(6,6,6,0.62)_0%,rgba(6,6,6,0.50)_55%,rgba(6,6,6,0.76)_100%)] lg:bg-[linear-gradient(270deg,rgba(6,6,6,0.78)_0%,rgba(6,6,6,0.62)_38%,rgba(6,6,6,0.34)_62%,rgba(6,6,6,0.14)_100%)]'
-            : 'bg-[linear-gradient(180deg,rgba(6,6,6,0.62)_0%,rgba(6,6,6,0.50)_55%,rgba(6,6,6,0.76)_100%)] lg:bg-[linear-gradient(90deg,rgba(6,6,6,0.78)_0%,rgba(6,6,6,0.62)_38%,rgba(6,6,6,0.34)_62%,rgba(6,6,6,0.14)_100%)]'
+            ? 'bg-[linear-gradient(180deg,rgba(6,6,6,0.52)_0%,rgba(6,6,6,0.84)_34%,rgba(6,6,6,0.86)_66%,rgba(6,6,6,0.60)_100%)] lg:bg-[linear-gradient(270deg,rgba(6,6,6,0.92)_0%,rgba(6,6,6,0.82)_30%,rgba(6,6,6,0.42)_54%,rgba(6,6,6,0.08)_78%,rgba(6,6,6,0.04)_100%)]'
+            : 'bg-[linear-gradient(180deg,rgba(6,6,6,0.52)_0%,rgba(6,6,6,0.84)_34%,rgba(6,6,6,0.86)_66%,rgba(6,6,6,0.60)_100%)] lg:bg-[linear-gradient(90deg,rgba(6,6,6,0.92)_0%,rgba(6,6,6,0.82)_30%,rgba(6,6,6,0.42)_54%,rgba(6,6,6,0.08)_78%,rgba(6,6,6,0.04)_100%)]'
         }`}
       />
 
