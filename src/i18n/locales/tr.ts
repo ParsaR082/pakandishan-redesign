@@ -36,7 +36,7 @@ export const tr: Translations = {
     featureTag1: 'ISO 9001 & Avrupa CE',
     featureTag2: '30+ Ülkeye İhracat',
     featureTag3: '12–24 Ay Garanti',
-    ctaPrimary: '20 Ürünlük Kataloğu Gör',
+    ctaPrimary: 'Ürün Kataloğunu İncele',
     ctaSecondary: 'Teklif ve Danışmanlık Al',
     settledIndicator: 'Fabrika ve Üretim Hatlarını İnceleyin',
   },

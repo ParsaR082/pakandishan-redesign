@@ -36,7 +36,7 @@ export const en: Translations = {
     featureTag1: 'ISIRI, ISO 9001 & CE',
     featureTag2: 'Exported to 30+ Countries',
     featureTag3: '12–24 Month Warranty',
-    ctaPrimary: 'Explore All 20 Machines',
+    ctaPrimary: 'Explore Machinery Catalog',
     ctaSecondary: 'Request Consultation & Quote',
     settledIndicator: 'Explore Factory & Production Lines',
   },

@@ -36,7 +36,7 @@ export const ar: Translations = {
     featureTag1: 'شهادات ISO 9001 و CE',
     featureTag2: 'تصدير إلى +۳۰ دولة',
     featureTag3: 'ضمان ۱۲ إلى ۲۴ شهراً',
-    ctaPrimary: 'تصفح كتالوج ۲۰ منتجاً',
+    ctaPrimary: 'تصفح كتالوج المنتجات',
     ctaSecondary: 'طلب استشارة وتسعيرة',
     settledIndicator: 'متابعة التعرف على المصنع والخطوط',
   },

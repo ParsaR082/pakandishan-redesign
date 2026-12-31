@@ -36,7 +36,7 @@ export const fa: Translations = {
     featureTag1: 'استاندارد ملی و CE اروپا',
     featureTag2: 'صادرات به +۳۰ کشور',
     featureTag3: 'گارانتی ۱۲ تا ۲۴ ماهه',
-    ctaPrimary: 'مشاهده کاتالوگ ۲۰ محصول',
+    ctaPrimary: 'مشاهده کاتالوگ محصولات',
     ctaSecondary: 'درخواست مشاوره و قیمت',
     settledIndicator: 'ادامه معرفی کارخانه و خطوط تولید',
   },

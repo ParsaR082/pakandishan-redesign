@@ -50,9 +50,9 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     };
   }, [apiEnabled, slug, language]);
 
-  const staticProd = !apiEnabled ? getProductBySlug(slug) : null;
+  const staticProd = getProductBySlug(slug);
 
-  const product: ApiProductDetail | null = apiEnabled
+  const product: ApiProductDetail | null = apiProduct
     ? apiProduct
     : staticProd
     ? {

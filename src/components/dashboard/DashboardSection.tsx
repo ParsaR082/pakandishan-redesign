@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Activity, Cpu, Flame, Layers } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { COMPANY_STATS, pickLocale } from '../../data/pakandishanCatalog';
 import { getDashboardProfiles } from '../../data/products';
@@ -29,10 +30,30 @@ export function DashboardSection() {
     '/assets/pakandishan/products/lavash-rotary-automatic-set.webp';
 
   const statusRows = [
-    { label: t.dashboard.statusHeatingLabel, value: profile.statusHeating },
-    { label: t.dashboard.statusControlLabel, value: profile.statusControl },
-    { label: t.dashboard.statusOperationLabel, value: profile.statusOperation },
-    { label: t.dashboard.statusReadinessLabel, value: profile.statusReadiness },
+    {
+      label: t.dashboard.statusHeatingLabel,
+      value: profile.statusHeating,
+      Icon: Flame,
+      isLive: false,
+    },
+    {
+      label: t.dashboard.statusControlLabel,
+      value: profile.statusControl,
+      Icon: Cpu,
+      isLive: false,
+    },
+    {
+      label: t.dashboard.statusOperationLabel,
+      value: profile.statusOperation,
+      Icon: Layers,
+      isLive: false,
+    },
+    {
+      label: t.dashboard.statusReadinessLabel,
+      value: profile.statusReadiness,
+      Icon: Activity,
+      isLive: true,
+    },
   ];
 
   return (
@@ -132,19 +153,32 @@ export function DashboardSection() {
               />
             </div>
 
-            {/* Clean Typographic Status Grid */}
-            <div className="surface-panel rounded-lg overflow-hidden grid grid-cols-2 gap-px bg-white/8 flex-1">
-              {statusRows.map((row) => (
+            {/* Industrial Spec & Status Grid with Icons */}
+            <div className="surface-panel rounded-lg overflow-hidden grid grid-cols-2 gap-px bg-white/10 flex-1">
+              {statusRows.map(({ label, value, Icon, isLive }) => (
                 <div
-                  key={row.label}
-                  className="bg-[#141311]/90 px-5 py-4 flex flex-col justify-center gap-1 text-start"
+                  key={label}
+                  className="bg-[#141311]/95 hover:bg-[#191714] transition-colors p-5 sm:p-6 flex flex-col justify-between gap-4 text-start"
                 >
-                  <span className="text-sm text-[#c2bbb0]">
-                    {row.label}
-                  </span>
-                  <span className="text-sm font-semibold text-[#f5f2eb]">
-                    {row.value}
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-10 h-10 rounded-lg inline-flex items-center justify-center bg-[#e01b22]/12 border border-[#e01b22]/25 text-[#ff7a80] shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    {isLive && (
+                      <span
+                        className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.75)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    <span className="block text-xs sm:text-sm text-[#c2bbb0]">
+                      {label}
+                    </span>
+                    <span className="block text-sm sm:text-base font-semibold text-[#f5f2eb] leading-snug">
+                      {value}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>

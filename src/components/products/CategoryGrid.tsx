@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import {
@@ -5,6 +6,11 @@ import {
   getProductsByCategory,
   pickLocale,
 } from '../../data/pakandishanCatalog';
+import {
+  ApiCategory,
+  fetchCategories,
+  isBackendApiEnabled,
+} from '../../services/api';
 import { SafeImage } from '../ui/SafeImage';
 import { buildLocalizedPath } from '../../lib/routes';
 
@@ -14,6 +20,51 @@ interface CategoryGridProps {
 
 export function CategoryGrid({ onNavigate }: CategoryGridProps) {
   const { language, t, formatNumber } = useLanguage();
+  const apiEnabled = isBackendApiEnabled();
+  const [apiCategories, setApiCategories] = useState<ApiCategory[] | null>(null);
+
+  useEffect(() => {
+    if (!apiEnabled) return;
+    let cancelled = false;
+    fetchCategories(language)
+      .then((cats) => {
+        if (cancelled) return;
+        const nonEmpty = cats.filter((c) => c.product_count > 0);
+        if (nonEmpty.length > 0) setApiCategories(nonEmpty);
+      })
+      .catch(() => {
+        // Fallback gracefully to static categories
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [apiEnabled, language]);
+
+  const categories = useMemo(() => {
+    if (apiCategories && apiCategories.length > 0) {
+      return apiCategories.map((c, idx) => {
+        const staticImg =
+          CATALOG_CATEGORIES[idx % CATALOG_CATEGORIES.length]?.image ||
+          '/assets/pakandishan/products/lavash-rotary-automatic-set.webp';
+        return {
+          id: c.slug,
+          image: c.image_url || staticImg,
+          title: c.title,
+          subtitle: c.subtitle || c.title,
+          description: c.description,
+          count: c.product_count,
+        };
+      });
+    }
+    return CATALOG_CATEGORIES.map((c) => ({
+      id: c.id,
+      image: c.image,
+      title: pickLocale(c.title, language),
+      subtitle: pickLocale(c.subtitle, language),
+      description: pickLocale(c.description, language),
+      count: getProductsByCategory(c.id).length,
+    }));
+  }, [apiCategories, language]);
 
   return (
     <section
@@ -31,15 +82,9 @@ export function CategoryGrid({ onNavigate }: CategoryGridProps) {
           </h2>
         </div>
 
-        {/* 6 Real Pakandishan Bakery Categories — Floating Borderless Presentation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-8 sm:gap-y-12 reveal-stagger-grid">
-          {CATALOG_CATEGORIES.map((category) => {
-            const title = pickLocale(category.title, language);
-            const subtitle = pickLocale(category.subtitle, language);
-            const description = pickLocale(category.description, language);
-            const count = getProductsByCategory(category.id).length;
-            const targetUrl = `/products?category=${category.id}`;
-
+          {categories.map((category) => {
+            const targetUrl = `/products?category=${encodeURIComponent(category.id)}`;
             return (
               <article
                 key={category.id}
@@ -48,8 +93,8 @@ export function CategoryGrid({ onNavigate }: CategoryGridProps) {
                 <div className="floating-stage aspect-[4/3] w-full bg-transparent mb-4 sm:mb-5">
                   <SafeImage
                     src={category.image}
-                    alt={title}
-                    fallbackTitle={title}
+                    alt={category.title}
+                    fallbackTitle={category.title}
                     width={800}
                     height={600}
                     className="floating-machine-img w-full h-full object-contain"
@@ -60,20 +105,22 @@ export function CategoryGrid({ onNavigate }: CategoryGridProps) {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
                       <p className="text-xs sm:text-sm font-medium text-[#ff7a80] truncate">
-                        {subtitle}
+                        {category.subtitle}
                       </p>
                       <span className="text-xs sm:text-sm text-[#c2bbb0] tabular-nums shrink-0">
                         {language === 'fa'
-                          ? `${formatNumber(count)} مدل`
-                          : `${count}`}
+                          ? `${formatNumber(category.count)} مدل`
+                          : `${category.count}`}
                       </span>
                     </div>
                     <h3 className="text-base sm:text-lg font-semibold text-[#f5f2eb] mb-2 leading-snug group-hover:text-[#ff6b70] transition-colors">
-                      {title}
+                      {category.title}
                     </h3>
-                    <p className="text-sm text-[#c2bbb0] leading-[1.75]">
-                      {description}
-                    </p>
+                    {category.description && (
+                      <p className="text-sm text-[#c2bbb0] leading-[1.75]">
+                        {category.description}
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-3 sm:pt-4 border-t border-white/10">

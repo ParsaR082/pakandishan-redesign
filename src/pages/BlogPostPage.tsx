@@ -47,8 +47,8 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
     };
   }, [apiEnabled, slug, language]);
 
-  const staticArt = !apiEnabled ? getBlogBySlug(slug) : null;
-  const article: ApiArticleDetail | null = apiEnabled
+  const staticArt = getBlogBySlug(slug);
+  const article: ApiArticleDetail | null = apiArticle
     ? apiArticle
     : staticArt
     ? {

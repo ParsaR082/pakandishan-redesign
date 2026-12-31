@@ -36,7 +36,7 @@ export const ku: Translations = {
     featureTag1: 'ستانداردی نیشتمانی و CE',
     featureTag2: 'هەناردە بۆ +٣٠ وڵات',
     featureTag3: 'گەرەنتی ١٢ تا ٢٤ مانگ',
-    ctaPrimary: 'بینینی کەتەلۆگی ٢٠ بەرهەم',
+    ctaPrimary: 'بینینی کەتەلۆگی بەرهەمەکان',
     ctaSecondary: 'داواکاری ڕاوێژ و نرخ',
     settledIndicator: 'ناساندنی کارگە و هێڵەکانی بەرهەمهێنان',
   },

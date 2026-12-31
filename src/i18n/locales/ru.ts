@@ -36,7 +36,7 @@ export const ru: Translations = {
     featureTag1: 'Стандарты ISO 9001 и CE',
     featureTag2: 'Экспорт в 30+ стран',
     featureTag3: 'Гарантия 12–24 месяца',
-    ctaPrimary: 'Каталог из 20 машин',
+    ctaPrimary: 'Смотреть каталог оборудования',
     ctaSecondary: 'Запросить расчёт линии',
     settledIndicator: 'Перейти к обзору завода и линий',
   },
