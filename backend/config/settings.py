@@ -44,6 +44,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.core.middleware.RedirectRuleMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -197,7 +198,7 @@ CORS_ALLOWED_ORIGINS = [
     o.strip()
     for o in os.getenv(
         "CORS_ALLOWED_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:4173,https://pakandishan-redesign.vercel.app",
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:4173,http://127.0.0.1:4173,https://pakandishan-redesign.vercel.app",
     ).split(",")
     if o.strip()
 ]
@@ -205,7 +206,7 @@ CSRF_TRUSTED_ORIGINS = [
     o.strip()
     for o in os.getenv(
         "CSRF_TRUSTED_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:4173,https://pakandishan-redesign.vercel.app",
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:4173,http://127.0.0.1:4173,https://pakandishan-redesign.vercel.app",
     ).split(",")
     if o.strip()
 ]

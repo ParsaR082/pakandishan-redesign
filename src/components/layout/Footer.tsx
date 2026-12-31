@@ -5,6 +5,7 @@ import { CATALOG_CATEGORIES, pickLocale } from '../../data/pakandishanCatalog';
 import { BrandMark } from '../ui/BrandMark';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildLocalizedPath } from '../../lib/routes';
+import { usePublicSiteSettings } from '../../lib/siteSettings';
 
 interface FooterProps {
   onNavigate: (href: string) => void;
@@ -12,9 +13,31 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const { language, t } = useLanguage();
+  const siteSettings = usePublicSiteSettings();
   const brandInfo = getBrandInfo(language);
   const navItems = getNavItems(language);
   const companyLinks = getFooterCompanyLinks(language);
+
+  const instagramUrl =
+    siteSettings?.social?.instagram ||
+    'https://www.instagram.com/pakandishan.co?igsh=dnZtZm16MGFqam9h';
+  const linkedinUrl =
+    siteSettings?.social?.linkedin ||
+    'https://www.linkedin.com/company/pakandishan/';
+  const waDigits = siteSettings?.contact?.whatsapp?.replace(/[^\d]/g, '') || '';
+  const whatsappUrl = waDigits
+    ? `https://api.whatsapp.com/send?phone=${waDigits}`
+    : 'https://api.whatsapp.com/send?phone=989960786617';
+  const phoneDisplay = siteSettings?.contact?.phone || brandInfo.phonePlaceholder;
+  const phoneHref = siteSettings?.contact?.phone
+    ? `tel:${siteSettings.contact.phone.replace(/[^\d+]/g, '')}`
+    : brandInfo.phoneHref;
+  const emailDisplay = siteSettings?.contact?.email || brandInfo.emailPlaceholder;
+  const addressDisplay =
+    siteSettings?.contact?.address_fa ||
+    t.contact.plantAddressValue ||
+    brandInfo.cityPlaceholder;
+  const enamadHtml = siteSettings?.scripts?.enamad_html || '';
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -46,7 +69,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href="https://www.instagram.com/pakandishan.co?igsh=dnZtZm16MGFqam9h"
+                href={instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -55,7 +78,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <Instagram className="w-5 h-5" aria-hidden="true" />
               </a>
               <a
-                href="https://www.linkedin.com/company/pakandishan/"
+                href={linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -64,7 +87,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <Linkedin className="w-5 h-5" aria-hidden="true" />
               </a>
               <a
-                href="https://api.whatsapp.com/send?phone=989960786617"
+                href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="WhatsApp"
@@ -73,6 +96,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 <MessageCircle className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
+            {enamadHtml && (
+              <div
+                className="pt-2"
+                dangerouslySetInnerHTML={{ __html: enamadHtml }}
+              />
+            )}
           </div>
 
           {/* Navigation Links */}
@@ -152,18 +181,18 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <ul className="space-y-3 text-sm text-[#c2bbb0]">
               <li className="leading-relaxed">
-                {t.contact.plantAddressValue || brandInfo.cityPlaceholder}
+                {addressDisplay}
               </li>
               <li className="tabular-nums">
                 <a
-                  href={brandInfo.phoneHref}
+                  href={phoneHref}
                   dir="ltr"
                   className="inline-flex items-center min-h-[44px] text-[#ff7a80] hover:text-[#f5f2eb] font-medium transition-colors"
                 >
-                  {brandInfo.phonePlaceholder}
+                  {phoneDisplay}
                 </a>
               </li>
-              <li>{brandInfo.emailPlaceholder}</li>
+              <li>{emailDisplay}</li>
               <li>
                 <a
                   href={`https://${brandInfo.website}`}

@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from django.db import connection
 from django.core.cache import cache
 from ninja import Router, Schema
+from .models import SiteSetting
 
 router = Router(tags=["Core"])
 
@@ -11,6 +12,26 @@ class HealthOut(Schema):
     database: str
     cache: str
     timestamp: str
+
+
+class PublicSettingsOut(Schema):
+    contact: dict
+    social: dict
+    stats: dict
+    scripts: dict
+
+
+@router.get("/settings/public", response=PublicSettingsOut)
+def get_public_settings(request):
+    obj = SiteSetting.objects.filter(key="default").first()
+    if not obj:
+        return {"contact": {}, "social": {}, "stats": {}, "scripts": {}}
+    return {
+        "contact": obj.contact or {},
+        "social": obj.social or {},
+        "stats": obj.stats or {},
+        "scripts": obj.scripts or {},
+    }
 
 
 @router.get("/health", response=HealthOut)

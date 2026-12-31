@@ -12,7 +12,7 @@ const MAX_CV_BYTES = 5 * 1024 * 1024;
 
 export function CareersPage() {
   const { language } = useLanguage();
-  const copy = PAGES_COPY[language].careersPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).careersPage;
   const formRef = useRef<HTMLFormElement | null>(null);
 
   const [fullName, setFullName] = useState('');

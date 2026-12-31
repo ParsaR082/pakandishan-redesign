@@ -12,6 +12,7 @@ interface ProvinceItem {
   ar: string;
   tr: string;
   ru: string;
+  ku?: string;
 }
 
 const IRAN_PROVINCES: ProvinceItem[] = [
@@ -49,13 +50,13 @@ const IRAN_PROVINCES: ProvinceItem[] = [
 ];
 
 export function getProvinceLabel(item: ProvinceItem, lang: Language): string {
-  return item[lang] ?? item.en;
+  return item[lang] ?? (lang === 'ku' ? item.fa : item.en);
 }
 
 export function RepresentativesPage() {
   const { language } = useLanguage();
   const brandInfo = getBrandInfo(language);
-  const copy = PAGES_COPY[language].representativesPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).representativesPage;
   const [selectedProvince, setSelectedProvince] = useState('');
 
   return (

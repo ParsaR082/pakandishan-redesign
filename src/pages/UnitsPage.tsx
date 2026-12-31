@@ -3,7 +3,7 @@ import { PAGES_COPY } from '../i18n/pagesCopy';
 
 export function UnitsPage() {
   const { language } = useLanguage();
-  const copy = PAGES_COPY[language].unitsPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).unitsPage;
 
   return (
     <div className="page-enter">

@@ -10,7 +10,7 @@ interface UsedMachineryPageProps {
 
 export function UsedMachineryPage({ onNavigate }: UsedMachineryPageProps) {
   const { language, formatNumber } = useLanguage();
-  const copy = PAGES_COPY[language].usedMachineryPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).usedMachineryPage;
   const landline =
     language === 'fa'
       ? formatNumber(OFFICIAL_CONTACT.factoryLandline)

@@ -17,6 +17,7 @@ ROLE_GROUPS = {
         ("content", "mediaasset"),
         ("core", "translationoverride"),
         ("core", "seometadata"),
+        ("core", "redirectrule"),
     ],
     "Sales Manager": [
         ("leads", "consultationlead"),

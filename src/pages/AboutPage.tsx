@@ -7,6 +7,7 @@ import {
   pickLocale,
 } from '../data/pakandishanCatalog';
 import { AnimatedStatValue } from '../components/ui/AnimatedStatValue';
+import { resolveStatOverride, usePublicSiteSettings } from '../lib/siteSettings';
 import { KineticButton } from '../components/ui/KineticButton';
 import { SafeImage } from '../components/ui/SafeImage';
 
@@ -16,6 +17,7 @@ interface AboutPageProps {
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
   const { language, formatNumber } = useLanguage();
+  const siteSettings = usePublicSiteSettings();
 
   return (
     <div className="page-enter">
@@ -86,11 +88,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 className="surface-panel panel-kinetic rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-2"
               >
                 <AnimatedStatValue
-                  rawValue={
+                  rawValue={resolveStatOverride(
+                    stat.id,
                     language === 'fa' || language === 'ar'
                       ? stat.valueFa
-                      : stat.valueEn
-                  }
+                      : stat.valueEn,
+                    siteSettings?.stats
+                  )}
                   usePersianDigits={language === 'fa' || language === 'ar'}
                   className="text-2xl sm:text-3xl font-bold text-[#ff6b70] tabular-nums"
                 />

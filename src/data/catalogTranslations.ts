@@ -1156,6 +1156,7 @@ export function formatLocalizedDate(
     ar: 'ar-EG',
     tr: 'tr-TR',
     ru: 'ru-RU',
+    ku: 'ckb',
   };
   return new Intl.DateTimeFormat(localeMap[lang] ?? 'en-US', {
     year: 'numeric',

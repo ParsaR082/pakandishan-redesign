@@ -31,6 +31,7 @@ import { useLanguage } from './context/LanguageContext';
 import { useRouter } from './context/RouterContext';
 import { getBlogBySlug, getProductBySlug, pickLocale } from './data/pakandishanCatalog';
 import { PAGES_COPY } from './i18n/pagesCopy';
+import { loadAndApplyPublicSettings } from './lib/siteSettings';
 
 // Lazy-load below-the-fold home sections & mobile menu
 const MobileMenu = lazy(() =>
@@ -140,6 +141,9 @@ const CertificatesPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
+const AdminApp = lazy(() =>
+  import('./admin/AdminApp').then((m) => ({ default: m.AdminApp }))
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -208,6 +212,7 @@ export default function App() {
   });
 
   const isHome = pathname === '/';
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
 
   // Compute active nav tab ID directly from route pathname
   const activeNavId = useMemo(() => {
@@ -221,8 +226,15 @@ export default function App() {
     return '';
   }, [pathname]);
 
+  // Load public site settings (Raychat / GTM scripts) when backend API is enabled
+  useEffect(() => {
+    if (isAdmin) return;
+    loadAndApplyPublicSettings();
+  }, [isAdmin]);
+
   // Keep document title synchronized with active route & language
   useEffect(() => {
+    if (isAdmin) return;
     const brand = t.common.brandName;
     if (pathname === '/') {
       document.title = `${brand} | ${t.common.brandTagline}`;
@@ -593,6 +605,26 @@ export default function App() {
 
     return <NotFoundPage onNavigate={handleNavigate} />;
   };
+
+  if (isAdmin) {
+    return (
+      <Suspense
+        fallback={
+          <div
+            dir="rtl"
+            className="min-h-screen bg-[#0c0b0a] text-[#f5f2eb] flex items-center justify-center text-sm"
+          >
+            در حال بارگذاری پنل مدیریت...
+          </div>
+        }
+      >
+        <AdminApp
+          activePath={pathname}
+          onNavigate={(to) => navigate(to, { preserveLanguage: false })}
+        />
+      </Suspense>
+    );
+  }
 
   return (
     <div ref={appRef} className="relative min-h-screen text-[#f4f0e8]" dir={direction}>

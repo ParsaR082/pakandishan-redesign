@@ -25,6 +25,7 @@ class Product(TimeStampedModel):
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
     featured = models.BooleanField(default=False)
     is_used = models.BooleanField(default=False)
+    is_spare_part = models.BooleanField(default=False)
     status = models.CharField(max_length=16, choices=STATUS_CHOICES, default="published")
     sort_order = models.PositiveIntegerField(default=0)
     image_url = models.CharField(max_length=500, blank=True, default="")

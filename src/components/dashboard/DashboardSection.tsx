@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { COMPANY_STATS, pickLocale } from '../../data/pakandishanCatalog';
 import { getDashboardProfiles } from '../../data/products';
 import { getTemperatureDeltaLabel } from '../../lib/dashboardLogic';
+import { resolveStatOverride, usePublicSiteSettings } from '../../lib/siteSettings';
 import { AnimatedStatValue } from '../ui/AnimatedStatValue';
 import { SafeImage } from '../ui/SafeImage';
 import { Gauge } from './Gauge';
@@ -20,6 +21,7 @@ const PROFILE_IMAGES: Record<string, string> = {
 
 export function DashboardSection() {
   const { language, t, formatNumber } = useLanguage();
+  const siteSettings = usePublicSiteSettings();
   const profiles = getDashboardProfiles(language);
   const [selectedId, setSelectedId] = useState<string>(profiles[0].id);
 
@@ -73,11 +75,13 @@ export function DashboardSection() {
               } ${idx === COMPANY_STATS.length - 1 ? 'col-span-2 sm:col-span-3 lg:col-span-1' : ''}`}
             >
               <AnimatedStatValue
-                rawValue={
+                rawValue={resolveStatOverride(
+                  stat.id,
                   language === 'fa' || language === 'ar'
                     ? stat.valueFa
-                    : stat.valueEn
-                }
+                    : stat.valueEn,
+                  siteSettings?.stats
+                )}
                 usePersianDigits={language === 'fa' || language === 'ar'}
                 className="text-2xl sm:text-3xl font-bold text-[#ff6b70] tabular-nums leading-none"
               />

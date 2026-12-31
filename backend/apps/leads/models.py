@@ -27,6 +27,8 @@ class ConsultationLead(TimeStampedModel):
     description = models.TextField(blank=True, default="")
     locale = models.CharField(max_length=5, default="fa")
     source_url = models.CharField(max_length=500, blank=True, default="")
+    department = models.CharField(max_length=32, default="sales")
+    assigned_to = models.CharField(max_length=120, blank=True, default="")
     status = models.CharField(max_length=16, choices=STATUS_CHOICES, default="new")
     internal_notes = models.TextField(blank=True, default="")
 

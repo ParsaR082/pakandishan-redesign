@@ -1,0 +1,127 @@
+.admin-input {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  color: #f5f2eb;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: #e01b22;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.admin-input::placeholder {
+  color: #7c756b;
+}
+
+.admin-select {
+  background-color: #161412;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85rem;
+  color: #f5f2eb;
+}
+
+.admin-select:focus {
+  outline: none;
+  border-color: #e01b22;
+}
+
+.admin-card {
+  background-color: #141311;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+.btn-admin-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #e01b22;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.58rem 1.1rem;
+  border-radius: 0.65rem;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.btn-admin-primary:hover:not(:disabled) {
+  background-color: #ff3a41;
+}
+
+.btn-admin-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-admin-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f2eb;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.56rem 1rem;
+  border-radius: 0.65rem;
+  transition: background-color 150ms ease;
+}
+
+.btn-admin-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-admin-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.56rem 1rem;
+  border-radius: 0.65rem;
+  transition: background-color 150ms ease;
+}
+
+.btn-admin-danger:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table th {
+  text-align: right;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a8a095;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.8rem 0.9rem;
+  color: #ebe5da;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.025);
+}

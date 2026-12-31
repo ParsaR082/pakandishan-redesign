@@ -4,7 +4,7 @@ import { PAGES_COPY } from '../i18n/pagesCopy';
 
 export function FounderPage() {
   const { language } = useLanguage();
-  const copy = PAGES_COPY[language].founderPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).founderPage;
 
   return (
     <div className="page-enter">

@@ -1,10 +1,16 @@
 import { MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { usePublicSiteSettings } from '../../lib/siteSettings';
 
-const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=989960786617';
+const DEFAULT_WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=989960786617';
 
 export function FloatingWhatsApp() {
   const { language } = useLanguage();
+  const settings = usePublicSiteSettings();
+  const waRaw = settings?.contact?.whatsapp?.replace(/[^\d]/g, '') || '';
+  const whatsappUrl = waRaw
+    ? `https://api.whatsapp.com/send?phone=${waRaw}`
+    : DEFAULT_WHATSAPP_URL;
 
   const label =
     language === 'fa'
@@ -21,7 +27,7 @@ export function FloatingWhatsApp() {
 
   return (
     <a
-      href={WHATSAPP_URL}
+      href={whatsappUrl}
       target="_blank"
       rel="noreferrer"
       aria-label={label}

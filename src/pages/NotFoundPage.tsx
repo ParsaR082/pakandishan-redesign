@@ -51,6 +51,13 @@ const NOT_FOUND_COPY: Record<
     homeCta: 'На главную',
     productsCta: 'Каталог оборудования',
   },
+  ku: {
+    code: '٤٠٤',
+    title: 'ئەم پەڕەیە نەدۆزرایەوە',
+    desc: 'ئەم ناونیشانە لە ماڵپەڕی پاک‌ئەندیشان بوونی نییە یان گواستراوەتەوە. دەتوانیت بگەڕێیتەوە بۆ پەڕەی سەرەکی یان کەتەلۆگی بەرهەمەکان.',
+    homeCta: 'گەڕانەوە بۆ سەرەتا',
+    productsCta: 'بینینی کەتەلۆگی بەرهەمەکان',
+  },
 };
 
 export function NotFoundPage({ onNavigate }: NotFoundPageProps) {

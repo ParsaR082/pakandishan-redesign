@@ -9,8 +9,11 @@ coverage/
 backend/.venv/
 backend/.pytest_cache/
 backend/db.sqlite3
+backend/private_media/
+backend/media/
 **/__pycache__/
 backups/
+.brud/
 *.sql
 *.sql.gz
 *.xml

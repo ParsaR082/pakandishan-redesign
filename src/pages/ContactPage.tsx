@@ -26,7 +26,7 @@ export function ContactPage() {
   const { language, formatNumber } = useLanguage();
   const { query } = useRouter();
   const preselectedMachine = query.get('machine') ?? '';
-  const copy = PAGES_COPY[language].contactPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).contactPage;
 
   return (
     <div className="page-enter">

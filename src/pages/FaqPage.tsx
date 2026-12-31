@@ -10,7 +10,7 @@ interface FaqPageProps {
 
 export function FaqPage({ onNavigate }: FaqPageProps) {
   const { language } = useLanguage();
-  const copy = PAGES_COPY[language].faqPage;
+  const copy = (PAGES_COPY[language] ?? PAGES_COPY.fa).faqPage;
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (

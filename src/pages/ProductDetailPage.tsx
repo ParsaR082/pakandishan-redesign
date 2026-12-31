@@ -193,7 +193,6 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   {language === 'fa' ? 'استعلام قیمت و مشاوره خرید' : 'Request Price & Quote'}
                 </KineticButton>
                 <KineticButton
-                  as="a"
                   href={brandInfo.phoneHref}
                   variant="ghost"
                   size="md"
