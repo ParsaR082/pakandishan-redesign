@@ -61,7 +61,7 @@ export function EventsPage() {
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 text-start">
           {loading ? (
             <div className="surface-panel rounded-lg p-12 text-center text-[#c2bbb0]">
-              {language === 'fa' ? 'در حال دریافت رویدادهای واقعی...' : 'Loading events...'}
+              {language === 'fa' ? 'در حال دریافت رویدادها...' : 'Loading events...'}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -211,13 +211,13 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
           {loading ? (
             <div className="surface-panel rounded-lg p-12 text-center text-[#c2bbb0]">
-              {language === 'fa' ? 'در حال دریافت اطلاعات واقعی از سرور محلی...' : 'Loading live catalog...'}
+              {language === 'fa' ? 'در حال دریافت اطلاعات محصولات...' : 'Loading catalog...'}
             </div>
           ) : error ? (
             <div className="surface-panel rounded-lg p-12 text-center text-[#ff7a80]">
               {language === 'fa'
-                ? 'اتصال به سرور لوکال بک‌اند برقرار نشد.'
-                : 'Could not connect to local backend API.'}
+                ? 'اتصال به سرور بک‌اند برقرار نشد.'
+                : 'Could not connect to backend server.'}
             </div>
           ) : filteredProducts.length === 0 ? (
             <div className="surface-panel rounded-lg p-12 text-center">
