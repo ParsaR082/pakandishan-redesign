@@ -2080,7 +2080,7 @@ def translation_completeness_report(request: HttpRequest):
     err = _check_role(request, {CONTENT_EDITOR})
     if err:
         return err
-    prods = list(Product.objects.only("slug", "name"))
+    prods = list(Product.objects.filter(status="published", is_spare_part=False).only("slug", "name"))
     cats = list(Category.objects.only("slug", "title"))
     arts = list(Article.objects.only("slug", "title"))
     evs = list(Event.objects.only("slug", "title"))
